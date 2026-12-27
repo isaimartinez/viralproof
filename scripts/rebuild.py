@@ -1,6 +1,6 @@
 """Rebuild the order book of one day from its changes, and say if the day is good. Phase 2.
 
-    python3 scripts/rebuild.py FILE.jsonl.gz MARKETS.json [--save]
+    python3 scripts/rebuild.py FILE.jsonl.gz MARKETS.json [--save] [--workers=8]
     python3 scripts/rebuild.py --markets 2026-11-24 MARKETS.json
 
 The first one reads the file as it is, without unpacking it to disk. The second
@@ -16,7 +16,7 @@ import os
 import sys
 import time
 import zlib
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from collections.abc import Iterator
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import UTC, date, datetime
@@ -35,7 +35,9 @@ EQUAL, POSSIBLE, SILENCE, WHOLE_BY = 0.99, 0.999, 5.0, 1000
 ENOUGH, A_PART = 0.90, 0.50
 CLOCK = 50
 RATE = 0.05
-SEEN_MS = 10
+SEEN_MS = 100
+LATEST = 15_000
+OLD_MS = 100
 
 
 @cache
@@ -52,6 +54,7 @@ class Book:
         self.whole = False
         self.bid: int | None = None
         self.ask: int | None = None
+        self.recent: deque[tuple[int, str, int, float, float]] = deque()
 
     @staticmethod
     def picture(message: dict) -> tuple[dict[int, float], dict[int, float]]:
@@ -61,6 +64,32 @@ class Book:
         self.bids, self.asks = self.picture(message)
         self.bid, self.ask = max(self.bids, default=None), min(self.asks, default=None)
         self.whole = True
+
+    def remember(self, ms: int, side: str, price: int, before: float, after: float) -> None:
+        """The last changes, because a picture can arrive after changes that are newer than it."""
+        while self.recent and self.recent[0][0] < ms - OLD_MS:
+            self.recent.popleft()
+        self.recent.append((ms, side, price, before, after))
+
+    def back_to(self, message: dict) -> int | None:
+        """How many of the last changes are newer than this picture, if without them the book is equal to it."""
+        ms, old = int(message["timestamp"]), Book()
+        old.bids, old.asks = dict(self.bids), dict(self.asks)
+        for n, (at, side, price, before, _) in enumerate(reversed(self.recent), 1):
+            if at < ms:
+                return None
+            old.change(side, price, before)
+            if old.equals(message):
+                return n
+        return None
+
+    def correct(self, message: dict, newer: int | None) -> None:
+        """Take the picture, and put back the changes that are newer than it."""
+        ms = int(message["timestamp"])
+        again = list(self.recent)[-newer:] if newer else [c for c in self.recent if c[0] > ms]
+        self.replace(message)
+        for _, side, price, _, after in again:
+            self.change(side, price, after)
 
     def change(self, side: str, price: int, size: float) -> float:
         """Returns the size that was there before."""
@@ -95,7 +124,7 @@ class Market:
         self.start, self.tokens = start, tokens
         self.books = {token: Book() for token in tokens}
         self.whole_at: int | None = None
-        self.pictures = self.equal = self.messages = self.impossible = 0
+        self.pictures = self.equal = self.almost = self.messages = self.impossible = 0
         self.trades = self.trades_seen = 0
         self.waiting: dict[tuple, list] = {}
         self.drops: dict[tuple, list] = {}
@@ -116,6 +145,7 @@ class Market:
                 if book and book.whole:
                     price, size = cents(c["price"]), float(c["size"])
                     before = book.change(c["side"], price, size)
+                    book.remember(ms, c["side"], price, before, size)
                     if size < before and self.inside(ms):
                         self.dropped(ms, c["asset_id"], c["side"], price, before - size)
         elif kind == "last_trade_price" and self.inside(ms):
@@ -127,10 +157,16 @@ class Market:
         book = self.books.get(message["asset_id"])
         if not book:
             return
-        if book.whole and self.inside(ms):
-            self.pictures += 1
-            self.equal += book.equals(message)
-        book.replace(message)
+        if not book.whole:
+            book.replace(message)
+        elif book.equals(message):
+            self.pictures += self.inside(ms)
+            self.equal += self.inside(ms)
+        else:
+            newer = book.back_to(message)
+            self.pictures += self.inside(ms)
+            self.almost += newer is not None and self.inside(ms)
+            book.correct(message, newer)
         if self.whole_at is None and all(b.whole for b in self.books.values()):
             self.whole_at = ms
 
@@ -151,7 +187,8 @@ class Market:
             if total < 1 - 1e-9:
                 self.open[name] = [now[0], min(now[1], total)] if now else [ms, total]
             elif now:
-                self.cheap[name].append((ms - now[0], round(1 - now[1], 6)))
+                # The time of the market goes back sometimes, and nothing lasts less than zero
+                self.cheap[name].append((max(0, ms - now[0]), round(1 - now[1], 6)))
                 self.open[name] = None
 
     def traded(self, ms: int, message: dict) -> None:
@@ -175,7 +212,7 @@ class Market:
                 self.trades_seen += 1
         self.drops[key] = [ms, size]
 
-    def finish(self, silence: float, falls: int) -> dict:
+    def finish(self, silence: float, falls: int, silence_after: float, falls_after: int) -> dict:
         end = (self.start + WINDOW) * 1000
         for name, now in self.open.items():
             if now:
@@ -186,14 +223,17 @@ class Market:
             "whole_after_ms": None if self.whole_at is None else max(0, self.whole_at - self.start * 1000),
             "pictures": self.pictures,
             "equal": self.equal,
+            "equal_at_their_time": self.almost,
             "impossible": self.impossible,
             "silence": round(silence, 3),
             "falls": falls,
+            "silence_after": round(silence_after, 3),
+            "falls_after": falls_after,
             "trades": self.trades,
             "trades_seen": self.trades_seen,
             "cheap": self.cheap,
         }
-        return r | {"fails": fails(r)}
+        return r | {"fails": fails(r), "fails_from_whole": fails_from_whole(r)}
 
 
 def fails(r: dict) -> list[str]:
@@ -208,6 +248,16 @@ def fails(r: dict) -> list[str]:
     if not r["messages"] or r["impossible"] > (1 - POSSIBLE) * r["messages"]:
         why.append("impossible")
     return why
+
+
+def fails_from_whole(r: dict) -> list[str]:
+    """A proposal, and not the rule: the same limits, but only since the recording of the market is whole.
+
+    It was written after seeing the day of phase 2, so that day cannot approve it.
+    """
+    late = r["whole_after_ms"] is None or r["whole_after_ms"] >= LATEST
+    changed = {"whole_after_ms": WHOLE_BY if late else 0, "equal": r["equal"] + r["equal_at_their_time"], "silence": r["silence_after"], "falls": r["falls_after"]}
+    return fails(r | changed)
 
 
 def verdict(good: int, markets: int) -> str:
@@ -292,7 +342,10 @@ def part(path: str, spans: list[tuple[int, int, bool]], markets: dict[str, dict]
             continue
         inside = [min(y, b) - max(x, a) for x, y in gaps if x < b and y > a]
         edges = [max(0.0, first - a) if first > a + 1 else 0.0, max(0.0, b - last)]
-        done[key] = (a, first, last, market.finish(max(inside + edges, default=0.0), sum(a <= f < b for f in falls)))
+        whole = (market.whole_at or 0) / 1000
+        after = [min(y, b) - max(x, a) for x, y in gaps if x < b and y > a and x >= whole]
+        done[key] = (a, first, last, market.finish(max(inside + edges, default=0.0), sum(a <= f < b for f in falls),
+                                                   max([*after, edges[1]]), sum(max(a, whole) <= f < b for f in falls)))
     return {"markets": done, "clock": clock, "kinds": kinds, "rows": rows, "broken": broken}
 
 
@@ -312,7 +365,7 @@ def lasting(items: list[tuple[int, float]]) -> dict:
             "best_gap": max((gap for _, gap in items), default=None)}
 
 
-def together(parts: list[dict], markets: dict[str, dict], size: int) -> dict:
+def together(parts: list[dict], markets: dict[str, dict], size: int) -> tuple[dict, list[dict]]:
     clock: Counter = sum((p["clock"] for p in parts), Counter())
     kinds: Counter = sum((p["kinds"] for p in parts), Counter())
     best: dict[str, dict] = {}
@@ -322,17 +375,21 @@ def together(parts: list[dict], markets: dict[str, dict], size: int) -> dict:
             if key not in best or first <= start:
                 best[key] = r
     missing = [m["start"] for key, m in markets.items() if key not in best]
-    results = sorted(best.values(), key=lambda r: r["start"])
+    results = sorted((r | {"market": key} for key, r in best.items()), key=lambda r: r["start"])
     good = [r for r in results if not r["fails"]]
     hours: dict[str, int] = defaultdict(int)
     for start in [r["start"] for r in results if r["fails"]] + missing:
         hours[f"{datetime.fromtimestamp(start, UTC):%H}"] += 1
     low, high = percentile(clock, 0.05), percentile(clock, 0.95)
+    late = sorted(r["whole_after_ms"] for r in results if r["whole_after_ms"] is not None)
     total = lambda name: sum(r[name] for r in results)  # noqa: E731
     return {
         "answer": verdict(len(good), len(markets)),
         "markets": len(markets),
         "good": len(good),
+        "good_from_whole": sum(not r["fails_from_whole"] for r in results),
+        "why_not_from_whole": dict(Counter(why for r in results for why in r["fails_from_whole"])),
+        "whole_after_ms": {"first": min(late, default=None), "median": late[len(late) // 2] if late else None, "last": max(late, default=None)},
         "why_not": dict(Counter(why for r in results for why in r["fails"]) + Counter({"no messages": len(missing)})),
         "left_out_by_hour": dict(sorted(hours.items())),
         "bytes": size,
@@ -341,18 +398,19 @@ def together(parts: list[dict], markets: dict[str, dict], size: int) -> dict:
         "kinds": dict(kinds),
         "pictures": total("pictures"),
         "pictures_equal": total("equal"),
+        "pictures_equal_at_their_time": total("equal_at_their_time"),
         "impossible": total("impossible"),
         "trades": total("trades"),
         "trades_seen": total("trades_seen"),
         "longest_silence": max((r["silence"] for r in results), default=None),
         "clock_ms": {"p5": low, "median": percentile(clock, 0.5), "p95": high, "p99": percentile(clock, 0.99),
                      "can_decide": low is not None and high - low <= CLOCK},
-        "cheap_pairs_before_fee": lasting([x for r in good for x in r["cheap"]["before"]]),
-        "cheap_pairs_after_fee": lasting([x for r in good for x in r["cheap"]["after"]]),
-    }
+        "cheap_pairs_before_fee": lasting([x for r in results for x in r["cheap"]["before"]]),
+        "cheap_pairs_after_fee": lasting([x for r in results for x in r["cheap"]["after"]]),
+    }, results
 
 
-def study(path: Path, markets: dict[str, dict], workers: int = 6) -> dict:
+def study(path: Path, markets: dict[str, dict], workers: int = 6) -> tuple[dict, list[dict]]:
     starts = members(path)
     ends = [*starts[1:], path.stat().st_size]
     spans = list(zip(starts, ends))
@@ -361,6 +419,8 @@ def study(path: Path, markets: dict[str, dict], workers: int = 6) -> dict:
     for i in range(0, len(spans), each):
         warm = [(*spans[i - 1], False)] if i else []
         jobs.append(warm + [(*s, True) for s in spans[i : i + each]])
+    if len(jobs) == 1:
+        return together([part(str(path), jobs[0], markets)], markets, path.stat().st_size)
     with ProcessPoolExecutor(min(workers, len(jobs))) as pool:
         parts = list(pool.map(part, [str(path)] * len(jobs), jobs, [markets] * len(jobs)))
     return together(parts, markets, path.stat().st_size)
@@ -402,9 +462,11 @@ def main(arguments: list[str]) -> int:
         print(f"{len(found)} markets of 288")
         return 0
     began = time.time()
-    result = study(Path(names[0]), json.loads(Path(names[1]).read_text(encoding="utf-8")), os.cpu_count() - 2)
+    result, each = study(Path(names[0]), json.loads(Path(names[1]).read_text(encoding="utf-8")), next((int(a[10:]) for a in arguments if a.startswith("--workers=")), os.cpu_count() - 2))
     print(json.dumps(result, indent=1))
     print(f"Read in {time.time() - began:.0f} seconds", file=sys.stderr)
+    # One line for each market, next to the day. Phase 3 only uses the good ones
+    Path(names[0]).with_name("each.json").write_text(json.dumps(each), encoding="utf-8")
     if "--save" in arguments:
         SAVED.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
     return 0

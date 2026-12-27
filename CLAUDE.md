@@ -22,6 +22,7 @@ A smoke detector for posts on X that share a repository or a method to achieve s
 - **The strategy is judged, not the person.** No report names an account or says "scam". It says what the post claimed and what came out.
 - **A missing fact is never invented.** It is marked as missing, or tested with a range, and said.
 - **What the owner remembers is not a source.** It goes in `remembered`, until the post is read.
+- **Two times, never mixed:** the one of the source and the one when it was received. A strategy only sees what had arrived. If the clocks are not enough, the answer is "cannot be checked".
 - **The rule to pass is written before the test,** and does not change after seeing the result.
 - **No LLM in the code.** Claude Code helps to turn a post into a card, and the owner approves it. The calculation always gives the same.
 - **Posts never go in git:** no text, link or screenshot. They stay in `private/`. Only the card goes in, in our own words.

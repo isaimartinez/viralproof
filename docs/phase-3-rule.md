@@ -4,6 +4,24 @@ Written on 2026-12-27, before the simulator exists and before having any file of
 
 **The question:** with the real book of those days, does the strategy of each post still earn after fees, delays and orders that only fill in part?
 
+**Changed on 2026-12-27,** by the owner, before the simulator exists and before any result: [the clocks](#the-clocks-before-any-case) go first, four extra delays are always in a table, and an advantage that only lives with a short delay is not called "survives".
+
+## The clocks, before any case
+
+`scripts/clocks.py`. It runs before any case that uses more than one source.
+
+1. **Two times for each piece of data, never mixed:** the one that the source says, and the one when it was received. If the second does not exist, it is empty, and not a copy of the first.
+2. **The sources are compared at the start, the middle and the end.** It reports how far one is from the other, and if it grows.
+3. **A strategy only sees what had already arrived.** If nobody knows when something arrived, a delay is assumed, and the report says how much and in how many pieces of data.
+4. **The clocks are enough** if both sources have the time of reception in 90% of the time or more, and they do not move more than 50 ms around a line.
+5. **If they are not enough, the answer is "cannot be checked",** and never "survives". Only a case that loses with every delay can still get "does not survive", because it loses with any clock.
+
+**What it cannot separate:** one receiver cannot know if a source is 20 ms ahead or if its road is 20 ms shorter. It can know if the difference grows, because roads do not grow and clocks do.
+
+**"No extra delay" is not zero.** The recorder of the dataset receives half of the book 140 ms late or more. That is already inside, and the extra delay goes on top.
+
+**The case on paper** is the one that uses two sources: the book, and the price of Binance. The public files of Binance do not say when anybody received them. So on the eight days its clocks are not enough. It can only end as "does not survive" or "cannot be checked", unless there are days with both sources received by the same recorder.
+
 ## The days
 
 Eight, only Bitcoin of 5 minutes, chosen here by date and evenly apart:
@@ -20,8 +38,8 @@ Eight, only Bitcoin of 5 minutes, chosen here by date and evenly apart:
 
 ## How an order is filled
 
-1. **No look-ahead.** A decision only uses messages that the market had already sent. All the times are the ones of the market.
-2. **The delay** goes from the change that the strategy saw to its order reaching the market: 0, 50, 100, 250, 500 and 1,000 ms. An order that takes waits 150 ms more, the delay of the market in those days.
+1. **No look-ahead.** A decision only uses data that had already arrived, as [the clocks](#the-clocks-before-any-case) say. The same instant is too late.
+2. **The extra delay** goes from the moment when the data arrived to the order reaching the market: 0, 50, 100, 250, 500 and 1,000 ms. An order that takes waits 150 ms more, the delay of the market in those days.
 3. **An order that takes** gets only what is there when it arrives, level by level, up to its limit. It pays shares x rate x price x (1 - price). If the post says all or nothing, it is all or nothing, and each side is apart: one can fill and the other not.
 4. **An order that waits** pays nothing and receives no rebate. It is tried in two ways:
    - **Best:** it is the first of its queue. Any trade at its price fills it, up to the size of the trade.
@@ -63,16 +81,18 @@ No case runs until the four pass, and until each one has been seen failing with 
 
 | Answer | When |
 | --- | --- |
+| **Only works if you are faster than X ms** | It earns with no extra delay, and stops earning at 50, 100 or 250 ms. X is the first delay where it stops. This goes before "survives" |
 | **Survives in the simulation** | In all the ways that were tried, and with the delay that decides: it earns, the low end of the interval is over zero, it still earns without its best day, and it keeps half or more of the claim if they can be compared |
 | **Does not survive** | In all the ways: it loses, or keeps less than half of a claim that can be compared |
-| **Cannot be checked** | Some ways survive and others do not, there are fewer than 100 trades filled, or the data does not have what it needs. It says which |
+| **Cannot be checked** | Some ways survive and others do not, there are fewer than 100 trades filled, the clocks are not enough, or the data does not have what it needs. It says which |
 
 - **When a claim can be compared:** when it is from the same market and the same size. The 810 is of three coins, the 541 includes 15 minutes, and the 2,500 includes other coins, so for them only earning or losing decides. For 134.60, it is 134.60 in each pair: the size is the same, and the profit of a pair does not depend on how long its market lasts. For the one on paper, it is the 9.92% of each bet, from phase 1.
 - **The two rates are shown apart.** If a case survives with one and not with the other, that is its answer.
 
 ## What is always shown
 
-- The six delays, also the ones that do not decide.
+- **A table with the profit of each case with 0, 50, 250 and 1,000 ms of extra delay,** and the other two delays apart.
+- How far the clocks are at the start, the middle and the end, and how many pieces of data have an assumed delay.
 - **For each order that waited,** how much the middle price moved 1, 5 and 30 seconds after it was filled. Against it means that whoever sold knew more.
 - **How often Up plus Down cost less than 1,** before and after the fee, for how long, and with what size.
 - For the one on paper, the part that is filled at about 300 ms, against the 54% that it says it had. If they are far apart, the simulator or the post is wrong, and it is said.

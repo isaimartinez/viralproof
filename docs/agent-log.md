@@ -70,3 +70,17 @@ The first version passed its tests, and with 14 real minutes it took 47 seconds.
 
 **Noticed** by recording some minutes of the real channel before asking for 5 GB.
 **Rule:** the code is tried with a bit of real data, and timed, before asking the owner for a big download.
+
+### A late picture broke the book
+
+Some full pictures arrive up to 20 ms after changes that are newer. The code took them as the truth and forgot those changes, so the next pictures did not match either. 132 markets seemed bad, and after the correction only 100 fail that limit when the picture arrives, and none at the time that the picture says.
+
+First it was explained as "the same millisecond", with a table that grouped from 0 to 9 ms. A measure of exactly the same millisecond found 9 pictures, and not thousands.
+
+**Rule:** before blaming the data, look at some failures one by one. And a group of 0 to 9 is not a 0.
+
+### The recorder was never looked at
+
+The rule asked for a market that is whole in its first second. The recorder connects again in every market, so no market could pass. The description of the dataset did not say it.
+
+**Rule:** a limit about how something was recorded needs a look at how it is recorded, with a day that does not count.

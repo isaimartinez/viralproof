@@ -1,0 +1,84 @@
+{
+ "answer": "Not enough",
+ "markets": 288,
+ "good": 0,
+ "good_from_whole": 275,
+ "why_not_from_whole": {
+  "cut": 12,
+  "impossible": 1
+ },
+ "whole_after_ms": {
+  "first": 1321,
+  "median": 6402,
+  "last": 11201
+ },
+ "why_not": {
+  "starts late": 288,
+  "cut": 288,
+  "book is not equal": 100,
+  "impossible": 1
+ },
+ "left_out_by_hour": {
+  "00": 12,
+  "01": 12,
+  "02": 12,
+  "03": 12,
+  "04": 12,
+  "05": 12,
+  "06": 12,
+  "07": 12,
+  "08": 12,
+  "09": 12,
+  "10": 12,
+  "11": 12,
+  "12": 12,
+  "13": 12,
+  "14": 12,
+  "15": 12,
+  "16": 12,
+  "17": 12,
+  "18": 12,
+  "19": 12,
+  "20": 12,
+  "21": 12,
+  "22": 12,
+  "23": 12
+ },
+ "bytes": 5119096572,
+ "rows": 59945348,
+ "broken_rows": 0,
+ "kinds": {
+  "book": 867812,
+  "price_change": 58642652,
+  "last_trade_price": 433845,
+  "tick_size_change": 468
+ },
+ "pictures": 867000,
+ "pictures_equal": 859859,
+ "pictures_equal_at_their_time": 5377,
+ "impossible": 19139,
+ "trades": 433725,
+ "trades_seen": 342133,
+ "longest_silence": 7.189,
+ "clock_ms": {
+  "p5": 105,
+  "median": 140,
+  "p95": 204,
+  "p99": 413,
+  "can_decide": false
+ },
+ "cheap_pairs_before_fee": {
+  "times": 5,
+  "seconds": 0.0,
+  "median_ms": 0,
+  "p95_ms": 0,
+  "best_gap": 0.06
+ },
+ "cheap_pairs_after_fee": {
+  "times": 4,
+  "seconds": 0.0,
+  "median_ms": 0,
+  "p95_ms": 0,
+  "best_gap": 0.0503
+ }
+}

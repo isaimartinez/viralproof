@@ -86,3 +86,11 @@ The dataset asks for an account of the owner, and one day is 5 GB. So the rule o
 ## 20. No library, and no unpacking
 
 The files are gzip with one message in each line, which Python reads alone. The day is read in pieces of some hours at the same time, and is never written unpacked to the disk.
+
+## 21. The clocks go before the simulator
+
+Asked for by the owner. Each piece of data keeps the time of its source and the time when it was received, apart. Without the second one, a delay is assumed and said. An advantage that ends with 250 ms or less is "only works if you are faster than X ms", and one that depends on clocks that nobody could check is "cannot be checked". It changed the rule of phase 3 before the simulator existed, and the change has its date there.
+
+## 22. The rule of phase 2 stays, even if it says no
+
+All the markets failed because of how the recorder works. Changing the limit after seeing it would be choosing the answer. So the answer is "not enough", and the change is a proposal apart, for days that nobody has seen.
