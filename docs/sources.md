@@ -56,7 +56,7 @@ Since 2026-08-07, with an average of prices and not with the last one. In 5 minu
 
 ## Public accounts
 
-`https://data-api.polymarket.com/v2/`, with no key. `trades` does not say the fee. `activity` has the trades and the joined pairs. `user-pnl` has the profit by day. It is documented [here](https://docs.polymarket.com/api-reference/data-api/overview).
+`https://data-api.polymarket.com/v2/`, with no key. `trades` does not say the fee. `activity` has the trades and the joined pairs. `user-pnl` has the profit by day: `economic_pnl` is positions plus rebates, after fees, and a point at midnight closes the day before. It is documented [here](https://docs.polymarket.com/api-reference/data-api/overview).
 
 It answers with an error 503 when a week has too many trades, so a search must say which weeks it could not read.
 

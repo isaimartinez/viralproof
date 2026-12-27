@@ -1,0 +1,532 @@
+[
+ {
+  "id": "2500-a-day-at-99-cents",
+  "title": "2,500 dollars a day buying at 99 cents",
+  "claimed_a_day": 2500.0,
+  "post": "2026-12-26",
+  "history": {
+   "from": "2026-04-05",
+   "to": "2026-12-26",
+   "days": 266,
+   "a_day": 2352.01,
+   "of_the_claim": 0.9408,
+   "answer": "The history does not back it",
+   "last_days_that_do": null
+  },
+  "first_day": "2026-04-05",
+  "last_day": "2026-12-27",
+  "unfinished_day": "2026-12-27",
+  "read_until": "2026-12-27 20:14 UTC",
+  "missing_days": 0,
+  "until_the_post": {
+   "days": 266,
+   "winning_days": 215,
+   "profit": 625634.42,
+   "without_rebates": 605066.05,
+   "losing_streak": {
+    "days": 4,
+    "from": "2026-11-21",
+    "lost": 3599.73
+   },
+   "biggest_fall": {
+    "lost": 14303.44,
+    "days": 3,
+    "from": "2026-05-24",
+    "to": "2026-05-27",
+    "high": 138439.12
+   },
+   "one_good_month": {
+    "month": "2026-06",
+    "without_it": 1870.88,
+    "answer": false
+   },
+   "with_trades": {
+    "days": 258,
+    "winning_days": 213,
+    "a_day": 2424.65
+   }
+  },
+  "after_the_post": {
+   "days": 1,
+   "profit": 1788.74
+  },
+  "whole": {
+   "days": 267,
+   "winning_days": 216,
+   "profit": 627423.16,
+   "without_rebates": 606854.79,
+   "losing_streak": {
+    "days": 4,
+    "from": "2026-11-21",
+    "lost": 3599.73
+   },
+   "biggest_fall": {
+    "lost": 14303.44,
+    "days": 3,
+    "from": "2026-05-24",
+    "to": "2026-05-27",
+    "high": 138439.12
+   },
+   "one_good_month": {
+    "month": "2026-06",
+    "without_it": 1870.54,
+    "answer": false
+   },
+   "worst_day": {
+    "day": "2026-06-29",
+    "profit": -7624.47
+   },
+   "best_day": {
+    "day": "2026-07-21",
+    "profit": 20823.32
+   }
+  },
+  "months": [
+   {
+    "month": "2026-04",
+    "days": 26,
+    "winning_days": 22,
+    "profit": 93589.09,
+    "income": 2563.72,
+    "fees": -6165.97,
+    "volume": 13649788.92,
+    "trades": 96591.0,
+    "a_day": 3599.58
+   },
+   {
+    "month": "2026-05",
+    "days": 31,
+    "winning_days": 23,
+    "profit": 39848.02,
+    "income": 1140.05,
+    "fees": -11976.64,
+    "volume": 8214747.64,
+    "trades": 126028,
+    "a_day": 1285.42
+   },
+   {
+    "month": "2026-06",
+    "days": 30,
+    "winning_days": 28,
+    "profit": 184105.67,
+    "income": 4151.53,
+    "fees": -22445.73,
+    "volume": 18976179.29,
+    "trades": 218049,
+    "a_day": 6136.86
+   },
+   {
+    "month": "2026-07",
+    "days": 31,
+    "winning_days": 26,
+    "profit": 137241.38,
+    "income": 7870.4,
+    "fees": -18678.88,
+    "volume": 14327171.09,
+    "trades": 206341,
+    "a_day": 4427.14
+   },
+   {
+    "month": "2026-08",
+    "days": 31,
+    "winning_days": 22,
+    "profit": 29102.16,
+    "income": 2039.59,
+    "fees": -4696.53,
+    "volume": 12005066.6,
+    "trades": 97528,
+    "a_day": 938.78
+   },
+   {
+    "month": "2026-09",
+    "days": 30,
+    "winning_days": 23,
+    "profit": 51434.25,
+    "income": 1127.39,
+    "fees": -1593.78,
+    "volume": 10431093.64,
+    "trades": 71724,
+    "a_day": 1714.48
+   },
+   {
+    "month": "2026-10",
+    "days": 31,
+    "winning_days": 28,
+    "profit": 49309.4,
+    "income": 1115.06,
+    "fees": -360.72,
+    "volume": 8307594.99,
+    "trades": 82121,
+    "a_day": 1590.63
+   },
+   {
+    "month": "2026-11",
+    "days": 30,
+    "winning_days": 21,
+    "profit": 22274.51,
+    "income": 560.64,
+    "fees": -214.1,
+    "volume": 6858535.24,
+    "trades": 60316,
+    "a_day": 742.48
+   },
+   {
+    "month": "2026-12",
+    "days": 27,
+    "winning_days": 23,
+    "profit": 20518.68,
+    "income": 0.0,
+    "fees": -228.09,
+    "volume": 10845028.96,
+    "trades": 34847,
+    "a_day": 759.95
+   }
+  ]
+ },
+ {
+  "id": "541-a-day-small-trades",
+  "title": "541 dollars a day with trades of 2.80",
+  "claimed_a_day": 540.98,
+  "post": "2026-12-24",
+  "history": {
+   "from": "2026-10-25",
+   "to": "2026-12-24",
+   "days": 61,
+   "a_day": 521.89,
+   "of_the_claim": 0.9647,
+   "answer": "The history backs the claim",
+   "last_days_that_do": null
+  },
+  "first_day": "2026-10-15",
+  "last_day": "2026-12-27",
+  "unfinished_day": "2026-12-27",
+  "read_until": "2026-12-27 19:14 UTC",
+  "missing_days": 0,
+  "until_the_post": {
+   "days": 71,
+   "winning_days": 47,
+   "profit": 33184.34,
+   "without_rebates": 26650.75,
+   "losing_streak": {
+    "days": 2,
+    "from": "2026-10-23",
+    "lost": 379.76
+   },
+   "biggest_fall": {
+    "lost": 6670.19,
+    "days": 5,
+    "from": "2026-12-17",
+    "to": "2026-12-22",
+    "high": 36534.64
+   },
+   "one_good_month": {
+    "month": "2026-11",
+    "without_it": 370.81,
+    "answer": false
+   },
+   "with_trades": {
+    "days": 61,
+    "winning_days": 42,
+    "a_day": 525.38
+   }
+  },
+  "after_the_post": {
+   "days": 3,
+   "profit": -35402.2
+  },
+  "whole": {
+   "days": 74,
+   "winning_days": 48,
+   "profit": -2217.86,
+   "without_rebates": -9457.38,
+   "losing_streak": {
+    "days": 2,
+    "from": "2026-10-23",
+    "lost": 379.76
+   },
+   "biggest_fall": {
+    "lost": 38752.5,
+    "days": 10,
+    "from": "2026-12-17",
+    "to": "2026-12-27",
+    "high": 36534.64
+   },
+   "one_good_month": {
+    "month": "2026-11",
+    "without_it": -459.07,
+    "answer": null
+   },
+   "worst_day": {
+    "day": "2026-12-27",
+    "profit": -34729.93
+   },
+   "best_day": {
+    "day": "2026-12-23",
+    "profit": 5779.31
+   }
+  },
+  "months": [
+   {
+    "month": "2026-10",
+    "days": 17,
+    "winning_days": 11,
+    "profit": 3211.4,
+    "income": 1583.6,
+    "fees": 0.0,
+    "volume": 286289.17,
+    "trades": 71057.0,
+    "a_day": 188.91
+   },
+   {
+    "month": "2026-11",
+    "days": 30,
+    "winning_days": 20,
+    "profit": 17981.06,
+    "income": 3657.45,
+    "fees": -38.39,
+    "volume": 993023.2,
+    "trades": 214637,
+    "a_day": 599.37
+   },
+   {
+    "month": "2026-12",
+    "days": 27,
+    "winning_days": 17,
+    "profit": -23410.32,
+    "income": 1998.47,
+    "fees": -2354.96,
+    "volume": 3113093.83,
+    "trades": 540907,
+    "a_day": -867.05
+   }
+  ]
+ },
+ {
+  "id": "bot-810-a-day",
+  "title": "The bot that earns 810 dollars a day",
+  "claimed_a_day": 810.0,
+  "post": "2026-11-09",
+  "history": {
+   "from": "2025-12-03",
+   "to": "2026-11-09",
+   "days": 342,
+   "a_day": 892.09,
+   "of_the_claim": 1.1013,
+   "answer": "The history backs the claim",
+   "last_days_that_do": null
+  },
+  "first_day": "2025-12-03",
+  "last_day": "2026-12-27",
+  "unfinished_day": "2026-12-27",
+  "read_until": "2026-12-27 20:14 UTC",
+  "missing_days": 0,
+  "until_the_post": {
+   "days": 342,
+   "winning_days": 265,
+   "profit": 305094.64,
+   "without_rebates": 276096.56,
+   "losing_streak": {
+    "days": 3,
+    "from": "2026-02-23",
+    "lost": 399.86
+   },
+   "biggest_fall": {
+    "lost": 6247.82,
+    "days": 2,
+    "from": "2026-11-05",
+    "to": "2026-11-07",
+    "high": 310522.95
+   },
+   "one_good_month": {
+    "month": "2026-07",
+    "without_it": 782.48,
+    "answer": false
+   },
+   "with_trades": {
+    "days": 338,
+    "winning_days": 262,
+    "a_day": 900.6
+   }
+  },
+  "after_the_post": {
+   "days": 48,
+   "profit": 8893.21
+  },
+  "whole": {
+   "days": 390,
+   "winning_days": 291,
+   "profit": 313987.85,
+   "without_rebates": 284549.32,
+   "losing_streak": {
+    "days": 6,
+    "from": "2026-11-27",
+    "lost": 2295.97
+   },
+   "biggest_fall": {
+    "lost": 6247.82,
+    "days": 2,
+    "from": "2026-11-05",
+    "to": "2026-11-07",
+    "high": 310522.95
+   },
+   "one_good_month": {
+    "month": "2026-07",
+    "without_it": 702.63,
+    "answer": false
+   },
+   "worst_day": {
+    "day": "2026-11-07",
+    "profit": -4951.86
+   },
+   "best_day": {
+    "day": "2026-07-19",
+    "profit": 7787.67
+   }
+  },
+  "months": [
+   {
+    "month": "2025-12",
+    "days": 29,
+    "winning_days": 25,
+    "profit": 6615.93,
+    "income": 0.0,
+    "fees": 0.0,
+    "volume": 154442.94,
+    "trades": 22884.0,
+    "a_day": 228.14
+   },
+   {
+    "month": "2026-01",
+    "days": 31,
+    "winning_days": 19,
+    "profit": 3761.24,
+    "income": 112.17,
+    "fees": 0,
+    "volume": 116959.74,
+    "trades": 23944,
+    "a_day": 121.33
+   },
+   {
+    "month": "2026-02",
+    "days": 28,
+    "winning_days": 21,
+    "profit": 4519.84,
+    "income": 46.95,
+    "fees": 0,
+    "volume": 81945.65,
+    "trades": 31996,
+    "a_day": 161.42
+   },
+   {
+    "month": "2026-03",
+    "days": 31,
+    "winning_days": 21,
+    "profit": 41487.53,
+    "income": 1014.42,
+    "fees": 0,
+    "volume": 846157.73,
+    "trades": 482703,
+    "a_day": 1338.31
+   },
+   {
+    "month": "2026-04",
+    "days": 30,
+    "winning_days": 26,
+    "profit": 38585.54,
+    "income": 2363.08,
+    "fees": 0,
+    "volume": 657772.2,
+    "trades": 245281,
+    "a_day": 1286.18
+   },
+   {
+    "month": "2026-05",
+    "days": 31,
+    "winning_days": 24,
+    "profit": 15712.41,
+    "income": 1898.16,
+    "fees": 0,
+    "volume": 449358.21,
+    "trades": 209971,
+    "a_day": 506.85
+   },
+   {
+    "month": "2026-06",
+    "days": 30,
+    "winning_days": 24,
+    "profit": 15051.38,
+    "income": 815.21,
+    "fees": 0,
+    "volume": 205259.86,
+    "trades": 92039,
+    "a_day": 501.71
+   },
+   {
+    "month": "2026-07",
+    "days": 31,
+    "winning_days": 24,
+    "profit": 61743.0,
+    "income": 6252.54,
+    "fees": 0,
+    "volume": 2003869.74,
+    "trades": 389422,
+    "a_day": 1991.71
+   },
+   {
+    "month": "2026-08",
+    "days": 31,
+    "winning_days": 25,
+    "profit": 58608.26,
+    "income": 9006.17,
+    "fees": 0,
+    "volume": 2424486.11,
+    "trades": 669205,
+    "a_day": 1890.59
+   },
+   {
+    "month": "2026-09",
+    "days": 30,
+    "winning_days": 26,
+    "profit": 29950.7,
+    "income": 4050.08,
+    "fees": 0,
+    "volume": 1377412.18,
+    "trades": 248927,
+    "a_day": 998.36
+   },
+   {
+    "month": "2026-10",
+    "days": 31,
+    "winning_days": 25,
+    "profit": 30768.29,
+    "income": 2220.25,
+    "fees": 0,
+    "volume": 787131.34,
+    "trades": 106446,
+    "a_day": 992.53
+   },
+   {
+    "month": "2026-11",
+    "days": 30,
+    "winning_days": 20,
+    "profit": 6451.5,
+    "income": 1659.49,
+    "fees": 0,
+    "volume": 605762.88,
+    "trades": 100955,
+    "a_day": 215.05
+   },
+   {
+    "month": "2026-12",
+    "days": 27,
+    "winning_days": 11,
+    "profit": 732.23,
+    "income": 0.0,
+    "fees": 0,
+    "volume": 68452.4,
+    "trades": 29560,
+    "a_day": 27.12
+   }
+  ]
+ }
+]

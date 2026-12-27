@@ -10,7 +10,9 @@ It starts with money. For a post such as "my bot earns 810 dollars a day", the q
 - **Two pass the arithmetic.** Their numbers can be true, which does not mean that the strategy earns.
 - **Three cannot be checked yet,** because the post leaves out something necessary.
 
-[All the numbers](docs/phase-1.md). None is a final answer: that needs the real order book.
+**The three public accounts earned what the posts say, or almost, and much less now.** One went from 32,512 dollars of profit to a loss, three days after its post. [Month by month](docs/phase-1.5.md).
+
+[All the arithmetic](docs/phase-1.md). None is a final answer: that needs the real order book.
 
 **This is not investment advice.** It never trades. It has no keys, no wallet and no account, and it only reads public data.
 
@@ -50,6 +52,12 @@ Do the arithmetic of the six cases:
 
 ```bash
 python3 scripts/check.py
+```
+
+Add up the public history of the accounts. The addresses are not in the repository:
+
+```bash
+python3 scripts/history.py
 ```
 
 See what is left of buying both sides at once:

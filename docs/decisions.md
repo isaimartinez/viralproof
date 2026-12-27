@@ -66,3 +66,11 @@ The owner asked to recalculate the trade of 134.60 and to look for it in the pub
 ## 15. The rule goes first, in its own commit
 
 [`phase-1-rule.md`](phase-1-rule.md) was committed before the code of phase 1, so its history shows that it did not change to fit the results. The numbers that a card has only in its notes, and the ranges, are in `inputs/`. The approved cards are not touched.
+
+## 16. The profit of the platform, checked by samples
+
+Phase 1.5 uses the daily series of the platform. The three accounts have 4.5 million trades, so only seven days were calculated apart. The results in git are by month, plus the dates of the best and worst days. The addresses and each day stay out.
+
+## 17. Answers by the letter
+
+The case of 2,500 keeps 94.1% and the rule asks for 95%, so the answer is "does not back it", and the report says that it is by one point. The days with trades were added after seeing the data. They are shown, and do not decide.

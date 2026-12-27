@@ -46,3 +46,18 @@ A test compares the saved results with new ones, so any broken formula made it f
 
 **Noticed** by breaking each formula and saving the results before running the tests.
 **Rule:** comparing with a saved result says that something changed, and not that it was right. Each number that is told to people has its own calculation by hand.
+
+## Phase 1.5: the public history
+
+### Cash is not profit
+
+To check the series, all the money in and out of one day was added up. One account seemed to earn 18,502 dollars in a day when the series said -155. It had collected old bets that day.
+
+**Noticed** because the two numbers did not match.
+**Rule:** the profit of a day is compared market by market, and with enough days after it to collect.
+
+### 61 days were not 61 days in a row
+
+The card assumed that the 61 days of a post were the last 61. They were the days with trades, in 71. The assumption was marked, so it was easy to correct.
+
+**Rule:** a number of days in a post can leave out the ones without trades. Both averages are shown.
