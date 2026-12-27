@@ -79,6 +79,20 @@ What the post leaves out is tried in all these ways. None is chosen later.
 - **2,500** also has tiny bets under 0.10 that gave 38% of its profit. It does not say how it chooses them, so they are left out, and it is said.
 - **68 to 5,249** is not in Polymarket, and does not enter.
 
+### The details, before the eight days
+
+Added on 2026-12-27, before having any of the eight days and before running any case. They say how each line of the table was understood.
+
+- **134.60:** what 3,430 shares cost is read level by level in the book that it sees. It sends both orders at once, with the last price that it needs. If only one is filled, it sells it at once, as the post says. Selling Up is the same as buying Down, so it buys the other side at any price, and pays that fee too. It can try again after each answer.
+- **810:** every 5 seconds it puts 3 dollars at each cent under the best sale where it has nothing waiting. An order stays until it is filled or until the last minute.
+- **541:** one order for each side, that follows the best purchase. When it is filled, it puts another. It goes on until the end, because the post does not say when it stops.
+- **2,500 taking:** from its second on, it takes any side for sale at 0.99 to 0.999, until its money for that market is used. **Waiting:** its order follows the best purchase of the side that is at 0.99 or more, and leaves if that falls under 0.99.
+- **10,000 on paper:** the chance is the one of its code. The result depends on the average price of the last 60 seconds against the 60 before the start, the price moves without a direction, and its speed is the one of the last 10 minutes, times 1.2. The code uses Chainlink with Binance. Here everything comes from Binance, because there is no Chainlink for the days of December. **It is assumed that each price of Binance arrives 100 ms after its time.** The first market of each day is left out, because it needs the minutes before.
+- **Its own fills:** a strategy knows them at once. That is in favour of it.
+- **Trades filled** are orders with something filled.
+- **Each way has its own answer,** the first of the table below that fits. If all the ways of a case agree, that is the answer of the case. If not, it "cannot be checked", and all are shown.
+- **An order that waits is only filled by a trade,** as said above. If the sellers come down to its price and nobody trades, it keeps waiting.
+
 ## The four controls, before any case
 
 No case runs until the four pass, and until each one has been seen failing with something broken on purpose.

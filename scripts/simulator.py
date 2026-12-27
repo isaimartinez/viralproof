@@ -75,6 +75,19 @@ class View:
         book = self._engine.seen[token]
         return (book.bids if side == BID else book.asks).get(price, 0.0)
 
+    def cost(self, token: int, shares: float) -> tuple[int, float, float] | None:
+        """To buy so many, level by level, in the book that it sees: the last price, the dollars and the fee."""
+        left = shares
+        dollars = paid = 0.0
+        for price, size in sorted(self._engine.seen[token].asks.items()):
+            some = min(left, size)
+            dollars += some * price / ONE
+            paid += fee(some, price, self._player.rate)
+            left -= some
+            if left <= 1e-9:
+                return price, dollars, paid
+        return None
+
     def buy(self, token: int, price: int, how: str, shares: float | None = None, dollars: float | None = None) -> int:
         return self._engine.send(self._player, token, price, how, shares, dollars)
 
@@ -87,11 +100,14 @@ class View:
 
 
 class Strategy:
-    """`begin` when the book is whole. `see` each time that a best price changes."""
+    """`begin` when the book is whole. `see` each time that a best price changes. `answer` for its own orders."""
 
     def begin(self, view: View) -> None: ...
 
     def see(self, view: View) -> None: ...
+
+    def answer(self, view: View, number: int, fills: list["Fill"], waiting: float) -> None:
+        """What happened with an order: what was filled now, and the shares that keep waiting. It is known at once."""
 
 
 class Player:
@@ -183,6 +199,7 @@ class Engine:
                 left -= shares
                 if order.left <= 1e-9:
                     del player.waiting[order.number]
+                self.tell(player, order, 1, order.left)
                 if left <= 1e-9:
                     break
 
@@ -242,10 +259,13 @@ class Engine:
     def cross(self, player: Player, order: Order) -> None:
         if order.number in player.cancelled:
             return
+        before = len(player.fills)
         for price, shares in self.reachable(player, order):
             self.buy(player, order, price, min(shares, order.left))
         if order.left > 1e-9:
             player.waiting[order.number] = order
+        if len(player.fills) > before:
+            self.tell(player, order, len(player.fills) - before, max(0.0, order.left))
 
     def reachable(self, player: Player, order: Order) -> list[tuple[int, float]]:
         """What is for sale up to its limit, without what this player already took from the same offer."""
@@ -257,7 +277,15 @@ class Engine:
                 found.append((price, size))
         return found
 
+    def tell(self, player: Player, order: Order, new: int, waiting: float) -> None:
+        player.strategy.answer(View(player, self), order.number, player.fills[-new:] if new else [], waiting)
+
     def take(self, player: Player, order: Order) -> None:
+        before = len(player.fills)
+        self.take_now(player, order)
+        self.tell(player, order, len(player.fills) - before, 0.0)
+
+    def take_now(self, player: Player, order: Order) -> None:
         there = self.reachable(player, order)
         if order.shares is not None:
             order.left = order.shares
