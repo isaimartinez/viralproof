@@ -1,0 +1,17 @@
+[post]
+final = 5249.71
+claimed_fees = 171.64
+balances = [68.30, 101, 150, 223, 331, 491]
+first_five = 423
+last_five = 4520
+example_coins = 166272
+example_price = 0.1302
+example_profit = 523.68
+
+[assumed.fee_pct]
+range = [0.02, 0.05]
+why = "The exchange is missing. These are the maker and taker fees, in % of each side, of a regular account in the biggest one"
+
+[assumed.slippage_pct]
+range = [0.0, 0.05]
+why = "The post says that it is not counted. In % of the price, in each side. The high end is as much as the taker fee"

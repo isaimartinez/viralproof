@@ -1,0 +1,5 @@
+[post]
+coins = 3
+high_price = 0.90
+high_return_pct = [1.5, 3]
+low_pays_times = [20, 30]

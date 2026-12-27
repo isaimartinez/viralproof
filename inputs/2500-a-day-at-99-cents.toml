@@ -1,0 +1,9 @@
+[post]
+example_cost = 28946
+example_profit = 292
+cheap_profit_pct = 38
+cheap_volume_pct = 0.24
+
+[assumed.rate]
+range = [0.0, 0.05]
+why = "The post does not say if it waits, which is free, or takes, which pays 0.05 in Bitcoin and 0.01 in the rest"

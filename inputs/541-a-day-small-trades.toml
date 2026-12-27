@@ -1,0 +1,15 @@
+[post]
+days = 61
+claimed_a_day = 541
+trading = 26550
+fees = 54
+open_positions = 76
+volume = 7540000
+lost_under_40 = 391000
+won_from_40 = 417000
+per_market_pct = 0.7
+trades_per_market = 139
+
+[assumed.average_price]
+range = [0.40, 0.60]
+why = "It buys both sides, and the two add up to about 1. The post does not give it"

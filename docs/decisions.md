@@ -62,3 +62,7 @@ The post of the 10,000 on paper shares its code. It was read, and not run. What 
 ## 14. A first look before the phases
 
 The owner asked to recalculate the trade of 134.60 and to look for it in the public account before the rest. It is in [`case-134-net.md`](case-134-net.md), and it does not replace phases 1 and 3.
+
+## 15. The rule goes first, in its own commit
+
+[`phase-1-rule.md`](phase-1-rule.md) was committed before the code of phase 1, so its history shows that it did not change to fit the results. The numbers that a card has only in its notes, and the ranges, are in `inputs/`. The approved cards are not touched.

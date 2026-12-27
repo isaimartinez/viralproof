@@ -1,0 +1,13 @@
+[post]
+days_at_most = 14
+live_budget = 1000
+live_profit = 500
+live_days = 2
+
+[assumed.price]
+range = [0.30, 0.70]
+why = "It buys when the market has not made up its mind. The code has no limit of price"
+
+[assumed.rate]
+range = [0.05, 0.07]
+why = "0.07 in October, when it was on paper, and 0.05 since 2026-11-20"
