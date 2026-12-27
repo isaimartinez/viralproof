@@ -4,7 +4,7 @@ A smoke detector for posts on X that share a repository or a method to achieve s
 
 It starts with money. For a post such as "my bot earns 810 dollars a day", the question is if the strategy still earns after fees, delays and orders that only fill in part.
 
-**What it found so far:** a trade of "134.60 dollars net" leaves 52.44 with the real fee, and it is not in the public account that its post links. [The first look](docs/case-134-net.md). The project is in phase 0: six posts have a draft card, and none has a final answer.
+**What it found so far:** a trade of "134.60 dollars net" leaves 52.44 with the real fee, and it is not in the public account that its post links. [The first look](docs/case-134-net.md). The project is in phase 0: six posts have a card, one of them approved, and none has a final answer.
 
 **This is not investment advice.** It never trades. It has no keys, no wallet and no account, and it only reads public data.
 

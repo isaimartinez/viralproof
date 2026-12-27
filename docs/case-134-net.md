@@ -1,6 +1,6 @@
 # First look: 134.60 dollars net in one trade
 
-Looked at on 2026-12-27. [The card](../cards/134-net-in-one-trade.toml) is a draft. This is not the final answer: that needs phase 3.
+Looked at on 2026-12-27. [The card](../cards/134-net-in-one-trade.toml) was approved by the owner that day. This is not the final answer: that needs phase 3.
 
 **The trade does not add up, and it is not in the account that the post links.** With the fee of these markets it leaves 52.44 dollars and not 134.60, if it could be made at all.
 

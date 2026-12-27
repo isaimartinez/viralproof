@@ -1,6 +1,6 @@
 # Status
 
-**Now:** phase 0, on 2026-12-27. The six cards are filled, and the first case has [a first look](case-134-net.md). **Stopped until the owner approves the cards.**
+**Now:** phase 0, on 2026-12-27. The six cards are filled. The owner approved the one of 134.60, which has [a first look](case-134-net.md). **Stopped until the owner approves the other five.**
 
 **The question:** does what a viral post claims hold up? The first cases are about trading, so there it means: does the strategy still earn after fees, delays and orders that only fill in part?
 
@@ -54,5 +54,5 @@ The details and links are in [`sources.md`](sources.md).
 
 ## What the owner must decide
 
-1. The approval of the cards, starting with the one of 134.60.
+1. The approval of the other five cards.
 2. Later, with the first case that needs it: if the code of a post can run in an isolated place. Today it cannot.
