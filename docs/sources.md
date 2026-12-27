@@ -21,6 +21,8 @@ What the markets answer today is in `reference/fees.jsonl`: 0.05 for Bitcoin and
 | August 22, September 10, October 1 and 15, November 1 and 15 | 0.01 | 0.01 | 0.07 |
 | December 1, 10 and 20 | 0.05 | 0.01 | 0.05 and 0.01 |
 
+The code of one of the cases, from October, also uses 0.07.
+
 It is not known why. The markets before November 20 have the type `crypto_fees_v2`, the same as Ethereum today, so the API may be giving the present rate of that type.
 
 ## Rebates
@@ -38,11 +40,21 @@ For whoever takes an order, in crypto. From the [changelog](https://docs.polymar
 | 2026-09-04, 14:00 UTC | 150 ms |
 | 2026-12-18, between 15:00 and 16:00 UTC | 100 ms, **announced and not confirmed** |
 
+**A user mentions 50 ms.** It was true from August 17 to September 4, and the source is the official one. The 20 ms of June 10 are of another product, the perpetual futures.
+
+While it is held, an order cannot be cancelled: [Order lifecycle](https://docs.polymarket.com/concepts/order-lifecycle).
+
 The markets of today have `itode: true`, which says that the delay exists and not how long it is.
 
 ## How the winner is decided
 
 Since 2026-08-07, with an average of prices and not with the last one. In 5 minutes it is the average of 60 seconds since August 14, and of 30 before. In 15 minutes it is of 60. [Changelog](https://docs.polymarket.com/changelog/predictions).
+
+## Public accounts
+
+`https://data-api.polymarket.com/v2/`, with no key. `trades` does not say the fee. `activity` has the trades and the joined pairs. `user-pnl` has the profit by day. It is documented [here](https://docs.polymarket.com/api-reference/data-api/overview).
+
+It answers with an error 503 when a week has too many trades, so a search must say which weeks it could not read.
 
 ## Data
 

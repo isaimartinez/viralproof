@@ -1,6 +1,6 @@
 # Status
 
-**Now:** phase 0, on 2026-12-27. The format of the cards is ready, and the three cards are drafts. **Stopped until the owner brings the posts and approves the cards.**
+**Now:** phase 0, on 2026-12-27. The six cards are filled, and the first case has [a first look](case-134-net.md). **Stopped until the owner approves the cards.**
 
 **The question:** does what a viral post claims hold up? The first cases are about trading, so there it means: does the strategy still earn after fees, delays and orders that only fill in part?
 
@@ -8,21 +8,33 @@
 
 | Phase | Delivers | State |
 | --- | --- | --- |
-| **0. Cards** | The format, and three cards that say what each post leaves out. **Stop** | Waiting for the posts |
+| **0. Cards** | The format, and six cards that say what each post leaves out. **Stop** | Waiting for the owner to approve them |
 | **1. The arithmetic** | `check`: profit after fees, break-even, trades that the claim needs, what a bad trade costs, and numbers that contradict each other. No past data. **Stop** | |
+| **1.5. The public history** | For the posts that link an account: profit by month, worst streak, and if the average comes from one good month. Only added results, and nothing about who is behind | |
 | **2. Is the data enough?** | One day of Bitcoin, the book rebuilt and compared with the full pictures, and the rule of phase 3 in writing. **Stop** | |
-| **3. The real book** | A small simulator with fees, delays and partial fills, after four controls pass. **Stop** | |
+| **3. The real book** | A small simulator with fees, delays and partial fills, after four controls pass. For each order that waited, how much the price moved 1, 5 and 30 seconds after it was filled. How often and for how long Up plus Down cost less than 1. **Stop** | |
 | **4. The report** | `report/index.html`, with one page for each case, and `summary.json` | |
 
-## Phase 0: what each card lacks
+## The six cases, in order
 
-Nobody has read the posts for this project yet, so nothing is `said`. What the owner remembers is in each card as a hint.
+The posts were read on 2026-12-27. Only the text, and not the videos.
 
-| Card | Remembered | What matters the most |
+| Card | What stops the arithmetic | Phases |
 | --- | --- | --- |
-| [The bot of 810 dollars a day](../cards/bot-810-a-day.toml) | 810 dollars, one day | What it buys, and if it takes orders or waits. Without that there is not even a kind |
-| [The arbitrage of 134.60 net](../cards/arbitrage-134-net.toml) | Bitcoin, 134.60, "net" | The price of each side, the shares, and the date |
-| [From 68 to 5,249 in 11 trades](../cards/68-to-5249-in-11-trades.toml) | 68, 5,249, 11 trades, 20x, simulated | The platform, how much of the balance goes in each trade, and the price when it enters and leaves |
+| [134.60 net in one trade](../cards/134-net-in-one-trade.toml) | The day. [There is already a first look](case-134-net.md) | 1 and 3 |
+| [810 dollars a day](../cards/bot-810-a-day.toml) | The days of the average, how many trades, and the rebates | 1, 1.5 and 3 |
+| [From 68 to 5,249 in 45 hours](../cards/68-to-5249-in-11-trades.toml) | If it takes orders or waits | 1. Not Polymarket |
+| [10,000 to 50,016 on paper](../cards/paper-10k-to-50k.toml) | The price, how many trades and how many win | 1 and 3 |
+| [541 a day with trades of 2.80](../cards/541-a-day-small-trades.toml) | The price of each purchase | 1, 1.5 and 3 |
+| [2,500 a day at 99 cents](../cards/2500-a-day-at-99-cents.toml) | If it takes orders or waits, the size, how many trades and how many win | 1, 1.5 and 3 |
+
+**Who waits and who takes.** The fee only touches the ones that take.
+
+| | Cases |
+| --- | --- |
+| Wait in the queue, so the danger is who sells to them | 810 a day, and 541 a day |
+| Take at once, so they pay the fee and the delay | 134.60 net, and 10,000 on paper: its code says so |
+| The post does not say | 68 to 5,249, and 2,500 a day at 99 cents |
 
 ## What was checked, and changes the plan
 
@@ -42,5 +54,5 @@ The details and links are in [`sources.md`](sources.md).
 
 ## What the owner must decide
 
-1. The text or the link of the three posts, and then the approval of the cards.
+1. The approval of the cards, starting with the one of 134.60.
 2. Later, with the first case that needs it: if the code of a post can run in an isolated place. Today it cannot.

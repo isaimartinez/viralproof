@@ -1,0 +1,81 @@
+id = "2500-a-day-at-99-cents"
+title = "2,500 dollars a day buying at 99 cents"
+kind = "directional"
+platform = "polymarket"
+status = "draft"
+post_read = true
+post_date = 2026-12-26
+public_history = true
+
+[market]
+origin = "said"
+value = "crypto, up or down in 5 and 15 minutes"
+
+[dates]
+origin = "missing"
+
+[buys]
+origin = "said"
+value = "almost certain results, and very small bets on almost impossible ones"
+note = "Almost 99% of what it spends goes to the first. The second is 0.24%, and gave 38% of the profit that the author could assign"
+
+[entry]
+origin = "said"
+value = "the almost certain ones near the end, and the cheap ones before"
+
+[exit]
+origin = "said"
+value = "waits for the result. It never sells"
+
+[order_type]
+origin = "missing"
+
+[execution]
+origin = "missing"
+note = "It does not say. This decides the case: at 0.99, the fee of Bitcoin takes about 5% of what a good trade earns"
+
+[price]
+origin = "said"
+value = [0.99, 0.999]
+unit = "USD"
+note = "The cheap ones, from 0.01 to 0.09"
+
+[size]
+origin = "missing"
+note = "One example of 28,946 USD that earned 292. The usual size is missing"
+
+[trades]
+origin = "missing"
+
+[win_rate]
+origin = "missing"
+note = "At 0.99, one loss takes what 99 good trades earn"
+
+[delay]
+origin = "missing"
+
+[fill_rate]
+origin = "missing"
+
+[capital]
+origin = "missing"
+
+[claimed_profit]
+origin = "said"
+value = 2500
+unit = "USD"
+
+[claimed_period]
+origin = "said"
+value = "one day"
+note = "An average, and it does not say of how many days"
+
+[claimed_after_fees]
+origin = "missing"
+
+[rebates]
+origin = "missing"
+
+[evidence]
+origin = "said"
+value = "the public history of an account"

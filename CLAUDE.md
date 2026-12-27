@@ -6,6 +6,7 @@ A smoke detector for posts on X that share a repository or a method to achieve s
 | --- | --- |
 | `docs/STATUS.md` | Current phase, results, what is left and what the owner must decide |
 | `docs/cards.md` | The format of a card, and how a post becomes one |
+| `docs/case-134-net.md` | The first look at the first case |
 | `docs/decisions.md` | What was chosen, and why |
 | `docs/sources.md` | Fees, delays, data and the open simulator, with link and date |
 | `docs/agent-log.md` | What went wrong, and the rule that it left |
@@ -23,6 +24,7 @@ A smoke detector for posts on X that share a repository or a method to achieve s
 - **The rate of an old market never comes from the API.** It answers with a newer one. Use the rate of its day, from `docs/sources.md`.
 - **The code of the open simulator is not copied.** Part of it is LGPL-3.0, and this repository is MIT.
 - **Ask first** before installing something, downloading more than 1 GB, creating a remote repository or pushing.
+- **A public account is only added up.** Its results by month, and nothing about who is behind.
 - **Stop at the end of phases 0, 1, 2 and 3,** so the owner can look.
 - One commit per phase, with `docs/STATUS.md`, `docs/decisions.md` and `docs/agent-log.md` up to date. Conventional Commits, with no co-author line.
 - **English everywhere:** code, docs, cards, reports and commits.

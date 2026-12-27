@@ -24,6 +24,7 @@ GOOD = {
     "status": "approved",
     "approved_on": date(2026, 12, 27),
     "post_read": True,
+    "post_date": date(2026, 12, 1),
     **{name: {"origin": "said", "value": 1} for name in FIELDS},
 }
 DRAFT = GOOD | {"status": "draft"}
@@ -97,6 +98,16 @@ class Format(unittest.TestCase):
         self.fails(card, "needs its date")
         self.assertTrue(any("before its post is read" in p for p in problems(changed(post_read=False))))
 
+    def test_a_post_that_was_read_has_a_date(self):
+        card = changed()
+        del card["post_date"]
+        self.fails(card, "has a date")
+
+    def test_where_it_was_said(self):
+        self.assertEqual(problems(changed(price={"origin": "said", "value": 1, "where": "repository"})), [])
+        self.fails(changed(price={"origin": "said", "value": 1, "where": "a comment"}), "post or repository")
+        self.fails(changed(price={"origin": "missing", "where": "post"}), "post or repository")
+
     def test_no_links_accounts_or_accusations(self):
         for text, words in (
             ("see https://example.com/1", "a link"),
@@ -123,7 +134,7 @@ class Real(unittest.TestCase):
 
     def test_the_cards_of_this_repository(self):
         files = sorted((ROOT / "cards").glob("*.toml"))
-        self.assertEqual(len(files), 3)
+        self.assertEqual(len(files), 6)
         for file in files:
             with self.subTest(file.name):
                 card = tomllib.loads(file.read_text(encoding="utf-8"))

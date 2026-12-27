@@ -1,0 +1,90 @@
+id = "541-a-day-small-trades"
+title = "541 dollars a day with trades of 2.80"
+kind = "market_maker"
+platform = "polymarket"
+status = "draft"
+post_read = true
+post_date = 2026-12-24
+public_history = true
+
+[market]
+origin = "said"
+value = "Bitcoin, up or down in 5 and 15 minutes"
+
+[dates]
+origin = "assumed"
+value = "2026-10-24 to 2026-12-24"
+why = "It says 61 days of trading, and this counts them back from the post"
+note = "The fee and the rebates changed in the middle, on 2026-11-20"
+
+[buys]
+origin = "said"
+value = "both sides, in 99.6% of the markets of 5 minutes"
+
+[entry]
+origin = "said"
+value = "only after the market starts"
+
+[exit]
+origin = "missing"
+note = "It has a few open positions, but it does not say if it ever sells"
+
+[order_type]
+origin = "said"
+value = "limit"
+
+[execution]
+origin = "said"
+value = "waits in the queue"
+note = "It also paid 54 USD of fees, so a small part did take orders"
+
+[price]
+origin = "missing"
+note = "It only says that the shares under 0.40 lost 391,000 and the rest won 417,000"
+
+[size]
+origin = "said"
+value = 2.8
+unit = "USD"
+
+[trades]
+origin = "said"
+value = 54300
+unit = "a day, now"
+note = "7.54 million in 61 days, at 2.80 each, gives about 44,000 a day"
+
+[win_rate]
+origin = "said"
+value = "42 of 61 days"
+note = "Of days, and not of trades"
+
+[delay]
+origin = "missing"
+
+[fill_rate]
+origin = "missing"
+
+[capital]
+origin = "missing"
+
+[claimed_profit]
+origin = "said"
+value = 33000
+unit = "USD"
+
+[claimed_period]
+origin = "said"
+value = "61 days"
+
+[claimed_after_fees]
+origin = "said"
+value = true
+
+[rebates]
+origin = "said"
+value = 6530
+unit = "USD"
+
+[evidence]
+origin = "said"
+value = "the public history of an account"

@@ -30,32 +30,40 @@ FIELDS = {
     "size": "shares or dollars in each trade",
     "trades": "how many trades in the claimed period",
     "win_rate": "how many trades end well",
+    "target": "how far the price goes before it takes the profit",
+    "stop": "how far the price goes before it takes the loss",
+    "delay": "how long an order takes to arrive",
+    "fill_rate": "how many orders are filled",
     "leverage": "times the money that it puts in",
     "capital": "money it starts with",
     "claimed_profit": "what the post says that it earns",
     "claimed_period": "in how much time",
     "claimed_after_fees": "if that is after fees",
+    "rebates": "how much of the profit the platform pays",
     "evidence": "real money, simulated, or past data",
 }
-KINDS = {"directional", "two_sided", "leveraged", "unknown"}
 ORIGINS = {"said", "assumed", "missing"}
-HEAD = {"id", "title", "kind", "platform", "status", "post_read", "approved_on"}
-KEYS = {"origin", "value", "range", "unit", "why", "remembered", "note"}
+HEAD = {"id", "title", "kind", "platform", "status", "post_read", "post_date", "public_history", "approved_on"}
+KEYS = {"origin", "value", "range", "unit", "where", "why", "remembered", "note"}
+WHERE = {"post", "repository"}
 
 # Without these the arithmetic of phase 1 has no answer.
-ALWAYS = {"market", "dates", "execution", "price", "size", "trades", "claimed_profit", "claimed_period"}
+ALWAYS = {"market", "dates", "execution", "size", "trades", "claimed_profit", "claimed_period"}
 NEEDED = {
-    "directional": ALWAYS | {"win_rate", "exit"},
-    "two_sided": ALWAYS | {"second_price"},
-    "leveraged": ALWAYS | {"leverage", "capital", "exit"},
-    "unknown": ALWAYS | {"buys"},
+    "directional": ALWAYS | {"price", "win_rate", "exit"},
+    "two_sided": ALWAYS | {"price", "second_price"},
+    "market_maker": ALWAYS | {"price", "rebates"},
+    "leveraged": ALWAYS | {"leverage", "capital", "target", "stop"},
+    "unknown": ALWAYS | {"price", "buys"},
 }
+KINDS = NEEDED.keys()
 
 # These have no meaning in that kind, so the card can leave them out.
 OPTIONAL = {
-    "directional": {"second_price", "leverage"},
-    "two_sided": {"leverage"},
-    "leveraged": {"second_price"},
+    "directional": {"second_price", "leverage", "target", "stop"},
+    "two_sided": {"leverage", "target", "stop"},
+    "market_maker": {"second_price", "leverage", "target", "stop"},
+    "leveraged": {"second_price", "price", "rebates"},
     "unknown": {"leverage"},
 }
 
@@ -82,6 +90,8 @@ def problems(card: dict) -> list[str]:
     read = card.get("post_read")
     if not isinstance(read, bool):
         found.append("post_read: must be true or false")
+    if read is True and type(card.get("post_date")) is not date:
+        found.append("post_date: a post that was read has a date")
     approved = card.get("status") == "approved"
     if approved and read is not True:
         found.append("status: a card cannot be approved before its post is read")
@@ -113,6 +123,8 @@ def problems(card: dict) -> list[str]:
             found.append(f"{name}: what is remembered only goes in a missing field")
         if "remembered" in field and approved:
             found.append(f"{name}: approved, but it still depends on memory")
+        if "where" in field and (origin != "said" or field["where"] not in WHERE):
+            found.append(f"{name}: where goes in a said field, and is post or repository")
         limits = field.get("range")
         if limits is not None and not ordered(limits):
             found.append(f"{name}: range must be two numbers, from low to high")
@@ -155,6 +167,13 @@ def show(card: dict) -> None:
     origins = [card[name]["origin"] for name in FIELDS if name in card]
     counts = ", ".join(f"{origins.count(o)} {o}" for o in ("said", "assumed", "missing"))
     print(f"\n{card['title']}\n  {card['status']}, {card['kind']}, {counts}")
+    for name in FIELDS:
+        field = card.get(name, {})
+        if field.get("origin") in {"said", "assumed"}:
+            told = field.get("value", field.get("range"))
+            told = {True: "yes", False: "no"}[told] if isinstance(told, bool) else told
+            source = "said in the repository" if field.get("where") == "repository" else field["origin"]
+            print(f"    {name:<19}{told} {field.get('unit', '')}".rstrip() + f"  ({source})")
     stops, rest = missing(card)
     for title, names in (("Stops the arithmetic", stops), ("Also missing", rest)):
         if names:

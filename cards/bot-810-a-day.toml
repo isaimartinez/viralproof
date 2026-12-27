@@ -1,45 +1,51 @@
-# Draft. Nobody has read the post for this card yet, so nothing here is "said".
-# "remembered" is what the owner recalls. It is a hint to confirm, and never a number to use.
-
 id = "bot-810-a-day"
 title = "The bot that earns 810 dollars a day"
-kind = "unknown"
+kind = "market_maker"
 platform = "polymarket"
 status = "draft"
-post_read = false
+post_read = true
+post_date = 2026-11-09
+public_history = true
 
 [market]
-origin = "missing"
+origin = "said"
+value = "Bitcoin, Ethereum and Solana, up or down in 5 minutes"
 
 [dates]
 origin = "missing"
-note = "Before or after 2026-11-20 23:59 UTC? The rate changed that day"
+note = "It does not say which days the 810 comes from. The post is older than the change of fees of 2026-11-20"
 
 [buys]
-origin = "missing"
-note = "Decides the kind: one side, or both sides at once"
+origin = "said"
+value = "both sides at once, with an order at every cent"
 
 [entry]
-origin = "missing"
+origin = "said"
+value = "from the start of each market, and places the orders again every 5 seconds or so"
 
 [exit]
-origin = "missing"
+origin = "said"
+value = "takes the orders away in the last minute, and keeps what it bought until the result. It never sells"
 
 [order_type]
-origin = "missing"
+origin = "said"
+value = "limit"
 
 [execution]
-origin = "missing"
-note = "The one that changes the result the most. Taking pays the fee, and waiting does not"
+origin = "said"
+value = "waits in the queue"
 
 [price]
-origin = "missing"
-
-[second_price]
-origin = "missing"
+origin = "said"
+value = [0.01, 0.99]
+unit = "USD, every cent"
+note = "It says that from 0.90 up it earns 1.5 to 3%, and that the cheap ones pay 20 to 30 times"
 
 [size]
-origin = "missing"
+origin = "said"
+value = 3
+unit = "USD, the typical trade"
+note = "Not how much it places at each price"
 
 [trades]
 origin = "missing"
@@ -47,21 +53,32 @@ origin = "missing"
 [win_rate]
 origin = "missing"
 
-[capital]
+[delay]
 origin = "missing"
 
-[claimed_profit]
+[fill_rate]
 origin = "missing"
-remembered = 810
+
+[capital]
+origin = "missing"
+note = "With orders at 99 prices and on two sides, it is not small"
+
+[claimed_profit]
+origin = "said"
+value = 810
 unit = "USD"
 
 [claimed_period]
-origin = "missing"
-remembered = "one day"
-note = "Is it an average, the best day, or a projection?"
+origin = "said"
+value = "one day"
+note = "An average of how many days? It does not say. Phase 1.5 can answer it"
 
 [claimed_after_fees]
 origin = "missing"
 
-[evidence]
+[rebates]
 origin = "missing"
+
+[evidence]
+origin = "said"
+value = "the public history of an account"

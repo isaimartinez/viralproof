@@ -6,7 +6,7 @@ A card is what a post claims, in our own words, in a TOML file in `cards/`. `scr
 
 | Origin | When | It needs |
 | --- | --- | --- |
-| `said` | The post says it | `value`, and `post_read = true` |
+| `said` | The post says it | `value`, and `post_read = true` with its `post_date`. If it comes from the code that the post shares, `where = "repository"` |
 | `assumed` | The post does not say it, and a reasonable value exists | `value` or `range`, and `why` |
 | `missing` | Nobody knows | Nothing. It can have `remembered` |
 
@@ -33,21 +33,24 @@ why = "The post only says that it buys cheap"
 | `size` | Shares or dollars in each trade |
 | `trades` | How many trades in the claimed period |
 | `win_rate` | How many trades end well |
+| `target`, `stop` | How far the price goes before it takes the profit or the loss |
+| `delay`, `fill_rate` | How long an order takes, and how many are filled |
 | `leverage`, `capital` | Times the money that it puts in, and the money it starts with |
 | `claimed_profit`, `claimed_period` | What the post says that it earns, and in how much time |
-| `claimed_after_fees` | If that is after fees |
+| `claimed_after_fees`, `rebates` | If that is after fees, and how much of it the platform pays |
 | `evidence` | Real money, simulated, or past data |
 
 ## Kinds
 
-The kind says which fields the arithmetic cannot do without. All need `market`, `dates`, `execution`, `price`, `size`, `trades`, `claimed_profit` and `claimed_period`.
+The kind says which fields the arithmetic cannot do without. All need `market`, `dates`, `execution`, `size`, `trades`, `claimed_profit` and `claimed_period`.
 
 | Kind | What it is | It also needs |
 | --- | --- | --- |
-| `directional` | Buys one side and hopes to be right | `win_rate`, `exit` |
-| `two_sided` | Buys both sides for less than 1 dollar | `second_price` |
-| `leveraged` | Uses more money than it has | `leverage`, `capital`, `exit` |
-| `unknown` | Not known yet | `buys` |
+| `directional` | Buys one side and hopes to be right | `price`, `win_rate`, `exit` |
+| `two_sided` | Buys both sides at once for less than 1 dollar | `price`, `second_price` |
+| `market_maker` | Leaves orders on both sides and waits | `price`, `rebates` |
+| `leveraged` | Uses more money than it has | `leverage`, `capital`, `target`, `stop` |
+| `unknown` | Not known yet | `price`, `buys` |
 
 A card can be approved with missing fields. Then the answer may be "cannot be checked".
 

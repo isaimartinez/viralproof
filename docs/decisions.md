@@ -46,3 +46,19 @@ Two things are left for the first case that is not about trading:
 ## 10. Private at first
 
 The repository starts private in `isaimartinez`, as `moundfinder` did. The owner decides when it is public.
+
+## 11. Six cases, and the arbitrage first
+
+The owner brought the links. The case of 134.60 goes first, and then the other five in their order. The reserve of five more is in `private/`.
+
+## 12. The code of a post is a second source
+
+The post of the 10,000 on paper shares its code. It was read, and not run. What only the code says is marked with `where = "repository"`, because the values that it brings may not be the ones that were used.
+
+## 13. A kind for whoever waits
+
+`market_maker` is for the strategies that leave orders on both sides. They pay no fee, so phase 3 measures something else for them: how much the price moved 1, 5 and 30 seconds after each order was filled. The owner asked for it, and for phase 1.5.
+
+## 14. A first look before the phases
+
+The owner asked to recalculate the trade of 134.60 and to look for it in the public account before the rest. It is in [`case-134-net.md`](case-134-net.md), and it does not replace phases 1 and 3.

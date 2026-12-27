@@ -1,0 +1,97 @@
+id = "134-net-in-one-trade"
+title = "134.60 dollars net in one trade"
+kind = "two_sided"
+platform = "polymarket"
+status = "draft"
+post_read = true
+post_date = 2026-12-27
+public_history = true
+
+[market]
+origin = "said"
+value = "Bitcoin, up or down in 15 minutes"
+
+[dates]
+origin = "missing"
+note = "Its log has the time, 01:01:50, and not the day or the time zone. The rate depends on the day"
+
+[buys]
+origin = "said"
+value = "both sides at once"
+
+[entry]
+origin = "said"
+value = "when Up plus Down cost less than 1 dollar"
+note = "It says that this happens because each side has its own book"
+
+[exit]
+origin = "said"
+value = "joins the two shares and gets 1 dollar back"
+note = "If only one side is filled, it sells it at a small loss"
+
+[order_type]
+origin = "said"
+value = "filled whole and at once, or cancelled"
+
+[execution]
+origin = "said"
+value = "takes an order that was there"
+
+[price]
+origin = "said"
+value = 0.43
+unit = "USD, Up"
+
+[second_price]
+origin = "said"
+value = 0.53
+unit = "USD, Down"
+
+[size]
+origin = "said"
+value = 3430
+unit = "shares of each side"
+
+[trades]
+origin = "said"
+value = 1
+note = "It also claims 4,517.52 USD in 6 hours, with 55 pairs closed and 11 that failed"
+
+[win_rate]
+origin = "said"
+value = "55 of 66"
+note = "How much each failed one lost is missing"
+
+[delay]
+origin = "said"
+value = 36
+unit = "ms, to sign both orders"
+note = "It is not clear if it includes the answer of the market"
+
+[fill_rate]
+origin = "missing"
+
+[capital]
+origin = "missing"
+note = "This trade alone needs 3,292.80 USD"
+
+[claimed_profit]
+origin = "said"
+value = 134.60
+unit = "USD"
+
+[claimed_period]
+origin = "said"
+value = "one trade"
+
+[claimed_after_fees]
+origin = "said"
+value = true
+note = "It takes out 2.60 USD of fee"
+
+[rebates]
+origin = "missing"
+
+[evidence]
+origin = "said"
+value = "the log of a server, and the public history of an account"

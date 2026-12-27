@@ -1,72 +1,95 @@
-# Draft. Nobody has read the post for this card yet, so nothing here is "said".
-# "remembered" is what the owner recalls. It is a hint to confirm, and never a number to use.
-# Not from Polymarket. It only goes through phase 1.
-
 id = "68-to-5249-in-11-trades"
-title = "From 68 to 5,249 dollars in 11 trades"
+title = "From 68 to 5,249 dollars in 45 hours, with 11 trades"
 kind = "leveraged"
 platform = "unknown"
 status = "draft"
-post_read = false
+post_read = true
+post_date = 2026-12-25
+public_history = false
 
 [market]
-origin = "missing"
+origin = "said"
+value = "perpetual futures of ADA, ENA and WLD"
 
 [dates]
-origin = "missing"
+origin = "said"
+value = "45 hours around 2026-12-22"
+note = "Only one trade has its date and time"
 
 [buys]
-origin = "missing"
+origin = "said"
+value = "goes long or short, on the side where the price breaks out"
 
 [entry]
-origin = "missing"
+origin = "said"
+value = "a candle closes out of the range of 15 minutes, with 2.5 times the average volume of 30 minutes, and Bitcoin does not go against it"
+note = "The length of the candle is missing"
 
 [exit]
-origin = "missing"
+origin = "said"
+value = "at the target or at the stop"
 
 [order_type]
 origin = "missing"
 
 [execution]
 origin = "missing"
-
-[price]
-origin = "missing"
+note = "Entering when a candle closes looks like taking an order, but it does not say so"
 
 [size]
-origin = "missing"
-note = "Did each trade use the whole balance?"
+origin = "said"
+value = "the whole balance in every trade"
 
 [trades]
-origin = "missing"
-remembered = 11
+origin = "said"
+value = 11
 
 [win_rate]
+origin = "said"
+value = "11 of 11"
+note = "It says that the next signal lost. The 11 end right before it"
+
+[target]
+origin = "said"
+value = 2.5
+unit = "% of the price"
+
+[stop]
+origin = "said"
+value = 1.5
+unit = "% of the price"
+
+[delay]
+origin = "missing"
+
+[fill_rate]
 origin = "missing"
 
 [leverage]
-origin = "missing"
-remembered = 20
+origin = "said"
+value = 20
 unit = "times"
 
 [capital]
-origin = "missing"
-remembered = 68
+origin = "said"
+value = 68.3
 unit = "USD"
 
 [claimed_profit]
-origin = "missing"
-remembered = "ends with 5,249"
+origin = "said"
+value = 5181.41
 unit = "USD"
-note = "The final balance, and not the profit"
+note = "It ends with 5,249.71. This is that, minus the 68.30 of the start"
 
 [claimed_period]
-origin = "missing"
+origin = "said"
+value = "45 hours"
 
 [claimed_after_fees]
-origin = "missing"
+origin = "said"
+value = true
+note = "171.64 USD of fees are already out. It says that slippage is not counted"
 
 [evidence]
 origin = "missing"
-remembered = "its repository only made simulated trades"
-note = "To confirm by reading the repository, without running it"
+note = "It does not say if the 68 dollars were real. Its repository only makes simulated trades, starts with 10,000, allows 10x at most and does not have these rules, so the 11 trades did not come from it as it is"

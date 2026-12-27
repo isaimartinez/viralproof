@@ -1,0 +1,105 @@
+id = "paper-10k-to-50k"
+title = "10,000 became 50,016 on paper, and then it used real money"
+kind = "directional"
+platform = "polymarket"
+status = "draft"
+post_read = true
+post_date = 2026-12-22
+public_history = false
+
+[market]
+origin = "said"
+value = "Bitcoin, up or down in 5 minutes"
+
+[dates]
+origin = "said"
+value = "October 2026, for the paper"
+note = "From the caption of its screenshots. The exact days are missing, and so are those of the real money"
+where = "repository"
+
+[buys]
+origin = "said"
+value = "the side that is behind, when Bitcoin has already moved on another exchange"
+
+[entry]
+origin = "said"
+value = "when its own chance and the market differ by more than 0.20, with 10 to 290 seconds left, once in each market"
+note = "The values that the code brings. It does not say if the paper used them"
+where = "repository"
+
+[exit]
+origin = "said"
+value = "waits for the result"
+where = "repository"
+
+[order_type]
+origin = "said"
+value = "limit, and what is not filled at once is cancelled"
+where = "repository"
+
+[execution]
+origin = "said"
+value = "takes an order that was there"
+note = "So it pays the fee, and waits the delay of the market"
+where = "repository"
+
+[price]
+origin = "missing"
+note = "Depends on the moment. The code pays up to 0.02 more than the price that it saw"
+
+[size]
+origin = "said"
+value = 100
+unit = "USD"
+note = "The value that the code brings. It can also be a part of the balance"
+where = "repository"
+
+[trades]
+origin = "missing"
+
+[win_rate]
+origin = "missing"
+
+[delay]
+origin = "said"
+value = 300
+unit = "ms, about, with real money"
+note = "On paper the code uses 250"
+
+[fill_rate]
+origin = "said"
+value = 54
+unit = "%, in 3 days with real money"
+note = "Those days lost. It says that most of the ones it missed were winners"
+
+[capital]
+origin = "said"
+value = 10000
+unit = "USD on paper, and 1,000 real"
+
+[claimed_profit]
+origin = "said"
+value = 40016
+unit = "USD on paper"
+note = "With real money, about 500 in its best 2 days or so, and a loss of unknown size in another 3"
+
+[claimed_period]
+origin = "said"
+value = "less than two weeks"
+
+[claimed_after_fees]
+origin = "said"
+value = true
+note = "The paper takes the fee out, with 0.07 if the market does not say another"
+where = "repository"
+
+[rebates]
+origin = "said"
+value = 0
+unit = "USD"
+note = "It takes orders, so there are no rebates for waiting"
+where = "repository"
+
+[evidence]
+origin = "said"
+value = "simulated first, and then real money"
