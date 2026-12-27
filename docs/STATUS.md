@@ -1,6 +1,6 @@
 # Status
 
-**Now:** phases 1 and 1.5 are finished, on 2026-12-27. The owner approved the six cards. The one of 134.60 has [a first look](case-134-net.md). [The arithmetic](phase-1.md) gives one that does not survive, two that pass and three that cannot be checked yet. [The public history](phase-1.5.md) backs two of the three claims, and one of those accounts lost everything three days after its post. [Phase 2](phase-2.md) says that the data is **not enough by its rule,** and that 95% of the markets are good without their first seconds. The owner accepted to use them like that. **Next is phase 3, and it waits for its eight days.**
+**Now:** phases 1 and 1.5 are finished, on 2026-12-27. The owner approved the six cards. The one of 134.60 has [a first look](case-134-net.md). [The arithmetic](phase-1.md) gives one that does not survive, two that pass and three that cannot be checked yet. [The public history](phase-1.5.md) backs two of the three claims, and one of those accounts lost everything three days after its post. [Phase 2](phase-2.md) says that the data is **not enough by its rule,** and that 95% of the markets are good without their first seconds. The owner accepted to use them like that. **The simulator of phase 3 is ready, and [its controls pass](phase-3-controls.md).** No case has run: it waits for the eight days.
 
 **The question:** does what a viral post claims hold up? The first cases are about trading, so there it means: does the strategy still earn after fees, delays and orders that only fill in part?
 
@@ -12,7 +12,7 @@
 | **1. The arithmetic** | `check`: profit after fees, break-even, trades that the claim needs, what a bad trade costs, and numbers that contradict each other. No past data. **Stop** | Done. [One does not survive, two pass and three lack facts](phase-1.md) |
 | **1.5. The public history** | For the posts that link an account: profit by month, worst streak, and if the average comes from one good month. Only added results, and nothing about who is behind | Done. [Two backed, one not by one point, and the three earn much less now](phase-1.5.md) |
 | **2. Is the data enough?** | One day of Bitcoin, the book rebuilt and compared with the full pictures, and the rule of phase 3 in writing. **Stop** | Done. [Not enough by the rule, and a proposal](phase-2.md) |
-| **3. The real book** | A small simulator with fees, delays and partial fills, after four controls pass. For each order that waited, how much the price moved 1, 5 and 30 seconds after it was filled. How often and for how long Up plus Down cost less than 1. **Stop** | |
+| **3. The real book** | A small simulator with fees, delays and partial fills, after four controls pass. For each order that waited, how much the price moved 1, 5 and 30 seconds after it was filled. How often and for how long Up plus Down cost less than 1. **Stop** | In progress. [The controls pass](phase-3-controls.md), and the eight days are missing |
 | **4. The report** | `report/index.html`, with one page for each case, and `summary.json` | |
 
 ## The six cases, in order

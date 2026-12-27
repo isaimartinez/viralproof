@@ -84,3 +84,17 @@ First it was explained as "the same millisecond", with a table that grouped from
 The rule asked for a market that is whole in its first second. The recorder connects again in every market, so no market could pass. The description of the dataset did not say it.
 
 **Rule:** a limit about how something was recorded needs a look at how it is recorded, with a day that does not count.
+
+## Phase 3: the simulator
+
+### A check that was upside down, and not the data
+
+The check of the last price said that 0 of 24 results were right. At the end nobody sells the side that wins, and that missing price was counted as 0. The results were right.
+
+**Rule:** when a check says that everything is wrong, the check is the first suspect. It is looked at in the data before changing anything.
+
+### Passing with too little
+
+With two hours, the random purchases passed the control, and they also passed without paying any fee. A control that cannot fail says nothing.
+
+**Rule:** a control needs enough data to notice the smallest error that matters, and it is seen with the broken version.

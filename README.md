@@ -12,7 +12,7 @@ It starts with money. For a post such as "my bot earns 810 dollars a day", the q
 
 **The three public accounts earned what the posts say, or almost, and much less now.** One went from 32,512 dollars of profit to a loss, three days after its post. [Month by month](docs/phase-1.5.md).
 
-[All the arithmetic](docs/phase-1.md). None is a final answer: that needs the real order book.
+[All the arithmetic](docs/phase-1.md). None is a final answer: that needs the real order book. The simulator that uses it is ready and [passes its controls](docs/phase-3-controls.md), but no strategy has run in it yet.
 
 **This is not investment advice.** It never trades. It has no keys, no wallet and no account, and it only reads public data.
 

@@ -10,6 +10,7 @@ A smoke detector for posts on X that share a repository or a method to achieve s
 | `docs/phase-1.5-rule.md`, `docs/phase-1.5.md` | The same for the public history of three accounts |
 | `docs/phase-2-rule.md`, `docs/phase-2.md` | If the data is enough, and what is missing to know it |
 | `docs/phase-3-rule.md` | The rule of the simulator, written before it exists |
+| `docs/phase-3-controls.md` | The simulator, and the controls that it passes |
 | `docs/case-134-net.md` | The first look at the first case |
 | `docs/decisions.md` | What was chosen, and why |
 | `docs/sources.md` | Fees, delays, data and the open simulator, with link and date |

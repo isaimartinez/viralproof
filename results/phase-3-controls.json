@@ -1,0 +1,127 @@
+{
+ "day": "2026-11-24",
+ "rate": 0.05,
+ "markets": 275,
+ "begin_when_whole": 267,
+ "all_pass": true,
+ "all_seen_failing": true,
+ "controls": {
+  "a planted arbitrage": {
+   "right": {
+    "passes": true,
+    "found": {
+     "0 ms": 10.0,
+     "1000 ms": 0
+    }
+   },
+   "broken": {
+    "the order arrives at once": {
+     "passes": false,
+     "found": {
+      "0 ms": 10.0,
+      "1000 ms": 10.0
+     }
+    }
+   }
+  },
+  "random purchases": {
+   "right": {
+    "passes": true,
+    "purchases": 42416,
+    "lost": 602.63,
+    "fee": 349.58,
+    "distance": 272.2,
+    "left_over_in_each": -0.00045,
+    "interval": [
+     -0.00348,
+     0.00266
+    ]
+   },
+   "broken": {
+    "nobody pays the fee": {
+     "passes": false,
+     "purchases": 42416,
+     "lost": 253.12,
+     "fee": 349.58,
+     "distance": 272.2,
+     "left_over_in_each": -0.00869,
+     "interval": [
+      -0.01175,
+      -0.0056
+     ]
+    },
+    "it buys at the price of who buys": {
+     "passes": false,
+     "purchases": 42416,
+     "lost": 57.54,
+     "fee": 349.58,
+     "distance": 272.2,
+     "left_over_in_each": -0.0133,
+     "interval": [
+      -0.01652,
+      -0.00999
+     ]
+    }
+   }
+  },
+  "the same limit order": {
+   "right": {
+    "passes": true,
+    "took": 6693,
+    "paid_exactly": 6693,
+    "waited": 8922,
+    "paid_nothing": 8922
+   },
+   "broken": {
+    "nobody pays the fee": {
+     "passes": false,
+     "took": 6693,
+     "paid_exactly": 0,
+     "waited": 8922,
+     "paid_nothing": 8922
+    },
+    "who waits also pays": {
+     "passes": false,
+     "took": 6693,
+     "paid_exactly": 6693,
+     "waited": 8922,
+     "paid_nothing": 11
+    }
+   }
+  },
+  "a cheater": {
+   "right": {
+    "passes": true,
+    "trades": 102768,
+    "right": 102768,
+    "markets": 275,
+    "worst_market": 3407.5,
+    "profit": 13245663.57
+   },
+   "broken": {
+    "it pays the one that lost": {
+     "passes": false,
+     "trades": 102768,
+     "right": 102768,
+     "markets": 275,
+     "worst_market": -276216.2,
+     "profit": -45060468.01
+    }
+   }
+  },
+  "the last price agrees with the result": {
+   "right": {
+    "passes": true,
+    "markets": 275,
+    "agree": 275
+   },
+   "broken": {
+    "the result is upside down": {
+     "passes": false,
+     "markets": 275,
+     "agree": 0
+    }
+   }
+  }
+ }
+}

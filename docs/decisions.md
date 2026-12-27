@@ -98,3 +98,11 @@ All the markets failed because of how the recorder works. Changing the limit aft
 ## 23. The markets without their first seconds
 
 The owner accepted the proposal of phase 2 on 2026-12-27, before having any of the eight days. The day of November 24 keeps its answer, "not enough".
+
+## 24. The breaks of the controls are in the code
+
+`controls.py` runs each control right and broken, and fails if a broken one passes. So "it was seen failing" can be repeated by anybody, and it is not only a phrase.
+
+## 25. 200 random purchases in each market
+
+The rule asks for 2,000 or more. A missing fee is less than 1 cent in each purchase, so a few thousand hide it. The number and the seed were chosen before the first run, and did not change.
