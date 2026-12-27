@@ -96,6 +96,7 @@ class Invented(unittest.TestCase):
         pictures = [(HOUR + 5, [dict(m, timestamp=str(HOUR * 1000 + 5000)) for m in day()[0][1]])]
         r = self.run_it(start + pictures + [x for x in day() if x[0] > HOUR + 5.5])
         self.assertEqual((r["good"], r["good_from_whole"], r["why_not_from_whole"]), (0, 1, {}))
+        self.assertEqual((r["answer"], r["answer_from_whole"]), ("Not enough", "Enough"))
         # Even if it takes more than 5 seconds to come back
         slow = [(HOUR + 3.0, "disconnect"), (HOUR + 9.4, "connect"), (HOUR + 10, [dict(m, timestamp=str(HOUR * 1000 + 10000)) for m in day()[0][1]])]
         self.assertEqual(self.run_it(slow + [x for x in day() if x[0] > HOUR + 10.5])["good_from_whole"], 1)

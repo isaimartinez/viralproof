@@ -3,6 +3,7 @@
  "markets": 288,
  "good": 0,
  "good_from_whole": 275,
+ "answer_from_whole": "Enough",
  "why_not_from_whole": {
   "cut": 12,
   "impossible": 1

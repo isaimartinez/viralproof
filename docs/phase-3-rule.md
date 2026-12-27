@@ -6,6 +6,21 @@ Written on 2026-12-27, before the simulator exists and before having any file of
 
 **Changed on 2026-12-27,** by the owner, before the simulator exists and before any result: [the clocks](#the-clocks-before-any-case) go first, four extra delays are always in a table, and an advantage that only lives with a short delay is not called "survives".
 
+**Changed again on 2026-12-27,** approved by the owner after seeing the day of phase 2, and before having any of the eight days: [which markets are good](#which-markets-are-good).
+
+## Which markets are good
+
+The recorder connects again in each market and loses its first seconds, so [phase 2](phase-2.md) could not accept any. For the eight days, a market is good if:
+
+1. **Its recording is whole in its first 15 seconds:** there is a full picture of Up and of Down.
+2. **At least 99% of the pictures** after that are equal to the rebuilt book, at the time that each picture says.
+3. **After it is whole, nothing is cut:** the connection does not fall, and there are never more than 5 seconds without a message.
+4. **It is possible:** the best purchase is under the best sale in 99.9% of the messages.
+
+A day is enough with the same limits as before: 90% of its 288 markets, or 50% for a part.
+
+**No case does anything before its market is whole.** The ones that begin at the start of a market, 810 and 541 dollars a day, begin late, and the report says how many seconds. November 24 passes this rule with 275 markets, but the rule was made by looking at it, so that proves nothing.
+
 ## The clocks, before any case
 
 `scripts/clocks.py`. It runs before any case that uses more than one source.
@@ -32,7 +47,7 @@ Eight, only Bitcoin of 5 minutes, chosen here by date and evenly apart:
 | 0.05 | 2026-11-26, 2026-12-01, 2026-12-06, 2026-12-11 |
 
 - They are 29.4 GB in total. The owner has to say yes to that size.
-- Each one goes through [the rule of phase 2](phase-2-rule.md). If one is not enough, the next day takes its place, and it is said.
+- Each one goes through [the rule of good markets](#which-markets-are-good). If one is not enough, the next day takes its place, and it is said.
 - **The day of phase 2, November 24, does not count.** It is for building.
 - Only the good markets are used.
 

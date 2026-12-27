@@ -1,6 +1,6 @@
 # Status
 
-**Now:** phases 1 and 1.5 are finished, on 2026-12-27. The owner approved the six cards. The one of 134.60 has [a first look](case-134-net.md). [The arithmetic](phase-1.md) gives one that does not survive, two that pass and three that cannot be checked yet. [The public history](phase-1.5.md) backs two of the three claims, and one of those accounts lost everything three days after its post. [Phase 2](phase-2.md) says that the data is **not enough by its rule,** and that 95% of the markets are good without their first seconds. **Stopped until the owner decides.**
+**Now:** phases 1 and 1.5 are finished, on 2026-12-27. The owner approved the six cards. The one of 134.60 has [a first look](case-134-net.md). [The arithmetic](phase-1.md) gives one that does not survive, two that pass and three that cannot be checked yet. [The public history](phase-1.5.md) backs two of the three claims, and one of those accounts lost everything three days after its post. [Phase 2](phase-2.md) says that the data is **not enough by its rule,** and that 95% of the markets are good without their first seconds. The owner accepted to use them like that. **Next is phase 3, and it waits for its eight days.**
 
 **The question:** does what a viral post claims hold up? The first cases are about trading, so there it means: does the strategy still earn after fees, delays and orders that only fill in part?
 
@@ -54,8 +54,7 @@ The details and links are in [`sources.md`](sources.md).
 
 ## What the owner must decide
 
-1. If phase 3 can use the markets without their first seconds, as [the proposal](phase-2.md#the-proposal) says. Without that, there is no phase 3 with this dataset.
-2. If yes, download the eight days of phase 3, 29.4 GB.
-3. If "half of the claim" is a good limit for "does not survive". It was fixed before the results, and it is a choice.
-4. If the card of 541 takes its real days, October 15 to December 24. It has October 24 as an assumption, and the approved cards were not touched.
-5. Later, with the first case that needs it: if the code of a post can run in an isolated place. Today it cannot.
+1. Download the eight days of phase 3, 29.4 GB.
+2. If "half of the claim" is a good limit for "does not survive". It was fixed before the results, and it is a choice.
+3. If the card of 541 takes its real days, October 15 to December 24. It has October 24 as an assumption, and the approved cards were not touched.
+4. Later, with the first case that needs it: if the code of a post can run in an isolated place. Today it cannot.

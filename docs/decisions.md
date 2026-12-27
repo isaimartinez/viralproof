@@ -94,3 +94,7 @@ Asked for by the owner. Each piece of data keeps the time of its source and the 
 ## 22. The rule of phase 2 stays, even if it says no
 
 All the markets failed because of how the recorder works. Changing the limit after seeing it would be choosing the answer. So the answer is "not enough", and the change is a proposal apart, for days that nobody has seen.
+
+## 23. The markets without their first seconds
+
+The owner accepted the proposal of phase 2 on 2026-12-27, before having any of the eight days. The day of November 24 keeps its answer, "not enough".

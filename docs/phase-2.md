@@ -17,6 +17,8 @@
 
 ## The proposal
 
+**Approved by the owner on 2026-12-27.** It is now in [the rule of phase 3](phase-3-rule.md#which-markets-are-good). The answer of this day does not change.
+
 The same limits, with two changes. They were written **after** seeing this day, so this day cannot approve them. The eight days of phase 3 can, because nobody has seen them.
 
 1. A market counts **since its recording is whole,** if that happens in its first 15 seconds. After that, the connection cannot fall.

@@ -251,9 +251,9 @@ def fails(r: dict) -> list[str]:
 
 
 def fails_from_whole(r: dict) -> list[str]:
-    """A proposal, and not the rule: the same limits, but only since the recording of the market is whole.
+    """The rule of phase 3: the same limits, but only since the recording of the market is whole.
 
-    It was written after seeing the day of phase 2, so that day cannot approve it.
+    It was written after seeing the day of phase 2, so that day keeps the other one.
     """
     late = r["whole_after_ms"] is None or r["whole_after_ms"] >= LATEST
     changed = {"whole_after_ms": WHOLE_BY if late else 0, "equal": r["equal"] + r["equal_at_their_time"], "silence": r["silence_after"], "falls": r["falls_after"]}
@@ -388,6 +388,7 @@ def together(parts: list[dict], markets: dict[str, dict], size: int) -> tuple[di
         "markets": len(markets),
         "good": len(good),
         "good_from_whole": sum(not r["fails_from_whole"] for r in results),
+        "answer_from_whole": verdict(sum(not r["fails_from_whole"] for r in results), len(markets)),
         "why_not_from_whole": dict(Counter(why for r in results for why in r["fails_from_whole"])),
         "whole_after_ms": {"first": min(late, default=None), "median": late[len(late) // 2] if late else None, "last": max(late, default=None)},
         "why_not": dict(Counter(why for r in results for why in r["fails"]) + Counter({"no messages": len(missing)})),
@@ -465,9 +466,11 @@ def main(arguments: list[str]) -> int:
     result, each = study(Path(names[0]), json.loads(Path(names[1]).read_text(encoding="utf-8")), next((int(a[10:]) for a in arguments if a.startswith("--workers=")), os.cpu_count() - 2))
     print(json.dumps(result, indent=1))
     print(f"Read in {time.time() - began:.0f} seconds", file=sys.stderr)
-    # One line for each market, next to the day. Phase 3 only uses the good ones
+    # Next to the day: what came out, and one line for each market. Phase 3 only uses the good ones
+    Path(names[0]).with_name("day.json").write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
     Path(names[0]).with_name("each.json").write_text(json.dumps(each), encoding="utf-8")
-    if "--save" in arguments:
+    print(f"For phase 3: {result['answer_from_whole']}, {result['good_from_whole']} of {result['markets']}", file=sys.stderr)
+    if "--save" in arguments:  # only for the day of phase 2
         SAVED.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
     return 0
 
