@@ -1,6 +1,8 @@
-# aftercosts
+# viralproof
 
-It takes the strategy of a viral post, such as "my bot earns 810 dollars a day", and answers with numbers: **does it still earn after fees, delays and orders that only fill in part?**
+A smoke detector for posts on X that share a repository or a method to achieve something. It takes what the post claims and answers with numbers: **does it hold up?**
+
+It starts with money. For a post such as "my bot earns 810 dollars a day", the question is if the strategy still earns after fees, delays and orders that only fill in part.
 
 **What it found: nothing yet.** The project is in phase 0. Three posts have a draft card, and none has been judged.
 
@@ -14,7 +16,7 @@ It takes the strategy of a viral post, such as "my bot earns 810 dollars a day",
 | **Survives in the simulation** | With this data, these dates and this size. It is not a promise of profit |
 | **Cannot be checked** | The post leaves out something necessary, and the report says what |
 
-It starts with Polymarket, in the crypto markets of 5 and 15 minutes. The phases and what is left are in [`docs/STATUS.md`](docs/STATUS.md).
+These are the answers for trading, the only kind of post that it covers today. It starts with Polymarket, in the crypto markets of 5 and 15 minutes. The phases and what is left are in [`docs/STATUS.md`](docs/STATUS.md).
 
 ## What this is not
 

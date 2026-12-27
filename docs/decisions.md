@@ -1,6 +1,6 @@
 # Decisions
 
-All are from 2026-12-27. The owner decided 1 and the rules in `CLAUDE.md`, and has not reviewed the rest.
+All are from 2026-12-27. The owner decided 1, the name and the scope in 9, and the rules in `CLAUDE.md`, and has not reviewed the rest.
 
 ## 1. Everything in English
 
@@ -33,3 +33,16 @@ A small account that waits in the queue pays no fee and receives nothing. A reba
 ## 8. The posts stay out, links too
 
 The request leaves out the texts and the screenshots. The link leads to the person, so it stays in `private/` too.
+
+## 9. The name, and a wider scope
+
+The owner chose `viralproof`. The project is a smoke detector for any post on X that shares a repository or a method to achieve something, and not only for trading. It starts with trading, and the three cases and the phases stay the same.
+
+Two things are left for the first case that is not about trading:
+
+- **The fields of a card.** The ones of today, such as price and leverage, are only for trading.
+- **The code of a post.** To know if a repository does what it promises, it may have to run. The rule is still that it never does. Changing it needs the owner, and an isolated place.
+
+## 10. Private at first
+
+The repository starts private in `isaimartinez`, as `moundfinder` did. The owner decides when it is public.

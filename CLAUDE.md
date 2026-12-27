@@ -1,6 +1,6 @@
-# aftercosts
+# viralproof
 
-A test of whether the strategy of a viral trading post still earns after fees, delays and orders that only fill in part. Start every session by reading this file and [`docs/STATUS.md`](docs/STATUS.md).
+A smoke detector for posts on X that share a repository or a method to achieve something. It takes what the post claims and tests it with numbers. It starts with the ones about earning money by trading: does the strategy still earn after fees, delays and orders that only fill in part? Start every session by reading this file and [`docs/STATUS.md`](docs/STATUS.md).
 
 | Where | What |
 | --- | --- |
@@ -13,7 +13,7 @@ A test of whether the strategy of a viral trading post still earns after fees, d
 ## Rules
 
 - **It never trades.** No keys, no wallet, no account and no orders, not even in the test mode of a platform. It only reads public data.
-- **It never runs the code of a post.** If a post brings a repository, it is read, and not installed or run.
+- **It never runs the code of a post.** If a post brings a repository, it is read, and not installed or run. Only the owner can change this: see decision 9.
 - **The strategy is judged, not the person.** No report names an account or says "scam". It says what the post claimed and what came out.
 - **A missing fact is never invented.** It is marked as missing, or tested with a range, and said.
 - **What the owner remembers is not a source.** It goes in `remembered`, until the post is read.

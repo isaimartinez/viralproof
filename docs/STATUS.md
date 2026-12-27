@@ -2,7 +2,9 @@
 
 **Now:** phase 0, on 2026-12-27. The format of the cards is ready, and the three cards are drafts. **Stopped until the owner brings the posts and approves the cards.**
 
-**The question:** does the strategy of a viral post still earn after fees, delays and orders that only fill in part?
+**The question:** does what a viral post claims hold up? The first cases are about trading, so there it means: does the strategy still earn after fees, delays and orders that only fill in part?
+
+**The scope:** any post on X that shares a repository or a method to achieve something. Only trading has phases today.
 
 | Phase | Delivers | State |
 | --- | --- | --- |
@@ -41,4 +43,4 @@ The details and links are in [`sources.md`](sources.md).
 ## What the owner must decide
 
 1. The text or the link of the three posts, and then the approval of the cards.
-2. The name. `aftercosts` is provisional.
+2. Later, with the first case that needs it: if the code of a post can run in an isolated place. Today it cannot.
