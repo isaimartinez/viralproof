@@ -62,7 +62,7 @@ It answers with an error 503 when a week has too many trades, so a search must s
 
 ## Data
 
-Declared. Nothing was downloaded.
+Declared. Nothing of the two datasets was downloaded.
 
 | Dataset | Days | Detail | Terms | Watch out |
 | --- | --- | --- | --- | --- |
@@ -71,12 +71,22 @@ Declared. Nothing was downloaded.
 
 Other gaps of the first one: the price of the coin is missing from November 30 to December 16, and there are almost no orders on December 14 from 06:05 to 07:55 UTC, when trading stopped.
 
+**Its files,** seen in the public list on 2026-12-27, without opening them. Without an account they answer 401.
+
+- One file each day and coin, in gzip, with every message as it came. Bitcoin is 2 to 6 GB a day.
+- There is no file of Bitcoin from August 23 to September 8, nor of October 13. The one of September 9 is almost empty.
+- The time of the market is inside each message, apart from the one of the recorder.
+
 **Days of Bitcoin that look useful,** with one single rule each, to decide in phase 2:
 
 | Days | Rate | Delay |
 | --- | --- | --- |
-| September 5 to November 20 | 0.07 | 150 ms |
+| September 10 to November 20 | 0.07 | 150 ms |
 | November 21 to December 13 | 0.05 | 150 ms |
+
+## The price of Bitcoin
+
+[Public files of Binance](https://data.binance.vision/), with no account: every trade of one day in 13 to 15 MB. Two days were checked, and they are there. Only the case on paper needs it, because the dataset has no price of Binance before December 16.
 
 ## The open simulator
 

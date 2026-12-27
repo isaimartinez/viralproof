@@ -74,3 +74,15 @@ Phase 1.5 uses the daily series of the platform. The three accounts have 4.5 mil
 ## 17. Answers by the letter
 
 The case of 2,500 keeps 94.1% and the rule asks for 95%, so the answer is "does not back it", and the report says that it is by one point. The days with trades were added after seeing the data. They are shown, and do not decide.
+
+## 18. The day of building does not count
+
+The day of phase 2, November 24, was chosen by its rules before seeing it. It is for building the simulator, so it cannot also be the exam. Phase 3 has its own eight days, chosen by date in [its rule](phase-3-rule.md).
+
+## 19. Everything ready before the data
+
+The dataset asks for an account of the owner, and one day is 5 GB. So the rule of phase 2, the code that rebuilds the book and the rule of phase 3 were done first. The code was tried with an invented day, and with some minutes of the same public channel, recorded here. That does not replace the day: the format changed on December 14, and a few minutes say nothing about its gaps.
+
+## 20. No library, and no unpacking
+
+The files are gzip with one message in each line, which Python reads alone. The day is read in pieces of some hours at the same time, and is never written unpacked to the disk.

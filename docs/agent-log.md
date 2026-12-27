@@ -61,3 +61,12 @@ To check the series, all the money in and out of one day was added up. One accou
 The card assumed that the 61 days of a post were the last 61. They were the days with trades, in 71. The assumption was marked, so it was easy to correct.
 
 **Rule:** a number of days in a post can leave out the ones without trades. Both averages are shown.
+
+## Phase 2: the data
+
+### Right with invented data, and useless with a real day
+
+The first version passed its tests, and with 14 real minutes it took 47 seconds. A day would have been hours. It also found only 70% of the trades in the book, because one change can hold several trades.
+
+**Noticed** by recording some minutes of the real channel before asking for 5 GB.
+**Rule:** the code is tried with a bit of real data, and timed, before asking the owner for a big download.
