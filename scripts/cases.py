@@ -353,14 +353,15 @@ def interval(by_hour: list[float], days: int) -> tuple[float, float]:
 def judge(case: str, delays: dict[int, dict]) -> str:
     """The answer of one way, with one rate: the first line of the table of the rule that fits."""
     profits = {d: x["profit"] for d, x in delays.items()}
-    speed = by_speed(profits, clocks_enough=case != "10,000 on paper")
-    if speed == NO:
-        return NO
-    decide = [delays[d] for d in DECIDES[case]]
-    if min(x["filled"] for x in decide) < FEW or speed == UNKNOWN:
+    if delays[0]["filled"] < FEW:
         return UNKNOWN
+    # An advantage that ends because nothing is filled any more also ends: few trades with a delay do not hide it
+    speed = by_speed(profits, clocks_enough=case != "10,000 on paper")
     if speed:
         return speed
+    decide = [delays[d] for d in DECIDES[case]]
+    if min(x["filled"] for x in decide) < FEW:
+        return UNKNOWN
     if all(x["profit"] <= 0 or x["part_of_the_claim"] is not None and x["part_of_the_claim"] < 0.5 for x in decide):
         return NO
     if all(x["profit"] > 0 and x["interval"][0] > 0 and x["without_best_day"] > 0 and (x["part_of_the_claim"] is None or x["part_of_the_claim"] >= 0.5) for x in decide):

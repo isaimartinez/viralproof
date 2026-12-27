@@ -232,6 +232,11 @@ class Answers(unittest.TestCase):
         self.assertEqual(self.ask(d250=result(-1)), "Only works if you are faster than 250 ms")
         self.assertEqual(self.ask(d50=result(0), d250=result(-1)), "Only works if you are faster than 50 ms")
 
+    def test_few_trades(self):
+        self.assertEqual(judge("810 a day", {d: result(-1, filled=99) for d in DELAYS}), "Cannot be checked")
+        gone = {f"d{d}": result(0, filled=0) for d in (100, 250, 500, 1000)}
+        self.assertEqual(self.ask(**gone), "Only works if you are faster than 100 ms")
+
     def test_what_stops_it_from_surviving(self):
         for bad in (result(10, filled=99), result(10, interval=(-1, 2)), result(10, without=-1)):
             for delay in ("d100", "d500"):

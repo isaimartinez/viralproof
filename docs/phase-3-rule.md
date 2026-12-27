@@ -90,6 +90,7 @@ Added on 2026-12-27, before having any of the eight days and before running any 
 - **10,000 on paper:** the chance is the one of its code. The result depends on the average price of the last 60 seconds against the 60 before the start, the price moves without a direction, and its speed is the one of the last 10 minutes, times 1.2. The code uses Chainlink with Binance. Here everything comes from Binance, because there is no Chainlink for the days of December. **It is assumed that each price of Binance arrives 100 ms after its time.** The first market of each day is left out, because it needs the minutes before.
 - **Its own fills:** a strategy knows them at once. That is in favour of it.
 - **Trades filled** are orders with something filled.
+- **Fewer than 100 trades filled with no extra delay** is always "cannot be checked", also if they lose. With a delay, fewer trades can be the reason why an advantage ends, so "only works if you are faster" goes before counting them.
 - **Each way has its own answer,** the first of the table below that fits. If all the ways of a case agree, that is the answer of the case. If not, it "cannot be checked", and all are shown.
 - **An order that waits is only filled by a trade,** as said above. If the sellers come down to its price and nobody trades, it keeps waiting.
 
