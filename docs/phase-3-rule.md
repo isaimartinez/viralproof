@@ -1,0 +1,84 @@
+# The rule of phase 3
+
+Written on 2026-12-27, before the simulator exists and before having any file of the dataset. It does not change after seeing the results. If phase 2 finds something that makes a part impossible, it is written below as a change, with its date and why.
+
+**The question:** with the real book of those days, does the strategy of each post still earn after fees, delays and orders that only fill in part?
+
+## The days
+
+Eight, only Bitcoin of 5 minutes, chosen here by date and evenly apart:
+
+| Rate | Days |
+| --- | --- |
+| 0.07 | 2026-09-15, 2026-10-05, 2026-10-25, 2026-11-14 |
+| 0.05 | 2026-11-26, 2026-12-01, 2026-12-06, 2026-12-11 |
+
+- They are 29.4 GB in total. The owner has to say yes to that size.
+- Each one goes through [the rule of phase 2](phase-2-rule.md). If one is not enough, the next day takes its place, and it is said.
+- **The day of phase 2, November 24, does not count.** It is for building.
+- Only the good markets are used.
+
+## How an order is filled
+
+1. **No look-ahead.** A decision only uses messages that the market had already sent. All the times are the ones of the market.
+2. **The delay** goes from the change that the strategy saw to its order reaching the market: 0, 50, 100, 250, 500 and 1,000 ms. An order that takes waits 150 ms more, the delay of the market in those days.
+3. **An order that takes** gets only what is there when it arrives, level by level, up to its limit. It pays shares x rate x price x (1 - price). If the post says all or nothing, it is all or nothing, and each side is apart: one can fill and the other not.
+4. **An order that waits** pays nothing and receives no rebate. It is tried in two ways:
+   - **Best:** it is the first of its queue. Any trade at its price fills it, up to the size of the trade.
+   - **Worst:** it is the last. Only a trade at a worse price fills it.
+5. If an order that should wait crosses the book when it arrives, it takes, and pays.
+6. What is bought is kept until the result, unless the post says otherwise. The result is the one that the market published.
+7. The orders of the simulator do not change the book that comes after. That is in favour of the strategy.
+
+## What each case does
+
+What the post leaves out is tried in all these ways. None is chosen later.
+
+| Case | What it does | Tried in all these ways | Delay that decides |
+| --- | --- | --- | --- |
+| 134.60 net | Buys Up and Down, 3,430 of each, all or nothing | When the two cost 0.96 or less, and when anything is left after the fee | 50 ms. It says 36 to sign |
+| 810 a day | From the start, an order at every cent on both sides, again every 5 seconds. Takes them away in the last minute | 3 dollars in each order, best and worst queue | 100 and 500 ms |
+| 541 a day | After the start, waits on both sides with 2.80 dollars | At the best purchase, 1 cent and 2 cents under it. Best and worst queue | 100 and 500 ms |
+| 10,000 on paper | Takes 100 dollars, once in each market, when its chance and the price differ by more than 0.20, with 10 to 290 seconds left, and pays up to 0.02 more | The values of its code, read and written again. The price of Bitcoin comes from the public files of Binance | 500 ms. It says about 300 |
+| 2,500 at 99 cents | Buys at 0.99 to 0.999 near the end, and keeps it | In the last 60, 30 and 10 seconds. With 100 and 1,000 dollars. Taking, and waiting in both queues | 100 and 500 ms |
+
+- **134.60** is about markets of 15 minutes, and there is no detailed data of those. The ones of 5 are tried in their place.
+- **2,500** also has tiny bets under 0.10 that gave 38% of its profit. It does not say how it chooses them, so they are left out, and it is said.
+- **68 to 5,249** is not in Polymarket, and does not enter.
+
+## The four controls, before any case
+
+No case runs until the four pass, and until each one has been seen failing with something broken on purpose.
+
+| Control | It passes if |
+| --- | --- |
+| **A planted arbitrage:** Up and Down at 0.45 each, 100 shares, for one second | With no fee and no delay, it finds exactly 10 dollars. With 1,000 ms of delay, it finds nothing |
+| **Random purchases** that take, 2,000 or more, with a fixed seed | What they lose is what they paid in fee and in distance to the middle price, inside the 95% interval |
+| **The same limit order,** taking and waiting | It pays the exact fee when it takes, and zero when it waits |
+| **A cheater** that knows the result | It is right in every trade, and earns more than any case |
+
+## The answer of each case
+
+**The interval** is the 95% of the profit of each day, shuffling whole hours 10,000 times, with a fixed seed.
+
+| Answer | When |
+| --- | --- |
+| **Survives in the simulation** | In all the ways that were tried, and with the delay that decides: it earns, the low end of the interval is over zero, it still earns without its best day, and it keeps half or more of the claim if they can be compared |
+| **Does not survive** | In all the ways: it loses, or keeps less than half of a claim that can be compared |
+| **Cannot be checked** | Some ways survive and others do not, there are fewer than 100 trades filled, or the data does not have what it needs. It says which |
+
+- **When a claim can be compared:** when it is from the same market and the same size. The 810 is of three coins, the 541 includes 15 minutes, and the 2,500 includes other coins, so for them only earning or losing decides. For 134.60, it is 134.60 in each pair: the size is the same, and the profit of a pair does not depend on how long its market lasts. For the one on paper, it is the 9.92% of each bet, from phase 1.
+- **The two rates are shown apart.** If a case survives with one and not with the other, that is its answer.
+
+## What is always shown
+
+- The six delays, also the ones that do not decide.
+- **For each order that waited,** how much the middle price moved 1, 5 and 30 seconds after it was filled. Against it means that whoever sold knew more.
+- **How often Up plus Down cost less than 1,** before and after the fee, for how long, and with what size.
+- For the one on paper, the part that is filled at about 300 ms, against the 54% that it says it had. If they are far apart, the simulator or the post is wrong, and it is said.
+- How many trades, how many markets and the worst day.
+
+## What it will not say
+
+- That a strategy will earn. Only what happened with these days, this size and these rules.
+- If the person of the post did what the post says.
