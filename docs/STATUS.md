@@ -1,6 +1,6 @@
 # Status
 
-**Now:** phase 0, on 2026-12-27. The six cards are filled. The owner approved the one of 134.60, which has [a first look](case-134-net.md). **Stopped until the owner approves the other five.**
+**Now:** phase 0 is finished, on 2026-12-27. The owner approved the six cards. The one of 134.60 has [a first look](case-134-net.md). Next is phase 1.
 
 **The question:** does what a viral post claims hold up? The first cases are about trading, so there it means: does the strategy still earn after fees, delays and orders that only fill in part?
 
@@ -8,7 +8,7 @@
 
 | Phase | Delivers | State |
 | --- | --- | --- |
-| **0. Cards** | The format, and six cards that say what each post leaves out. **Stop** | Waiting for the owner to approve them |
+| **0. Cards** | The format, and six cards that say what each post leaves out. **Stop** | Done. [The six cards](#the-six-cases-in-order) |
 | **1. The arithmetic** | `check`: profit after fees, break-even, trades that the claim needs, what a bad trade costs, and numbers that contradict each other. No past data. **Stop** | |
 | **1.5. The public history** | For the posts that link an account: profit by month, worst streak, and if the average comes from one good month. Only added results, and nothing about who is behind | |
 | **2. Is the data enough?** | One day of Bitcoin, the book rebuilt and compared with the full pictures, and the rule of phase 3 in writing. **Stop** | |
@@ -54,5 +54,4 @@ The details and links are in [`sources.md`](sources.md).
 
 ## What the owner must decide
 
-1. The approval of the other five cards.
-2. Later, with the first case that needs it: if the code of a post can run in an isolated place. Today it cannot.
+1. Later, with the first case that needs it: if the code of a post can run in an isolated place. Today it cannot.
