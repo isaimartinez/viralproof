@@ -11,6 +11,7 @@ A smoke detector for posts on X that share a repository or a method to achieve s
 | `docs/phase-2-rule.md`, `docs/phase-2.md` | If the data is enough, and what is missing to know it |
 | `docs/phase-3-rule.md` | The rule of the simulator, written before it exists |
 | `docs/phase-3-controls.md` | The simulator, and the controls that it passes |
+| `.claude/skills/trampas-de-backtest/` | The traps to check before any verdict. `python3 scripts/traps.py` lists them for each case |
 | `docs/case-134-net.md` | The first look at the first case |
 | `docs/decisions.md` | What was chosen, and why |
 | `docs/sources.md` | Fees, delays, data and the open simulator, with link and date |
@@ -25,6 +26,7 @@ A smoke detector for posts on X that share a repository or a method to achieve s
 - **What the owner remembers is not a source.** It goes in `remembered`, until the post is read.
 - **Two times, never mixed:** the one of the source and the one when it was received. A strategy only sees what had arrived. If the clocks are not enough, the answer is "cannot be checked".
 - **The rule to pass is written before the test,** and does not change after seeing the result.
+- **No verdict without its traps.** Read the skill `trampas-de-backtest` before giving one. Each case has a state for each trap in `traps/cases.toml`, and the report lists all. Never say "no problems" if something was not checked.
 - **No LLM in the code.** Claude Code helps to turn a post into a card, and the owner approves it. The calculation always gives the same.
 - **Posts never go in git:** no text, link or screenshot. They stay in `private/`. Only the card goes in, in our own words.
 - **The rate of an old market never comes from the API.** It answers with a newer one. Use the rate of its day, from `docs/sources.md`.

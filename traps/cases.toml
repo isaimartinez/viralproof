@@ -1,0 +1,56 @@
+# The state of each backtest trap in each case. The traps are in .claude/skills/trampas-de-backtest/SKILL.md
+# state: checked, does not apply, or could not be checked. `falls` only goes with checked.
+
+[134-net-in-one-trade]
+fixed-fee = { state = "checked", falls = true, note = "It says 2.60 of fee, and it is 84.76. 52.44 dollars are left, and not 134.60. docs/case-134-net.md" }
+always-maker = { state = "does not apply", note = "Its orders take, and it says so" }
+clocks = { state = "does not apply", note = "It uses one source, the book of the market" }
+always-filled = { state = "could not be checked", note = "Phase 3 has not run with its eight days yet. It says that 11 of 66 pairs failed, and not how much they lost" }
+best-period = { state = "could not be checked", note = "Its log has no day, and only one trade is shown" }
+many-versions = { state = "could not be checked", note = "The post does not say how many versions were tried" }
+dead-wallets = { state = "does not apply", note = "The answer comes from the arithmetic of the trade, and not from the account" }
+
+[bot-810-a-day]
+fixed-fee = { state = "checked", falls = false, note = "The history of the account is after fees, and it got back all that it paid. docs/phase-1.5.md" }
+always-maker = { state = "could not be checked", note = "Phase 3 has not run with its eight days yet" }
+clocks = { state = "does not apply", note = "It uses one source, the book of the market" }
+always-filled = { state = "could not be checked", note = "Phase 3 has not run with its eight days yet" }
+best-period = { state = "checked", falls = true, note = "892 a day in 342 days is true, and 185 a day in the 48 days after the post. docs/phase-1.5.md" }
+many-versions = { state = "could not be checked", note = "The post does not say how many versions were tried" }
+dead-wallets = { state = "could not be checked", note = "Only the account of the post was looked at, and not the ones that did the same and are gone" }
+
+[68-to-5249-in-11-trades]
+fixed-fee = { state = "could not be checked", note = "The post does not name its exchange, so the fee is only a range. docs/phase-1.md" }
+always-maker = { state = "could not be checked", note = "The post does not say if it takes or waits" }
+clocks = { state = "could not be checked", note = "The post does not say which prices it used" }
+always-filled = { state = "could not be checked", note = "The post only shows trades that were filled" }
+best-period = { state = "could not be checked", note = "It shows 45 hours, and nothing of before or after" }
+many-versions = { state = "could not be checked", note = "The post does not say how many versions were tried" }
+dead-wallets = { state = "could not be checked", note = "Only the account of the post was looked at, and not the ones that did the same and are gone" }
+
+[paper-10k-to-50k]
+fixed-fee = { state = "checked", falls = false, note = "Its code takes out the fee with 0.07, the rate of October" }
+always-maker = { state = "checked", falls = false, note = "Its limit orders take, and its code charges them" }
+clocks = { state = "could not be checked", note = "The public files of Binance do not say when anybody received them. docs/phase-3-rule.md" }
+always-filled = { state = "could not be checked", note = "Phase 3 has not run with its eight days yet. It says that 54% was filled with real money" }
+best-period = { state = "could not be checked", note = "It shows less than two weeks, without the exact days" }
+many-versions = { state = "could not be checked", note = "Its code can run several versions at once, and the post does not say if it did" }
+dead-wallets = { state = "does not apply", note = "It shows no public account" }
+
+[541-a-day-small-trades]
+fixed-fee = { state = "checked", falls = false, note = "The history of the account is after fees: 54 dollars until the post. docs/phase-1.5.md" }
+always-maker = { state = "checked", falls = false, note = "54 dollars of fees in 61 days, so almost all its orders waited" }
+clocks = { state = "does not apply", note = "It uses one source, the book of the market" }
+always-filled = { state = "could not be checked", note = "Phase 3 has not run with its eight days yet" }
+best-period = { state = "checked", falls = true, note = "It counts 61 days with trades of 71, and it lost 35,402 in the 3 days after the post. docs/phase-1.5.md" }
+many-versions = { state = "could not be checked", note = "The post does not say how many versions were tried" }
+dead-wallets = { state = "could not be checked", note = "Only the account of the post was looked at, and not the ones that did the same and are gone" }
+
+[2500-a-day-at-99-cents]
+fixed-fee = { state = "checked", falls = false, note = "The history of the account is after 66,360 dollars of fees. docs/phase-1.5.md" }
+always-maker = { state = "checked", falls = false, note = "It pays fees, so it takes at least in part. It is tried both ways" }
+clocks = { state = "does not apply", note = "It uses one source, the book of the market" }
+always-filled = { state = "could not be checked", note = "Phase 3 has not run with its eight days yet" }
+best-period = { state = "checked", falls = true, note = "The average of its whole life is 2,352 a day, and 1,154 since August. docs/phase-1.5.md" }
+many-versions = { state = "could not be checked", note = "The post does not say how many versions were tried" }
+dead-wallets = { state = "could not be checked", note = "Only the account of the post was looked at, and not the ones that did the same and are gone" }

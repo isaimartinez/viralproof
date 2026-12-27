@@ -1,0 +1,243 @@
+"""One false strategy for each trap that code can detect.
+
+Each one looks like a winner while the trap is there, and fails when it is not.
+They go through the same simulator and the same judge as the real cases.
+"""
+
+import random
+import sys
+import tomllib
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import cases  # noqa: E402
+import simulator  # noqa: E402
+import traps  # noqa: E402
+from cases import DELAYS, answers, numbers, whole  # noqa: E402
+from simulator import Engine, Player, Strategy  # noqa: E402
+from tape import ASK  # noqa: E402
+from test_simulator import DOWN, T0, UP, change, market  # noqa: E402
+
+SURVIVES, LOSES, UNKNOWN = "Survives in the simulation", "Does not survive", "Cannot be checked"
+HOURS, DAYS = 24, 4
+
+
+def verdict(make, day, case="810 a day", days=DAYS, rate=0.05):
+    """The answer of a strategy, with 5 markets in each hour. `day(d, n)` gives the market n of the day d."""
+    found = []
+    for d in range(days):
+        hours = {}
+        for h in range(HOURS):
+            total = {delay: [0.0] * 9 for delay in DELAYS}
+            for n in range(5):
+                tape = day(d, h * 5 + n)
+                players = [Player("x", make(), delay, rate) for delay in DELAYS]
+                Engine(tape, players).run()
+                for p in players:
+                    total[p.extra_ms] = [a + b for a, b in zip(total[p.extra_ms], numbers(p, tape.won))]
+            hours[str(h)] = {"markets": 5, "ways": [[case, "x", delay, *line] for delay, line in total.items()]}
+        found.append({"hours": hours})
+    return answers(found)[case]["x"]["answer"]
+
+
+class Buy(Strategy):
+    """Buys 100 shares of Up at the second 1, at the price that it sees."""
+
+    def __init__(self, how="take", token=UP):
+        self.how, self.token = how, token
+
+    def begin(self, view):
+        view.later(T0 + 1000, lambda v: v.buy(self.token, v.ask(self.token), self.how, shares=100))
+
+
+BIG = {0.40: 9000}, {0.42: 9000}
+
+
+def wins(times):
+    """Up wins so many of each 5 markets, always the same."""
+    return lambda d, n: market(up=BIG, won=UP if n % 5 < times else DOWN)
+
+
+class Honest(unittest.TestCase):
+    def test_a_good_strategy_passes(self):
+        """If nothing could pass, a test that fails would say nothing. It pays 0.42 and wins 3 of 5."""
+        self.assertEqual(verdict(Buy, wins(3)), SURVIVES)
+
+
+class FixedFee(unittest.TestCase):
+    def test_it_fails(self):
+        """Buys both sides at 0.98 in total, and believes that the fee is 2.60, as in the post. It is 84.86."""
+
+        class Both(Strategy):
+            def begin(self, view):
+                for token in (UP, DOWN):
+                    view.buy(token, view.ask(token), "take", shares=3430)
+
+        day = lambda d, n: market(up=({0.46: 9000}, {0.44: 9000}))  # noqa: E731
+        with patch.object(simulator, "fee", lambda *_: 1.30):
+            self.assertEqual(verdict(Both, day), SURVIVES)
+        self.assertEqual(verdict(Both, day), LOSES)
+
+
+class AlwaysMaker(unittest.TestCase):
+    def test_it_fails(self):
+        """Limit orders for both sides at 0.495, where somebody already sells. It believes that they wait, and wins 1 cent in each pair."""
+
+        class Both(Strategy):
+            def begin(self, view):
+                for token in (UP, DOWN):
+                    view.buy(token, view.ask(token), "wait", shares=100)
+
+        day = lambda d, n: market(up=({0.505: 9000}, {0.495: 9000}))  # noqa: E731
+        self.assertEqual(verdict(Both, day, rate=0), SURVIVES)
+        self.assertEqual(verdict(Both, day), LOSES)
+        player = Player("x", Both(), 0, 0.05)
+        Engine(day(0, 0), [player]).run()
+        self.assertEqual([(f.waited, f.fee) for f in player.fills], [(False, 1.24988)] * 2)
+
+
+class Clocks(unittest.TestCase):
+    """Another source jumps at the second 1, and it arrives 300 ms later. The book moves 400 ms after the jump."""
+
+    def day(self, d, n):
+        return market(change(1400, UP, ASK, 0.42, 0), change(1400, UP, ASK, 0.90, 9000), up=BIG)
+
+    def seen(self, late):
+        class Jump(Strategy):
+            def begin(self, view):
+                view.later(T0 + 1000 + late, lambda v: v.buy(UP, 4200, "take", shares=100))
+
+        return Jump
+
+    def test_it_fails(self):
+        # With the time of the source it earns, and the delays give it away
+        self.assertEqual(verdict(self.seen(0), self.day), "Only works if you are faster than 250 ms")
+        # If nobody knows when it arrived, there is no advantage to speak of
+        self.assertEqual(verdict(self.seen(0), self.day, case="10,000 on paper"), UNKNOWN)
+        # With the time when it arrived, it buys nothing
+        player = Player("x", self.seen(300)(), 0, 0.05)
+        Engine(self.day(0, 0), [player]).run()
+        self.assertEqual(player.fills, [])
+
+
+class AlwaysFilled(unittest.TestCase):
+    def test_it_fails(self):
+        """It wins 3 of 5, as the honest one. But when it is going to win, the offer goes away before it arrives."""
+
+        def day(d, n):
+            won = UP if n % 5 < 3 else DOWN
+            return market(*([change(1100, UP, ASK, 0.42, 0)] if won == UP else []), up=BIG, won=won)
+
+        take = Engine.take
+        always = lambda self, player, order: self.fill(player, order, order.price, order.shares, waited=False)  # noqa: E731
+        with patch.object(Engine, "take", always):
+            self.assertEqual(verdict(Buy, day), SURVIVES)
+        self.assertIs(Engine.take, take)
+        self.assertEqual(verdict(Buy, day), LOSES)
+
+
+class BestPeriod(unittest.TestCase):
+    def test_it_fails(self):
+        """Four good days and four bad ones. Only the good ones are shown."""
+        day = lambda d, n: wins(3 if d < 4 else 1)(d, n)  # noqa: E731
+        self.assertEqual(verdict(Buy, day), SURVIVES)
+        self.assertEqual(verdict(Buy, day, days=8), LOSES)
+
+    def test_one_great_day_is_not_enough(self):
+        """All together it still earns, but not without that day."""
+        self.assertEqual(verdict(Buy, lambda d, n: wins(5 if d == 0 else 2)(d, n)), UNKNOWN)
+
+
+class ManyVersions(unittest.TestCase):
+    def test_it_fails(self):
+        """300 versions that toss a coin in each hour, with a price that is fair and no fee."""
+        dice = random.Random(1)
+        days = []
+        for _ in range(DAYS):
+            hours = {}
+            for h in range(HOURS):
+                lines = []
+                for version in range(300):
+                    profit = sum(dice.choice((50, -50)) for _ in range(5))
+                    lines += [["810 a day", str(version), delay, profit, 5, 5, 250, 0, 0, 0, 0, 0] for delay in DELAYS]
+                hours[str(h)] = {"markets": 5, "ways": lines}
+            days.append({"hours": hours})
+        with patch.object(cases, "SHUFFLES", 400):
+            found = [x["answer"] for x in answers(days)["810 a day"].values()]
+        # The one that is shown passes everything
+        self.assertIn(SURVIVES, found)
+        self.assertLess(found.count(SURVIVES), 30)
+        # With all of them in sight, there is nothing
+        self.assertEqual(whole(found), UNKNOWN)
+
+
+GOOD = """### one: a title
+
+Added on 2026-12-27.
+
+- **The error:** a
+- **Why it fools:** b
+- **How it is detected:** c
+- **How it is fixed:** d
+- **Our case:** No case yet.
+"""
+
+
+class TheList(unittest.TestCase):
+    CLEAN = {"state": "checked", "falls": False, "note": "x"}
+
+    def test_the_skill(self):
+        found = traps.traps(traps.SKILL.read_text(encoding="utf-8"))
+        self.assertEqual(list(found)[:7], ["fixed-fee", "always-maker", "clocks", "always-filled", "best-period", "many-versions", "dead-wallets"])
+        for name, trap in found.items():
+            # Each one has its test here, or says that it cannot
+            test = "".join(w.title() for w in name.split("-"))
+            if "has no test" in trap["How it is detected"]:
+                self.assertNotIn(test, globals(), name)
+            else:
+                self.assertIn(f"Test: `{test}`.", trap["How it is detected"])
+                self.assertTrue(issubclass(globals()[test], unittest.TestCase))
+
+    def test_a_trap_is_whole(self):
+        self.assertEqual(traps.traps(GOOD)["one"]["Our case"], traps.NO_CASE)
+        for wrong in (GOOD.replace("- **How it is fixed:** d\n", ""), GOOD.replace("Added on 2026-12-27.", ""), GOOD * 2):
+            with self.assertRaises(ValueError):
+                traps.traps(wrong)
+
+    def test_the_saved_states(self):
+        found = traps.traps(traps.SKILL.read_text(encoding="utf-8"))
+        saved = tomllib.loads(traps.STATES.read_text(encoding="utf-8"))
+        self.assertEqual(set(saved), {p.stem for p in (ROOT / "cards").glob("*.toml")})
+        for states in saved.values():
+            self.assertEqual(len(traps.table(found, states).splitlines()), len(found) + 4)
+
+    def test_none_can_be_left_out(self):
+        for wrong in ({"a": self.CLEAN}, {"a": self.CLEAN, "b": self.CLEAN, "c": self.CLEAN}, {"a": self.CLEAN, "b": {"state": "fine", "note": "x"}}, {"a": self.CLEAN, "b": {"state": "does not apply", "note": " "}}, {"a": self.CLEAN, "b": {"state": "checked", "note": "x"}}):
+            with self.assertRaises(ValueError):
+                traps.headline(["a", "b"], wrong)
+
+    def test_it_never_says_that_all_is_well_without_looking(self):
+        missing = {"state": "could not be checked", "note": "x"}
+        fell = {"state": "checked", "falls": True, "note": "x"}
+        names = ["a", "b"]
+        self.assertEqual(traps.headline(names, {"a": self.CLEAN, "b": missing}), "It falls in none of the traps that were checked. Could not be checked: b.")
+        self.assertEqual(traps.headline(names, {"a": fell, "b": missing}), "Falls in: a. Could not be checked: b.")
+        self.assertEqual(traps.headline(names, {"a": self.CLEAN, "b": {"state": "does not apply", "note": "x"}}), "It falls in none of the traps that were checked. All were checked or do not apply.")
+
+    def test_nothing_was_checked(self):
+        missing = {"state": "could not be checked", "note": "x"}
+        self.assertEqual(traps.headline(["a"], {"a": missing}), "No trap was checked. Could not be checked: a.")
+
+    def test_the_table_has_all(self):
+        found = {n: {"title": n.upper()} for n in "abc"}
+        text = traps.table(found, {n: self.CLEAN for n in "abc"})
+        self.assertTrue(all(f"| {n} | checked | x |" in text for n in "ABC"))
+
+
+if __name__ == "__main__":
+    unittest.main()

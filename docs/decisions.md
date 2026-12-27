@@ -106,3 +106,7 @@ The owner accepted the proposal of phase 2 on 2026-12-27, before having any of t
 ## 25. 200 random purchases in each market
 
 The rule asks for 2,000 or more. A missing fee is less than 1 cent in each purchase, so a few thousand hide it. The number and the seed were chosen before the first run, and did not change.
+
+## 26. The traps are a list that cannot be left half done
+
+Asked for by the owner. The skill `trampas-de-backtest` is read before any verdict. Its name is in Spanish because the owner chose it, and the text is in English like the rest. Six of the seven traps have a false strategy that earns with the trap and fails without it, in the same simulator and judge as the cases. The seventh, the wallets that are gone, cannot be seen by any code of ours. `traps.py` fails if a case leaves a trap without a state.

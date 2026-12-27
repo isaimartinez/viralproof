@@ -13,7 +13,7 @@
 | **1.5. The public history** | For the posts that link an account: profit by month, worst streak, and if the average comes from one good month. Only added results, and nothing about who is behind | Done. [Two backed, one not by one point, and the three earn much less now](phase-1.5.md) |
 | **2. Is the data enough?** | One day of Bitcoin, the book rebuilt and compared with the full pictures, and the rule of phase 3 in writing. **Stop** | Done. [Not enough by the rule, and a proposal](phase-2.md) |
 | **3. The real book** | A small simulator with fees, delays and partial fills, after four controls pass. For each order that waited, how much the price moved 1, 5 and 30 seconds after it was filled. How often and for how long Up plus Down cost less than 1. **Stop** | In progress. [The controls pass](phase-3-controls.md), and the eight days are missing |
-| **4. The report** | `report/index.html`, with one page for each case, and `summary.json` | |
+| **4. The report** | `report/index.html`, with one page for each case, and `summary.json`. Each page lists all [the traps](../.claude/skills/trampas-de-backtest/SKILL.md), also the ones that could not be checked | |
 
 ## The six cases, in order
 
