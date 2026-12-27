@@ -1,0 +1,67 @@
+# Draft. Nobody has read the post for this card yet, so nothing here is "said".
+# "remembered" is what the owner recalls. It is a hint to confirm, and never a number to use.
+
+id = "bot-810-a-day"
+title = "The bot that earns 810 dollars a day"
+kind = "unknown"
+platform = "polymarket"
+status = "draft"
+post_read = false
+
+[market]
+origin = "missing"
+
+[dates]
+origin = "missing"
+note = "Before or after 2026-11-20 23:59 UTC? The rate changed that day"
+
+[buys]
+origin = "missing"
+note = "Decides the kind: one side, or both sides at once"
+
+[entry]
+origin = "missing"
+
+[exit]
+origin = "missing"
+
+[order_type]
+origin = "missing"
+
+[execution]
+origin = "missing"
+note = "The one that changes the result the most. Taking pays the fee, and waiting does not"
+
+[price]
+origin = "missing"
+
+[second_price]
+origin = "missing"
+
+[size]
+origin = "missing"
+
+[trades]
+origin = "missing"
+
+[win_rate]
+origin = "missing"
+
+[capital]
+origin = "missing"
+
+[claimed_profit]
+origin = "missing"
+remembered = 810
+unit = "USD"
+
+[claimed_period]
+origin = "missing"
+remembered = "one day"
+note = "Is it an average, the best day, or a projection?"
+
+[claimed_after_fees]
+origin = "missing"
+
+[evidence]
+origin = "missing"

@@ -1,0 +1,30 @@
+# aftercosts
+
+A test of whether the strategy of a viral trading post still earns after fees, delays and orders that only fill in part. Start every session by reading this file and [`docs/STATUS.md`](docs/STATUS.md).
+
+| Where | What |
+| --- | --- |
+| `docs/STATUS.md` | Current phase, results, what is left and what the owner must decide |
+| `docs/cards.md` | The format of a card, and how a post becomes one |
+| `docs/decisions.md` | What was chosen, and why |
+| `docs/sources.md` | Fees, delays, data and the open simulator, with link and date |
+| `docs/agent-log.md` | What went wrong, and the rule that it left |
+
+## Rules
+
+- **It never trades.** No keys, no wallet, no account and no orders, not even in the test mode of a platform. It only reads public data.
+- **It never runs the code of a post.** If a post brings a repository, it is read, and not installed or run.
+- **The strategy is judged, not the person.** No report names an account or says "scam". It says what the post claimed and what came out.
+- **A missing fact is never invented.** It is marked as missing, or tested with a range, and said.
+- **What the owner remembers is not a source.** It goes in `remembered`, until the post is read.
+- **The rule to pass is written before the test,** and does not change after seeing the result.
+- **No LLM in the code.** Claude Code helps to turn a post into a card, and the owner approves it. The calculation always gives the same.
+- **Posts never go in git:** no text, link or screenshot. They stay in `private/`. Only the card goes in, in our own words.
+- **The rate of an old market never comes from the API.** It answers with a newer one. Use the rate of its day, from `docs/sources.md`.
+- **The code of the open simulator is not copied.** Part of it is LGPL-3.0, and this repository is MIT.
+- **Ask first** before installing something, downloading more than 1 GB, creating a remote repository or pushing.
+- **Stop at the end of phases 0, 1, 2 and 3,** so the owner can look.
+- One commit per phase, with `docs/STATUS.md`, `docs/decisions.md` and `docs/agent-log.md` up to date. Conventional Commits, with no co-author line.
+- **English everywhere:** code, docs, cards, reports and commits.
+- Say what was measured, what was only read, and what could not be checked.
+- A check is not trusted until it has been seen failing.

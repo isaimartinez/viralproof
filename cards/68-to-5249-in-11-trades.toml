@@ -1,0 +1,72 @@
+# Draft. Nobody has read the post for this card yet, so nothing here is "said".
+# "remembered" is what the owner recalls. It is a hint to confirm, and never a number to use.
+# Not from Polymarket. It only goes through phase 1.
+
+id = "68-to-5249-in-11-trades"
+title = "From 68 to 5,249 dollars in 11 trades"
+kind = "leveraged"
+platform = "unknown"
+status = "draft"
+post_read = false
+
+[market]
+origin = "missing"
+
+[dates]
+origin = "missing"
+
+[buys]
+origin = "missing"
+
+[entry]
+origin = "missing"
+
+[exit]
+origin = "missing"
+
+[order_type]
+origin = "missing"
+
+[execution]
+origin = "missing"
+
+[price]
+origin = "missing"
+
+[size]
+origin = "missing"
+note = "Did each trade use the whole balance?"
+
+[trades]
+origin = "missing"
+remembered = 11
+
+[win_rate]
+origin = "missing"
+
+[leverage]
+origin = "missing"
+remembered = 20
+unit = "times"
+
+[capital]
+origin = "missing"
+remembered = 68
+unit = "USD"
+
+[claimed_profit]
+origin = "missing"
+remembered = "ends with 5,249"
+unit = "USD"
+note = "The final balance, and not the profit"
+
+[claimed_period]
+origin = "missing"
+
+[claimed_after_fees]
+origin = "missing"
+
+[evidence]
+origin = "missing"
+remembered = "its repository only made simulated trades"
+note = "To confirm by reading the repository, without running it"

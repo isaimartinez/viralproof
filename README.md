@@ -1,0 +1,60 @@
+# aftercosts
+
+It takes the strategy of a viral post, such as "my bot earns 810 dollars a day", and answers with numbers: **does it still earn after fees, delays and orders that only fill in part?**
+
+**What it found: nothing yet.** The project is in phase 0. Three posts have a draft card, and none has been judged.
+
+**This is not investment advice.** It never trades. It has no keys, no wallet and no account, and it only reads public data.
+
+## The three answers
+
+| Answer | What it means |
+| --- | --- |
+| **Does not survive** | It loses, or earns much less than it says, with the assumptions in sight |
+| **Survives in the simulation** | With this data, these dates and this size. It is not a promise of profit |
+| **Cannot be checked** | The post leaves out something necessary, and the report says what |
+
+It starts with Polymarket, in the crypto markets of 5 and 15 minutes. The phases and what is left are in [`docs/STATUS.md`](docs/STATUS.md).
+
+## What this is not
+
+- It does not judge people. No card or report names an account.
+- It does not run the code that comes with a post.
+- It has no LLM inside. The same card gives the same result.
+
+## Run it
+
+It needs only Python 3.11 or newer.
+
+Check the cards, and see what each post leaves out:
+
+```bash
+python3 scripts/cards.py
+```
+
+Read the fees of the markets that are open right now. This one needs a connection:
+
+```bash
+python3 scripts/read_fees.py
+```
+
+Run the tests:
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+## Folders
+
+| Where | What |
+| --- | --- |
+| `cards/` | One card for each post, in our own words |
+| `docs/` | Status, the format of the cards, decisions, sources and what went wrong |
+| `reference/` | The fees, each one with its date |
+| `scripts/` | The checks |
+| `tests/` | The tests, with no network |
+| `data/`, `private/` | Downloads and posts. Never in git |
+
+## License
+
+The code and the text are under the [MIT license](LICENSE). The data keeps its own terms: see [`docs/sources.md`](docs/sources.md).

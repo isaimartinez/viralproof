@@ -1,0 +1,195 @@
+"""Check the strategy cards, and say what each post leaves out.
+
+    python3 scripts/cards.py           every card
+    python3 scripts/cards.py FILE...   only these
+
+A card is a TOML file in cards/. docs/cards.md explains it. This reads and
+checks. It calculates no profit: that is phase 1.
+"""
+
+import re
+import sys
+import tomllib
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CARDS = ROOT / "cards"
+
+# What each field answers. The order is the order of the card.
+FIELDS = {
+    "market": "which market, coin and length",
+    "dates": "which days it ran. The fee depends on them",
+    "buys": "what it buys",
+    "entry": "when it enters",
+    "exit": "when it leaves, or if it waits for the result",
+    "order_type": "limit or market",
+    "execution": "takes an order that was there, or waits in the queue",
+    "price": "price when it enters",
+    "second_price": "price of the other side",
+    "size": "shares or dollars in each trade",
+    "trades": "how many trades in the claimed period",
+    "win_rate": "how many trades end well",
+    "leverage": "times the money that it puts in",
+    "capital": "money it starts with",
+    "claimed_profit": "what the post says that it earns",
+    "claimed_period": "in how much time",
+    "claimed_after_fees": "if that is after fees",
+    "evidence": "real money, simulated, or past data",
+}
+KINDS = {"directional", "two_sided", "leveraged", "unknown"}
+ORIGINS = {"said", "assumed", "missing"}
+HEAD = {"id", "title", "kind", "platform", "status", "post_read", "approved_on"}
+KEYS = {"origin", "value", "range", "unit", "why", "remembered", "note"}
+
+# Without these the arithmetic of phase 1 has no answer.
+ALWAYS = {"market", "dates", "execution", "price", "size", "trades", "claimed_profit", "claimed_period"}
+NEEDED = {
+    "directional": ALWAYS | {"win_rate", "exit"},
+    "two_sided": ALWAYS | {"second_price"},
+    "leveraged": ALWAYS | {"leverage", "capital", "exit"},
+    "unknown": ALWAYS | {"buys"},
+}
+
+# These have no meaning in that kind, so the card can leave them out.
+OPTIONAL = {
+    "directional": {"second_price", "leverage"},
+    "two_sided": {"leverage"},
+    "leveraged": {"second_price"},
+    "unknown": {"leverage"},
+}
+
+# A card judges a strategy, so it cannot lead to a person or accuse one.
+FORBIDDEN = {
+    "a link": re.compile(r"https?://|www\.|\b(?:x|t|github|twitter)\.(?:com|co|me)\b", re.I),
+    "an account": re.compile(r"(?<!\w)@\w+"),
+    "an accusation": re.compile(r"\b(?:scam\w*|fraud\w*|liars?|estafa\w*|fraude\w*)\b", re.I),
+}
+
+
+def problems(card: dict) -> list[str]:
+    """Everything that breaks the format. An empty list means that it is fine."""
+    found = []
+    for key in ("id", "title", "kind", "platform", "status", "post_read"):
+        if key not in card:
+            found.append(f"{key}: not in the card")
+    for key in card.keys() - HEAD - FIELDS.keys():
+        found.append(f"{key}: unknown field")
+    if card.get("kind") not in KINDS:
+        found.append(f"kind: must be one of {', '.join(sorted(KINDS))}")
+    if card.get("status") not in {"draft", "approved"}:
+        found.append("status: must be draft or approved")
+    read = card.get("post_read")
+    if not isinstance(read, bool):
+        found.append("post_read: must be true or false")
+    approved = card.get("status") == "approved"
+    if approved and read is not True:
+        found.append("status: a card cannot be approved before its post is read")
+    if approved and type(card.get("approved_on")) is not date:
+        found.append("approved_on: an approved card needs its date")
+
+    for name in FIELDS:
+        if name not in card and name in OPTIONAL.get(card.get("kind"), ()):
+            continue
+        field = card.get(name)
+        if not isinstance(field, dict):
+            found.append(f"{name}: not in the card. If the post does not say it, it is missing")
+            continue
+        for key in field.keys() - KEYS:
+            found.append(f"{name}: unknown key {key}")
+        origin = field.get("origin")
+        filled = "value" in field or "range" in field
+        if origin not in ORIGINS:
+            found.append(f"{name}: origin must be said, assumed or missing")
+        if origin == "said" and "value" not in field:
+            found.append(f"{name}: said, but it has no value")
+        if origin == "said" and read is not True:
+            found.append(f"{name}: said, but nobody has read the post")
+        if origin == "assumed" and not (filled and field.get("why")):
+            found.append(f"{name}: assumed, so it needs a value or a range, and why")
+        if origin == "missing" and filled:
+            found.append(f"{name}: missing, but it has a value")
+        if "remembered" in field and origin != "missing":
+            found.append(f"{name}: what is remembered only goes in a missing field")
+        if "remembered" in field and approved:
+            found.append(f"{name}: approved, but it still depends on memory")
+        limits = field.get("range")
+        if limits is not None and not ordered(limits):
+            found.append(f"{name}: range must be two numbers, from low to high")
+
+    for text in strings(card):
+        for what, pattern in FORBIDDEN.items():
+            if pattern.search(text):
+                found.append(f"{what} in the text: {text[:60]!r}")
+    return found
+
+
+def ordered(limits: object) -> bool:
+    return (
+        isinstance(limits, list)
+        and len(limits) == 2
+        and all(type(n) in (int, float) for n in limits)
+        and limits[0] <= limits[1]
+    )
+
+
+def strings(value: object):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for inner in value.values():
+            yield from strings(inner)
+    elif isinstance(value, list):
+        for inner in value:
+            yield from strings(inner)
+
+
+def missing(card: dict) -> tuple[list[str], list[str]]:
+    """The missing fields: the ones that stop the arithmetic, and the rest."""
+    needed = NEEDED[card["kind"]]
+    empty = [name for name in FIELDS if name in card and card[name]["origin"] == "missing"]
+    return [n for n in empty if n in needed], [n for n in empty if n not in needed]
+
+
+def show(card: dict) -> None:
+    origins = [card[name]["origin"] for name in FIELDS if name in card]
+    counts = ", ".join(f"{origins.count(o)} {o}" for o in ("said", "assumed", "missing"))
+    print(f"\n{card['title']}\n  {card['status']}, {card['kind']}, {counts}")
+    stops, rest = missing(card)
+    for title, names in (("Stops the arithmetic", stops), ("Also missing", rest)):
+        if names:
+            print(f"  {title}:")
+        for name in names:
+            memory = card[name].get("remembered")
+            hint = f"  [remembered, to confirm: {memory}]" if memory is not None else ""
+            print(f"    {name:<19}{FIELDS[name]}{hint}")
+
+
+def main(paths: list[str]) -> int:
+    files = [Path(p) for p in paths] or sorted(CARDS.glob("*.toml"))
+    if not files:
+        print("There are no cards.")
+        return 1
+    broken = False
+    for file in files:
+        try:
+            card = tomllib.loads(file.read_text(encoding="utf-8"))
+        except (OSError, tomllib.TOMLDecodeError) as error:
+            print(f"\n{file.name}: {error}")
+            broken = True
+            continue
+        found = problems(card)
+        if card.get("id") != file.stem:
+            found.append("id: must be the name of the file")
+        if found:
+            broken = True
+            print(f"\n{file.name}: does not follow the format")
+            for problem in found:
+                print(f"  {problem}")
+        else:
+            show(card)
+    return int(broken)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
