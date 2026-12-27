@@ -4,7 +4,13 @@ A smoke detector for posts on X that share a repository or a method to achieve s
 
 It starts with money. For a post such as "my bot earns 810 dollars a day", the question is if the strategy still earns after fees, delays and orders that only fill in part.
 
-**What it found so far:** a trade of "134.60 dollars net" leaves 52.44 with the real fee, and it is not in the public account that its post links. [The first look](docs/case-134-net.md). The project is in phase 0: six posts have an approved card, and none has a final answer.
+**What it found so far,** with the arithmetic of six posts and no past data:
+
+- **One does not survive.** A trade of "134.60 dollars net" leaves 52.44 with the real fee, and it is not in the public account that its post links. [The first look](docs/case-134-net.md).
+- **Two pass the arithmetic.** Their numbers can be true, which does not mean that the strategy earns.
+- **Three cannot be checked yet,** because the post leaves out something necessary.
+
+[All the numbers](docs/phase-1.md). None is a final answer: that needs the real order book.
 
 **This is not investment advice.** It never trades. It has no keys, no wallet and no account, and it only reads public data.
 
@@ -40,6 +46,12 @@ Read the fees of the markets that are open right now. This one needs a connectio
 python3 scripts/read_fees.py
 ```
 
+Do the arithmetic of the six cases:
+
+```bash
+python3 scripts/check.py
+```
+
 See what is left of buying both sides at once:
 
 ```bash
@@ -58,6 +70,8 @@ python3 -m unittest discover -s tests
 | --- | --- |
 | `cards/` | One card for each post, in our own words |
 | `docs/` | Status, the format of the cards, decisions, sources and what went wrong |
+| `inputs/` | The numbers and the ranges that each calculation uses, with why |
+| `results/` | What came out |
 | `reference/` | The fees, each one with its date |
 | `scripts/` | The checks |
 | `tests/` | The tests, with no network |

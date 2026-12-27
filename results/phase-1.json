@@ -1,0 +1,613 @@
+[
+ {
+  "id": "134-net-in-one-trade",
+  "title": "134.60 dollars net in one trade",
+  "answer": "Does not survive",
+  "kept": [
+   0.1378,
+   0.3896
+  ],
+  "missing": [],
+  "assumed": {
+   "rate": "0.05 to 0.07. The log does not say its day. 0.05 since 2026-11-20, and 0.07 before"
+  },
+  "rows": [
+   {
+    "group": "After fees",
+    "what": "profit before the fee",
+    "value": 137.2,
+    "unit": "USD"
+   },
+   {
+    "group": "After fees",
+    "what": "fee with the rate of 0.05",
+    "value": 84.7553,
+    "unit": "USD"
+   },
+   {
+    "group": "After fees",
+    "what": "what is left with the rate of 0.05",
+    "value": 52.4447,
+    "unit": "USD"
+   },
+   {
+    "group": "After fees",
+    "what": "fee with the rate of 0.07",
+    "value": 118.6574,
+    "unit": "USD"
+   },
+   {
+    "group": "After fees",
+    "what": "what is left with the rate of 0.07",
+    "value": 18.5426,
+    "unit": "USD"
+   },
+   {
+    "group": "Break-even",
+    "what": "the two prices have to add up to less than",
+    "value": [
+     0.9753,
+     0.9654
+    ],
+    "unit": "USD"
+   },
+   {
+    "group": "What the claim asks for",
+    "what": "profit in each closed pair, for the total of 6 hours",
+    "value": 82.1367,
+    "unit": "USD"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "one fails in every",
+    "value": 6.0,
+    "unit": "pairs"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "all the profit goes if each failed one loses",
+    "value": [
+     262.2235,
+     92.7129
+    ],
+    "unit": "USD"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "that is, for each share",
+    "value": [
+     7.645,
+     2.703
+    ],
+    "unit": "cents"
+   }
+  ],
+  "conflicts": [
+   {
+    "what": "the fee",
+    "said": 2.6,
+    "calculated": 84.7553,
+    "unit": "USD"
+   }
+  ]
+ },
+ {
+  "id": "2500-a-day-at-99-cents",
+  "title": "2,500 dollars a day buying at 99 cents",
+  "answer": "Cannot be checked yet",
+  "kept": null,
+  "missing": [
+   "execution",
+   "size",
+   "trades",
+   "win_rate"
+  ],
+  "assumed": {
+   "rate": "0.0 to 0.05. The post does not say if it waits, which is free, or takes, which pays 0.05 in Bitcoin and 0.01 in the rest"
+  },
+  "rows": [
+   {
+    "group": "Break-even",
+    "what": "has to be right, at 0.99",
+    "value": [
+     99.0,
+     99.0495
+    ],
+    "unit": "% of the times"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "wins that pay for one loss, at 0.99",
+    "value": [
+     99.0,
+     104.2078
+    ],
+    "unit": "wins"
+   },
+   {
+    "group": "Break-even",
+    "what": "has to be right, at 0.9945",
+    "value": [
+     99.45,
+     99.4773
+    ],
+    "unit": "% of the times"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "wins that pay for one loss, at 0.9945",
+    "value": [
+     180.8182,
+     190.3322
+    ],
+    "unit": "wins"
+   },
+   {
+    "group": "Break-even",
+    "what": "has to be right, at 0.999",
+    "value": [
+     99.9,
+     99.905
+    ],
+    "unit": "% of the times"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "wins that pay for one loss, at 0.999",
+    "value": [
+     999.0,
+     1051.5762
+    ],
+    "unit": "wins"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "days of the claimed profit that one loss of the size of its example takes",
+    "value": 11.5784,
+    "unit": "days"
+   },
+   {
+    "group": "What the claim asks for",
+    "what": "trades like its example in each day, with no loss",
+    "value": 8.5616,
+    "unit": "trades"
+   },
+   {
+    "group": "What the claim asks for",
+    "what": "profit of each day that comes from 0.99 or more",
+    "value": 1550.0,
+    "unit": "USD"
+   },
+   {
+    "group": "What the claim asks for",
+    "what": "money that goes through 0.99 or more in each day, with no loss",
+    "value": [
+     153450.0,
+     1629861.5862
+    ],
+    "unit": "USD"
+   },
+   {
+    "group": "After fees",
+    "what": "part of a win at 0.99 that a fee of 0.05 takes",
+    "value": 4.95,
+    "unit": "%"
+   }
+  ],
+  "conflicts": []
+ },
+ {
+  "id": "541-a-day-small-trades",
+  "title": "541 dollars a day with trades of 2.80",
+  "answer": "Passes the arithmetic",
+  "kept": [
+   0.8006,
+   0.9985
+  ],
+  "missing": [],
+  "assumed": {
+   "average_price": "0.4 to 0.6. It buys both sides, and the two add up to about 1. The post does not give it"
+  },
+  "rows": [
+   {
+    "group": "After fees",
+    "what": "fee, because it waits in the queue",
+    "value": 0,
+    "unit": "USD"
+   },
+   {
+    "group": "After fees",
+    "what": "profit without the rebates",
+    "value": 26420,
+    "unit": "USD"
+   },
+   {
+    "group": "After fees",
+    "what": "that is, in each day",
+    "value": 433.1148,
+    "unit": "USD"
+   },
+   {
+    "group": "After fees",
+    "what": "part of the profit that is rebates",
+    "value": 19.7879,
+    "unit": "%"
+   },
+   {
+    "group": "What the claim asks for",
+    "what": "profit in each trade, with rebates and without",
+    "value": [
+     1.2236,
+     0.9811
+    ],
+    "unit": "cents"
+   },
+   {
+    "group": "What the claim asks for",
+    "what": "trades in each day, from its volume",
+    "value": 44145.1991,
+    "unit": "trades"
+   },
+   {
+    "group": "A little worse",
+    "what": "what is left without rebates, if each share costs 0.1 cents more",
+    "value": [
+     7570.0,
+     13853.3333
+    ],
+    "unit": "USD"
+   },
+   {
+    "group": "A little worse",
+    "what": "the profit without rebates goes if each share costs this much more",
+    "value": [
+     0.1402,
+     0.2102
+    ],
+    "unit": "cents"
+   }
+  ],
+  "conflicts": [
+   {
+    "what": "the profit of each market",
+    "said": 0.7,
+    "calculated": 0.4377,
+    "unit": "% of what it buys"
+   }
+  ]
+ },
+ {
+  "id": "68-to-5249-in-11-trades",
+  "title": "From 68 to 5,249 dollars in 45 hours, with 11 trades",
+  "answer": "Passes the arithmetic",
+  "kept": [
+   0.8338,
+   1.0619
+  ],
+  "missing": [],
+  "assumed": {
+   "fee_pct": "0.02 to 0.05. The exchange is missing. These are the maker and taker fees, in % of each side, of a regular account in the biggest one",
+   "slippage_pct": "0.0 to 0.05. The post says that it is not counted. In % of the price, in each side. The high end is as much as the taker fee"
+  },
+  "rows": [
+   {
+    "group": "After fees",
+    "what": "final balance, cheapest",
+    "value": 5570.2894,
+    "unit": "USD"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "one loss takes this part of the balance, cheapest",
+    "value": 30.8,
+    "unit": "%"
+   },
+   {
+    "group": "After fees",
+    "what": "final balance, most expensive",
+    "value": 4388.3587,
+    "unit": "USD"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "one loss takes this part of the balance, most expensive",
+    "value": 34.0,
+    "unit": "%"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "balance after the next signal, which lost",
+    "value": [
+     3854.6403,
+     2896.3167
+    ],
+    "unit": "USD"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "final balance if 1 of the 11 had lost, most expensive",
+    "value": 1983.7786,
+    "unit": "USD"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "final balance if 2 of the 11 had lost, most expensive",
+    "value": 896.7766,
+    "unit": "USD"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "final balance if 4 of the 11 had lost, most expensive",
+    "value": 183.2595,
+    "unit": "USD"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "final balance if 6 of the 11 had lost, most expensive",
+    "value": 37.4497,
+    "unit": "USD"
+   },
+   {
+    "group": "Break-even",
+    "what": "has to be right, if every trade had the same size",
+    "value": [
+     38.5,
+     42.5
+    ],
+    "unit": "% of the times"
+   },
+   {
+    "group": "Break-even",
+    "what": "has to be right, for the balance not to shrink when it goes all in",
+    "value": [
+     47.9208,
+     52.3351
+    ],
+    "unit": "% of the times"
+   },
+   {
+    "group": "The streak",
+    "what": "11 in a row, if it is right 40% of the times: one in",
+    "value": 23841.8579,
+    "unit": "tries"
+   },
+   {
+    "group": "The streak",
+    "what": "11 in a row, if it is right 50% of the times: one in",
+    "value": 2048.0,
+    "unit": "tries"
+   },
+   {
+    "group": "The streak",
+    "what": "11 in a row, if it is right 60% of the times: one in",
+    "value": 275.6362,
+    "unit": "tries"
+   },
+   {
+    "group": "The streak",
+    "what": "11 in a row, if it is right 70% of the times: one in",
+    "value": 50.5733,
+    "unit": "tries"
+   },
+   {
+    "group": "The streak",
+    "what": "11 in a row, if it is right 80% of the times: one in",
+    "value": 11.6415,
+    "unit": "tries"
+   },
+   {
+    "group": "After fees",
+    "what": "fee that its own total gives",
+    "value": 0.0401,
+    "unit": "% of each side"
+   },
+   {
+    "group": "After fees",
+    "what": "fee that its example gives",
+    "value": 0.0405,
+    "unit": "% of each side"
+   }
+  ],
+  "conflicts": []
+ },
+ {
+  "id": "bot-810-a-day",
+  "title": "The bot that earns 810 dollars a day",
+  "answer": "Cannot be checked yet",
+  "kept": null,
+  "missing": [
+   "dates",
+   "trades",
+   "rebates"
+  ],
+  "assumed": {},
+  "rows": [
+   {
+    "group": "After fees",
+    "what": "fee, because it waits in the queue",
+    "value": 0,
+    "unit": "USD"
+   },
+   {
+    "group": "What the claim asks for",
+    "what": "markets in each day",
+    "value": 864,
+    "unit": "markets"
+   },
+   {
+    "group": "What the claim asks for",
+    "what": "profit in each market",
+    "value": 0.9375,
+    "unit": "USD"
+   },
+   {
+    "group": "What the claim asks for",
+    "what": "trades of 3 USD in each day, if each one leaves 0.5%",
+    "value": 54000.0,
+    "unit": "trades"
+   },
+   {
+    "group": "What the claim asks for",
+    "what": "trades of 3 USD in each day, if each one leaves 1%",
+    "value": 27000.0,
+    "unit": "trades"
+   },
+   {
+    "group": "What the claim asks for",
+    "what": "trades of 3 USD in each day, if each one leaves 3%",
+    "value": 9000.0,
+    "unit": "trades"
+   },
+   {
+    "group": "Break-even",
+    "what": "has to be right, at 0.9",
+    "value": 90.0,
+    "unit": "% of the times"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "wins that pay for one loss, at 0.9",
+    "value": 9.0,
+    "unit": "wins"
+   },
+   {
+    "group": "Its own numbers",
+    "what": "what a win at 0.9 pays",
+    "value": 11.1111,
+    "unit": "%"
+   },
+   {
+    "group": "Its own numbers",
+    "what": "price where a win pays 1.5 to 3%",
+    "value": [
+     0.9852,
+     0.9709
+    ],
+    "unit": "USD"
+   },
+   {
+    "group": "Its own numbers",
+    "what": "price where a win pays 20 to 30 times",
+    "value": [
+     0.05,
+     0.0333
+    ],
+    "unit": "USD"
+   }
+  ],
+  "conflicts": []
+ },
+ {
+  "id": "paper-10k-to-50k",
+  "title": "10,000 became 50,016 on paper, and then it used real money",
+  "answer": "Cannot be checked yet",
+  "kept": null,
+  "missing": [
+   "trades",
+   "win_rate"
+  ],
+  "assumed": {
+   "price": "0.3 to 0.7. It buys when the market has not made up its mind. The code has no limit of price",
+   "rate": "0.05 to 0.07. 0.07 in October, when it was on paper, and 0.05 since 2026-11-20"
+  },
+  "rows": [
+   {
+    "group": "Break-even",
+    "what": "has to be right, at 0.3",
+    "value": [
+     31.05,
+     31.47
+    ],
+    "unit": "% of the times"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "wins that pay for one loss, at 0.3",
+    "value": [
+     0.4503,
+     0.4592
+    ],
+    "unit": "wins"
+   },
+   {
+    "group": "Break-even",
+    "what": "has to be right, at 0.5",
+    "value": [
+     51.25,
+     51.75
+    ],
+    "unit": "% of the times"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "wins that pay for one loss, at 0.5",
+    "value": [
+     1.0513,
+     1.0725
+    ],
+    "unit": "wins"
+   },
+   {
+    "group": "Break-even",
+    "what": "has to be right, at 0.7",
+    "value": [
+     71.05,
+     71.47
+    ],
+    "unit": "% of the times"
+   },
+   {
+    "group": "One bad in every N",
+    "what": "wins that pay for one loss, at 0.7",
+    "value": [
+     2.4542,
+     2.5051
+    ],
+    "unit": "wins"
+   },
+   {
+    "group": "What the claim asks for",
+    "what": "bets at most, one in each market",
+    "value": 4032,
+    "unit": "bets"
+   },
+   {
+    "group": "What the claim asks for",
+    "what": "profit in each bet at least, with 100 USD fixed",
+    "value": 9.9246,
+    "unit": "% of the bet"
+   },
+   {
+    "group": "What the claim asks for",
+    "what": "profit in each bet at least, with 3% of the balance",
+    "value": 1.3308,
+    "unit": "% of the bet, about"
+   },
+   {
+    "group": "Real money",
+    "what": "profit of its best days, on its budget",
+    "value": 50.0,
+    "unit": "%"
+   },
+   {
+    "group": "Real money",
+    "what": "right in the filled ones, if the signal is right 60% and the missed ones 60%",
+    "value": 60.0,
+    "unit": "% of the times"
+   },
+   {
+    "group": "Real money",
+    "what": "right in the filled ones, if the signal is right 60% and the missed ones 70%",
+    "value": 51.4815,
+    "unit": "% of the times"
+   },
+   {
+    "group": "Real money",
+    "what": "right in the filled ones, if the signal is right 60% and the missed ones 80%",
+    "value": 42.963,
+    "unit": "% of the times"
+   }
+  ],
+  "conflicts": []
+ }
+]

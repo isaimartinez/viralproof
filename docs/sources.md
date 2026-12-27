@@ -50,6 +50,10 @@ The markets of today have `itode: true`, which says that the delay exists and no
 
 Since 2026-08-07, with an average of prices and not with the last one. In 5 minutes it is the average of 60 seconds since August 14, and of 30 before. In 15 minutes it is of 60. [Changelog](https://docs.polymarket.com/changelog/predictions).
 
+## Perpetual futures
+
+0.02% for whoever waits and 0.05% for whoever takes, of a regular account in Binance: [Futures fees](https://www.binance.com/en/support/faq/360033544231). Declared, and read in a search and not in the table of the exchange. The case of 68 to 5,249 does not say its exchange, so it is only a range.
+
 ## Public accounts
 
 `https://data-api.polymarket.com/v2/`, with no key. `trades` does not say the fee. `activity` has the trades and the joined pairs. `user-pnl` has the profit by day. It is documented [here](https://docs.polymarket.com/api-reference/data-api/overview).

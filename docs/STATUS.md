@@ -1,6 +1,6 @@
 # Status
 
-**Now:** phase 0 is finished, on 2026-12-27. The owner approved the six cards. The one of 134.60 has [a first look](case-134-net.md). Next is phase 1.
+**Now:** phase 1 is finished, on 2026-12-27. The owner approved the six cards. The one of 134.60 has [a first look](case-134-net.md). [The arithmetic](phase-1.md) gives one that does not survive, two that pass and three that cannot be checked yet. **Stopped until the owner looks.** Next is phase 1.5.
 
 **The question:** does what a viral post claims hold up? The first cases are about trading, so there it means: does the strategy still earn after fees, delays and orders that only fill in part?
 
@@ -9,7 +9,7 @@
 | Phase | Delivers | State |
 | --- | --- | --- |
 | **0. Cards** | The format, and six cards that say what each post leaves out. **Stop** | Done. [The six cards](#the-six-cases-in-order) |
-| **1. The arithmetic** | `check`: profit after fees, break-even, trades that the claim needs, what a bad trade costs, and numbers that contradict each other. No past data. **Stop** | |
+| **1. The arithmetic** | `check`: profit after fees, break-even, trades that the claim needs, what a bad trade costs, and numbers that contradict each other. No past data. **Stop** | Done. [One does not survive, two pass and three lack facts](phase-1.md) |
 | **1.5. The public history** | For the posts that link an account: profit by month, worst streak, and if the average comes from one good month. Only added results, and nothing about who is behind | |
 | **2. Is the data enough?** | One day of Bitcoin, the book rebuilt and compared with the full pictures, and the rule of phase 3 in writing. **Stop** | |
 | **3. The real book** | A small simulator with fees, delays and partial fills, after four controls pass. For each order that waited, how much the price moved 1, 5 and 30 seconds after it was filled. How often and for how long Up plus Down cost less than 1. **Stop** | |
@@ -54,4 +54,6 @@ The details and links are in [`sources.md`](sources.md).
 
 ## What the owner must decide
 
-1. Later, with the first case that needs it: if the code of a post can run in an isolated place. Today it cannot.
+1. If the results of phase 1 are fine, and phase 1.5 can start.
+2. If "half of the claim" is a good limit for "does not survive". It was fixed before the results, and it is a choice.
+3. Later, with the first case that needs it: if the code of a post can run in an isolated place. Today it cannot.

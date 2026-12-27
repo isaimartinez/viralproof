@@ -6,6 +6,7 @@ A smoke detector for posts on X that share a repository or a method to achieve s
 | --- | --- |
 | `docs/STATUS.md` | Current phase, results, what is left and what the owner must decide |
 | `docs/cards.md` | The format of a card, and how a post becomes one |
+| `docs/phase-1-rule.md`, `docs/phase-1.md` | The rule of the arithmetic, written first, and its results |
 | `docs/case-134-net.md` | The first look at the first case |
 | `docs/decisions.md` | What was chosen, and why |
 | `docs/sources.md` | Fees, delays, data and the open simulator, with link and date |

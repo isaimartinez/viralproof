@@ -37,3 +37,12 @@ The account of the first case had no trades in the days before the post. That co
 
 **Noticed** by asking for all its history: hundreds of thousands of trades did come, and the last one is more than eight days before the post.
 **Rule:** the control of `moundfinder`. First something that has to be found, and then the empty one.
+
+## Phase 1: the arithmetic
+
+### Saved results that defend themselves
+
+A test compares the saved results with new ones, so any broken formula made it fail. It looked like everything was covered. But after saving the results again with the broken formula, 10 of 25 went by with no complaint.
+
+**Noticed** by breaking each formula and saving the results before running the tests.
+**Rule:** comparing with a saved result says that something changed, and not that it was right. Each number that is told to people has its own calculation by hand.
