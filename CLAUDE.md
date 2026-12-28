@@ -12,6 +12,8 @@ A smoke detector for posts on X that share a repository or a method to achieve s
 | `docs/phase-3-rule.md` | The rule of the simulator, written before it exists |
 | `docs/phase-3.md` | The five cases with the real book, and what could not be checked |
 | `docs/more-traps-rule.md`, `docs/more-traps.md` | Each case against not trading and against the favorite, the size of the sample, and what was left out |
+| `docs/before-and-after-rule.md`, `docs/before-and-after.md` | What was earned before and after November 20, the rebates, and the sure profit |
+| `reference/fee-table.toml` | Fees and rebates by market, with dates and official source. All the code uses it |
 | `report/` | What the owner shows. `python3 scripts/report.py` writes it, and its words are in `report/words.toml`, with no digits |
 | `docs/phase-3-controls.md` | The simulator, and the controls that it passes |
 | `.claude/skills/trampas-de-backtest/` | The traps to check before any verdict. `python3 scripts/traps.py` lists them for each case |

@@ -116,3 +116,15 @@ For the 2,500, the price seemed to fall 57 cents after each purchase, and the ca
 The first text of 134.60 said 12 purchases, and they were 8: the strict way buys some of the same ones as the loose way. The state of the trap, written by hand, said 8, and the two did not agree.
 
 **Rule:** the ways of a case are never added up. Only the days are.
+
+### A rule that was true only today
+
+Decision 7 said that a small account gets nothing for waiting. That is true since November 20. Before, everybody got 20% of the fee, and it was in the same copies that were read for the rate.
+
+**Rule:** a condition of the platform has two dates, from and until. Without them it does not go in the code.
+
+### A result against what was expected
+
+The sure profit was expected to lose. Whoever waited over 0.90 earned, with the fee of today. Before writing it, one hour was added up apart from the notices as they came, and the two sides were added up in each day. It was right, and the report says it.
+
+**Rule:** a result that nobody expected is checked in another way, and then it is told the same as the others.

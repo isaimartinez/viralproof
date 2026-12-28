@@ -10,6 +10,8 @@ On 2026-12-27, for the three posts that link an account. [The rule](phase-1.5-ru
 
 **The three averages were true or almost, and the three were already old.** An average of the whole life hides what the account earns now.
 
+On 2026-12-28 it was split at the change of fees, with the rebates apart: [before and after](before-and-after.md).
+
 ## Profit by month, in dollars
 
 | Month | 810 a day | 541 a day | 2,500 a day |

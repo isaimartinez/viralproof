@@ -8,6 +8,25 @@ post_read = true
 post_date = 2026-11-09
 public_history = true
 
+# The same claim, told again. It is not a new case, and not more evidence
+[[repeats]]
+post_date = 2026-12-28
+read_on = 2026-12-28
+same_account = true
+note = "The same 810 dollars, the same five steps and the same public account, in another language. It adds a video"
+
+# A demonstration on a screen, and not a trade that was checked. It only explains who sells
+[demo]
+checked = false
+from = "the video of the repeated post, second 6"
+side = "Up"
+shares = 45
+average = 0.33
+cost = 14.85
+bid = 0.20
+ask = 0.21
+note = "Fifteen orders of 3 shares, from 40 to 26 cents, one at each cent, filled while the price was falling. The screen counts the fifteen, and the last ones are seen one by one"
+
 [market]
 origin = "said"
 value = "Bitcoin, Ethereum and Solana, up or down in 5 minutes"

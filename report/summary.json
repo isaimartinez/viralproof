@@ -63,6 +63,317 @@
    "markets": 288
   }
  },
+ "change_of_fees": "2026-11-20 23:59 UTC",
+ "sure_profit": {
+  "note": "Is buying over ninety cents almost free money? Here are all the real trades of those markets, 13,650,060 dollars bought by who took. **Being right almost always is not enough, because it is needed almost always.** With the fee of today, whoever took needed 96.92% of hits and had 97.21%: it is not known if that earns. **Whoever waited did earn:** it needed 97.83% and had 98.82%, which is 1.01 dollars for each hundred. With the old fee it is not known for either. That is what everybody who waited earned together, and not what a new account would get: nobody chooses its place in the queue, and in the cases that were simulated it could not be confirmed.",
+  "by_rate": {
+   "0.05": {
+    "who took": {
+     "over_0.90": {
+      "purchases": 242470,
+      "markets": 1124,
+      "markets_that_lost": 74,
+      "shares": 8840903.19403,
+      "dollars": 8555345.86315,
+      "fee": 13535.8112,
+      "needs": 96.92315,
+      "had": 97.21068,
+      "profit": 25420.06616,
+      "of_100": 0.29712,
+      "low": -0.58297,
+      "high": 1.12116,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.39205
+     },
+     "by_price": {
+      "over 0.90 to 0.95": {
+       "purchases": 112244,
+       "markets": 1124,
+       "markets_that_lost": 75,
+       "shares": 2483722.50103,
+       "dollars": 2315452.30805,
+       "fee": 7817.34677,
+       "needs": 93.53982,
+       "had": 94.45551,
+       "profit": 22743.22269,
+       "of_100": 0.98224,
+       "low": -0.73598,
+       "high": 2.56551,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 0.98224
+      },
+      "over 0.95, under 0.99": {
+       "purchases": 89436,
+       "markets": 1123,
+       "markets_that_lost": 31,
+       "shares": 3260804.73589,
+       "dollars": 3171954.19864,
+       "fee": 4310.64129,
+       "needs": 97.40739,
+       "had": 97.44377,
+       "profit": 1186.32769,
+       "of_100": 0.0374,
+       "low": -1.12153,
+       "high": 1.06481,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 0.0374
+      },
+      "0.99 or more": {
+       "purchases": 40790,
+       "markets": 1122,
+       "markets_that_lost": 14,
+       "shares": 3096375.95711,
+       "dollars": 3067939.35646,
+       "fee": 1407.82314,
+       "needs": 99.12708,
+       "had": 99.17522,
+       "profit": 1490.51578,
+       "of_100": 0.04858,
+       "low": -0.59687,
+       "high": 0.55636,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 0.04858
+      }
+     },
+     "rebates": {
+      "volume_in_30_days": 0.0,
+      "part": 0,
+      "a_day": 0.0,
+      "fee_a_day": 68130.90591,
+      "profit_a_day": -103466.58392
+     }
+    },
+    "who waited": {
+     "over_0.90": {
+      "purchases": 100191,
+      "markets": 1124,
+      "markets_that_lost": 52,
+      "shares": 10420533.09317,
+      "dollars": 10194879.99765,
+      "fee": 0.0,
+      "needs": 97.83453,
+      "had": 98.82394,
+      "profit": 103101.15597,
+      "of_100": 1.0113,
+      "low": 0.55975,
+      "high": 1.41845,
+      "answer": "It earned",
+      "of_100_with_the_highest_rebate": 1.0271
+     },
+     "by_price": {
+      "over 0.90 to 0.95": {
+       "purchases": 38069,
+       "markets": 1120,
+       "markets_that_lost": 61,
+       "shares": 1788624.42742,
+       "dollars": 1665798.60217,
+       "fee": 0.0,
+       "needs": 93.13294,
+       "had": 95.95256,
+       "profit": 50432.40339,
+       "of_100": 3.02752,
+       "low": 1.32034,
+       "high": 4.53801,
+       "answer": "It earned",
+       "of_100_with_the_highest_rebate": 3.02752
+      },
+      "over 0.95, under 0.99": {
+       "purchases": 28672,
+       "markets": 1114,
+       "markets_that_lost": 26,
+       "shares": 2143738.78141,
+       "dollars": 2084513.52578,
+       "fee": 0.0,
+       "needs": 97.23729,
+       "had": 98.29532,
+       "profit": 22681.33294,
+       "of_100": 1.08809,
+       "low": 0.12995,
+       "high": 1.8739,
+       "answer": "It earned",
+       "of_100_with_the_highest_rebate": 1.08809
+      },
+      "0.99 or more": {
+       "purchases": 33450,
+       "markets": 1123,
+       "markets_that_lost": 6,
+       "shares": 6488169.88434,
+       "dollars": 6444567.8697,
+       "fee": 0.0,
+       "needs": 99.32798,
+       "had": 99.79016,
+       "profit": 29987.41964,
+       "of_100": 0.46531,
+       "low": 0.26783,
+       "high": 0.62221,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 0.46531
+      }
+     },
+     "rebates": {
+      "volume_in_30_days": 40878517.68405,
+      "part": 0.15,
+      "a_day": 10219.62942,
+      "fee_a_day": 0.0,
+      "profit_a_day": 35335.67827
+     }
+    }
+   },
+   "0.07": {
+    "who took": {
+     "over_0.90": {
+      "purchases": 163011,
+      "markets": 739,
+      "markets_that_lost": 48,
+      "shares": 5261099.32939,
+      "dollars": 5094713.94305,
+      "fee": 11044.75187,
+      "needs": 97.04737,
+      "had": 97.65067,
+      "profit": 31739.84389,
+      "of_100": 0.623,
+      "low": -0.22535,
+      "high": 1.40458,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.73139
+     },
+     "by_price": {
+      "over 0.90 to 0.95": {
+       "purchases": 71375,
+       "markets": 739,
+       "markets_that_lost": 49,
+       "shares": 1448579.65073,
+       "dollars": 1350408.06947,
+       "fee": 6385.9157,
+       "needs": 93.66375,
+       "had": 94.29098,
+       "profit": 9086.00229,
+       "of_100": 0.67283,
+       "low": -1.44162,
+       "high": 2.58106,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 0.67283
+      },
+      "over 0.95, under 0.99": {
+       "purchases": 62640,
+       "markets": 739,
+       "markets_that_lost": 24,
+       "shares": 1759068.37571,
+       "dollars": 1710335.38728,
+       "fee": 3308.70585,
+       "needs": 97.41771,
+       "had": 98.07515,
+       "profit": 11564.939,
+       "of_100": 0.67618,
+       "low": -0.4713,
+       "high": 1.62052,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 0.67618
+      },
+      "0.99 or more": {
+       "purchases": 28996,
+       "markets": 739,
+       "markets_that_lost": 5,
+       "shares": 2053451.30295,
+       "dollars": 2033970.4863,
+       "fee": 1350.13032,
+       "needs": 99.11706,
+       "had": 99.65708,
+       "profit": 11088.9026,
+       "of_100": 0.54519,
+       "low": 0.10257,
+       "high": 0.86886,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 0.54519
+      }
+     },
+     "rebates": {
+      "volume_in_30_days": 0.0,
+      "part": 0.2,
+      "a_day": 0.0,
+      "fee_a_day": 82863.39336,
+      "profit_a_day": -67020.3483
+     }
+    },
+    "who waited": {
+     "over_0.90": {
+      "purchases": 70632,
+      "markets": 739,
+      "markets_that_lost": 39,
+      "shares": 6174778.10681,
+      "dollars": 6016005.19551,
+      "fee": 0.0,
+      "needs": 97.42869,
+      "had": 98.14199,
+      "profit": 44045.13896,
+      "of_100": 0.73213,
+      "low": -0.35929,
+      "high": 1.58167,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.76721
+     },
+     "by_price": {
+      "over 0.90 to 0.95": {
+       "purchases": 27967,
+       "markets": 736,
+       "markets_that_lost": 42,
+       "shares": 1318197.11612,
+       "dollars": 1227739.2295,
+       "fee": 0.0,
+       "needs": 93.13776,
+       "had": 94.93686,
+       "profit": 23715.7503,
+       "of_100": 1.93166,
+       "low": -0.15004,
+       "high": 3.81779,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 1.93166
+      },
+      "over 0.95, under 0.99": {
+       "purchases": 21557,
+       "markets": 737,
+       "markets_that_lost": 18,
+       "shares": 1479737.24273,
+       "dollars": 1437262.85151,
+       "fee": 0.0,
+       "needs": 97.1296,
+       "had": 98.05507,
+       "profit": 13694.4652,
+       "of_100": 0.95282,
+       "low": -0.553,
+       "high": 2.14263,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 0.95282
+      },
+      "0.99 or more": {
+       "purchases": 21108,
+       "markets": 737,
+       "markets_that_lost": 2,
+       "shares": 3376843.74796,
+       "dollars": 3351003.1145,
+       "fee": 0.0,
+       "needs": 99.23477,
+       "had": 99.43125,
+       "profit": 6634.92346,
+       "of_100": 0.198,
+       "low": -0.69893,
+       "high": 0.80374,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 0.198
+      }
+     },
+     "rebates": {
+      "volume_in_30_days": 35512843.6783,
+      "part": 0.2,
+      "a_day": 16572.66038,
+      "fee_a_day": 0.0,
+      "profit_a_day": -15843.04497
+     }
+    }
+   }
+  }
+ },
+ "repeated_posts_that_do_not_count": 1,
  "cases": [
   {
    "id": "134-net-in-one-trade",
@@ -224,6 +535,28 @@
      "In the simulation, 12 orders were sent and 8 were filled."
     ]
    },
+   "before_and_after_the_change_of_fees": {
+    "note": [
+     "**The post does not give the day of the trade,** so the two are shown.",
+     "**No rebate is counted, and the post does not speak of any.** To keep half of its claim it would need 25% of the fee back. That asks for 1,000,000 dollars of weighted volume in thirty days, and then 73.63 would be left. The account that the post links has none in its last thirty days, as the platform says."
+    ],
+    "one_trade": {
+     "before": {
+      "left": 18.5426,
+      "fee": 118.6574
+     },
+     "after": {
+      "left": 52.4447,
+      "fee": 84.7553
+     }
+    }
+   },
+   "over_0.90": {
+    "note": "It does not apply: it buys both sides near the middle of the price, and nothing over ninety cents.",
+    "by_rate": null
+   },
+   "who_filled_the_order": [],
+   "repeated_posts": [],
    "public_history": null,
    "assumed": [
     "The markets are of Bitcoin of five minutes. The post is about fifteen, and there is no detailed data of those.",
@@ -324,6 +657,13 @@
      "state": "checked",
      "falls": true,
      "note": "In the real book 8 purchases were filled in seven days. The post shows one trade. docs/more-traps.md"
+    },
+    {
+     "name": "sure-profit",
+     "title": "the sure profit",
+     "state": "does not apply",
+     "falls": null,
+     "note": "It buys both sides near the middle, and nothing over 0.90"
     }
    ]
   },
@@ -534,6 +874,138 @@
     "orders": 711890,
     "orders_not_filled": 174344
    },
+   "before_and_after_the_change_of_fees": {
+    "note": [
+     "**The public account earned 889 dollars a day before, and 8 after.** The post that repeats the claim came after the change.",
+     "**Rebates were 9% of what it earned before, and it had none after.** So losing them explains only a small part.",
+     "**It was already falling.** In the month of the change, until that day, it earned 344 a day. So this does not prove that the change was the reason.",
+     "In the simulation the method loses on both sides, also with the rebate that it would have."
+    ],
+    "public_account": {
+     "before": {
+      "from": "2025-12-03",
+      "to": "2026-11-20",
+      "days": 353,
+      "profit": 313686.16,
+      "a_day": 888.63,
+      "rebates": 28990.66,
+      "other_income": 447.87,
+      "without_rebates_a_day": 806.5
+     },
+     "after": {
+      "from": "2026-11-21",
+      "to": "2026-12-27",
+      "days": 37,
+      "profit": 301.69,
+      "a_day": 8.15,
+      "rebates": 0,
+      "other_income": -0.0,
+      "without_rebates_a_day": 8.15
+     }
+    },
+    "simulation": {
+     "way": "best queue",
+     "before": {
+      "days": 3,
+      "a_day": -14504.67983,
+      "waits": true,
+      "rebate_part": 0.2,
+      "rebate_a_day_not_added": 1406.59574
+     },
+     "after": {
+      "days": 4,
+      "a_day": -16726.59829,
+      "waits": true,
+      "rebate_part": 0.07,
+      "rebate_a_day_not_added": 414.62248
+     }
+    }
+   },
+   "over_0.90": {
+    "note": "**The post says that from ninety cents up it earns 1.5 to 3%. The simulation gives -1.1 to 1.4%, and it is not known if that is over zero.** It is right almost always, and it needs to be right almost always: the difference between the two is smaller than what luck moves. What it buys cheaper loses much more than this.",
+    "by_rate": {
+     "0.05": {
+      "best queue": {
+       "purchases": 14855,
+       "markets": 916,
+       "markets_that_lost": 51,
+       "shares": 40166.62132,
+       "dollars": 38210.96648,
+       "fee": 6.40489,
+       "needs": 95.14709,
+       "had": 96.4756,
+       "profit": 533.61558,
+       "of_100": 1.3965,
+       "low": -0.03222,
+       "high": 2.68563,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 1.43996
+      },
+      "worst queue": {
+       "purchases": 6330,
+       "markets": 835,
+       "markets_that_lost": 51,
+       "shares": 17689.41922,
+       "dollars": 16621.54845,
+       "fee": 4.88852,
+       "needs": 93.99086,
+       "had": 94.35638,
+       "profit": 64.65796,
+       "of_100": 0.389,
+       "low": -1.80473,
+       "high": 2.36677,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 0.44706
+      }
+     },
+     "0.07": {
+      "best queue": {
+       "purchases": 10459,
+       "markets": 611,
+       "markets_that_lost": 35,
+       "shares": 28532.16338,
+       "dollars": 27082.85655,
+       "fee": 6.11072,
+       "needs": 94.94186,
+       "had": 95.24078,
+       "profit": 85.28904,
+       "of_100": 0.31492,
+       "low": -1.52805,
+       "high": 1.99427,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 0.39176
+      },
+      "worst queue": {
+       "purchases": 4726,
+       "markets": 552,
+       "markets_that_lost": 34,
+       "shares": 13307.03371,
+       "dollars": 12491.36653,
+       "fee": 4.56663,
+       "needs": 93.90472,
+       "had": 92.88135,
+       "profit": -136.18097,
+       "of_100": -1.0902,
+       "low": -3.81596,
+       "high": 1.42334,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": -0.99417
+      }
+     }
+    }
+   },
+   "who_filled_the_order": [
+    "The video of the repeated post shows a screen. **It is a demonstration, and not a trade that was checked,** but it explains the problem well.",
+    "It has 45 shares of Up, bought at 33 cents on average: 14.85 dollars. On that same screen Up is already for sale at 21. **The same shares would cost 9.45 now, 5.40 less.** If it sold them, at 20, it would get 9.00 back.",
+    "**So who filled those orders? Somebody who wanted to be out of Up, or in Down, while Up was falling.** An order that waits does not choose when it is filled: the others do. When the price goes up, almost nobody sells to it. When it goes down, all its orders are filled, one after the other.",
+    "In the real book it is the same: one second after a purchase, the price is already 1.1 to 1.4 cents lower."
+   ],
+   "repeated_posts": [
+    {
+     "post_date": "2026-12-28",
+     "same_account": true
+    }
+   ],
    "public_history": {
     "claimed_a_day": 810.0,
     "days_until_the_post": 342,
@@ -561,7 +1033,7 @@
     "Its real place in the queue.",
     "Ethereum and Solana."
    ],
-   "traps_in_short": "Falls in: best-period, less-than-nothing. Could not be checked: many-versions, dead-wallets.",
+   "traps_in_short": "Falls in: best-period, less-than-nothing. Could not be checked: many-versions, dead-wallets, sure-profit.",
    "traps": [
     {
      "name": "fixed-fee",
@@ -646,6 +1118,13 @@
      "state": "checked",
      "falls": false,
      "note": "It buys in all the 1,863 markets, and loses with and without the 3 best. docs/more-traps.md"
+    },
+    {
+     "name": "sure-profit",
+     "title": "the sure profit",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "It says 1.5 to 3% from 0.90 up. The simulation gives -1.1 to 1.4%, and the interval goes through zero in its four results. docs/before-and-after.md"
     }
    ]
   },
@@ -936,6 +1415,127 @@
     "orders": 1402331,
     "orders_not_filled": 1223838
    },
+   "before_and_after_the_change_of_fees": {
+    "note": [
+     "**The public account earned 454 dollars a day before, and -514 after.** But all that loss came in the 3 days after the post, with other trades: bigger, and that take. From the change until the post it still earned 482 a day. So the change did not stop it.",
+     "**Rebates were 30% of what it earned before.** After the change it still had 2,208 dollars, because it trades enough to have a tier. A small account has none.",
+     "In the simulation the method loses on both sides, also with the rebate that it would have."
+    ],
+    "public_account": {
+     "before": {
+      "from": "2026-10-15",
+      "to": "2026-11-20",
+      "days": 37,
+      "profit": 16791.44,
+      "a_day": 453.82,
+      "rebates": 5032.46,
+      "other_income": -0.0,
+      "without_rebates_a_day": 317.81
+     },
+     "after": {
+      "from": "2026-11-21",
+      "to": "2026-12-27",
+      "days": 37,
+      "profit": -19009.3,
+      "a_day": -513.76,
+      "rebates": 2207.86,
+      "other_income": -0.8,
+      "without_rebates_a_day": -573.44
+     }
+    },
+    "simulation": {
+     "way": "2 cents under, best queue",
+     "before": {
+      "days": 3,
+      "a_day": -4215.0139,
+      "waits": true,
+      "rebate_part": 0.2,
+      "rebate_a_day_not_added": 306.89155
+     },
+     "after": {
+      "days": 4,
+      "a_day": -5018.4923,
+      "waits": true,
+      "rebate_part": 0.03,
+      "rebate_a_day_not_added": 45.45478
+     }
+    }
+   },
+   "over_0.90": {
+    "note": "**It is not known.** Over ninety cents the simulation gives -0.7 to 0.8%, and the interval goes through zero in all its ways. It is a small part of what it buys.",
+    "by_rate": {
+     "0.05": {
+      "2 cents under, best queue": {
+       "purchases": 2204,
+       "markets": 710,
+       "markets_that_lost": 40,
+       "shares": 5726.4189,
+       "dollars": 5349.57705,
+       "fee": 1.32614,
+       "needs": 93.4424,
+       "had": 94.19964,
+       "profit": 43.36262,
+       "of_100": 0.81058,
+       "low": -1.30176,
+       "high": 2.76318,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 0.87078
+      },
+      "2 cents under, worst queue": {
+       "purchases": 1230,
+       "markets": 516,
+       "markets_that_lost": 37,
+       "shares": 3267.39825,
+       "dollars": 3049.80401,
+       "fee": 1.16197,
+       "needs": 93.37601,
+       "had": 93.14217,
+       "profit": -7.6403,
+       "of_100": -0.25052,
+       "low": -2.67895,
+       "high": 2.01938,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": -0.18373
+      }
+     },
+     "0.07": {
+      "2 cents under, best queue": {
+       "purchases": 1649,
+       "markets": 518,
+       "markets_that_lost": 35,
+       "shares": 4344.83617,
+       "dollars": 4060.98523,
+       "fee": 1.26226,
+       "needs": 93.49599,
+       "had": 93.87716,
+       "profit": 16.56134,
+       "of_100": 0.40782,
+       "low": -2.31198,
+       "high": 2.77709,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 0.50808
+      },
+      "2 cents under, worst queue": {
+       "purchases": 969,
+       "markets": 403,
+       "markets_that_lost": 31,
+       "shares": 2601.36177,
+       "dollars": 2429.34893,
+       "fee": 1.13171,
+       "needs": 93.43109,
+       "had": 92.79242,
+       "profit": -16.61398,
+       "of_100": -0.68389,
+       "low": -3.69455,
+       "high": 2.11178,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": -0.57787
+      }
+     }
+    }
+   },
+   "who_filled_the_order": [],
+   "repeated_posts": [],
    "public_history": {
     "claimed_a_day": 540.98,
     "days_until_the_post": 71,
@@ -961,7 +1561,7 @@
     "Its real place in the queue.",
     "Markets of fifteen minutes."
    ],
-   "traps_in_short": "Falls in: best-period, less-than-nothing. Could not be checked: many-versions, dead-wallets.",
+   "traps_in_short": "Falls in: best-period, less-than-nothing. Could not be checked: many-versions, dead-wallets, sure-profit.",
    "traps": [
     {
      "name": "fixed-fee",
@@ -1046,6 +1646,13 @@
      "state": "checked",
      "falls": false,
      "note": "It buys in all the 1,863 markets, and loses with and without the 3 best. docs/more-traps.md"
+    },
+    {
+     "name": "sure-profit",
+     "title": "the sure profit",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "Over 0.90 the simulation gives -0.7 to 0.8%, and the interval goes through zero in its four results. docs/before-and-after.md"
     }
    ]
   },
@@ -1222,6 +1829,35 @@
     "orders": 792,
     "orders_not_filled": 330
    },
+   "before_and_after_the_change_of_fees": {
+    "note": [
+     "**It takes, so there is no rebate for waiting.** What comes back to whoever takes depends on its volume, and the post does not say it. Nothing is added.",
+     "The two sides are also other days, and they do not look alike. The difference is not only of the fee."
+    ],
+    "simulation": {
+     "way": "the values of its code",
+     "before": {
+      "days": 3,
+      "a_day": 459.41543,
+      "waits": false,
+      "rebate_part": 0.2,
+      "rebate_a_day_not_added": 0.0
+     },
+     "after": {
+      "days": 4,
+      "a_day": 3920.73508,
+      "waits": false,
+      "rebate_part": 0,
+      "rebate_a_day_not_added": 0.0
+     }
+    }
+   },
+   "over_0.90": {
+    "note": "It does not apply: in the simulation it bought nothing over ninety cents.",
+    "by_rate": null
+   },
+   "who_filled_the_order": [],
+   "repeated_posts": [],
    "public_history": null,
    "assumed": [
     "Each price of Bitcoin arrives 100 ms after its time. The public files do not say it.",
@@ -1323,6 +1959,13 @@
      "state": "checked",
      "falls": false,
      "note": "462 purchases. Without the 3 best, a quarter of the profit is gone and it still earns. In the days with 0.07 alone, see the lucky few. docs/more-traps.md"
+    },
+    {
+     "name": "sure-profit",
+     "title": "the sure profit",
+     "state": "does not apply",
+     "falls": null,
+     "note": "In the simulation it bought nothing over 0.90"
     }
    ]
   },
@@ -1854,6 +2497,127 @@
     "orders": 4569,
     "orders_not_filled": 2216
    },
+   "before_and_after_the_change_of_fees": {
+    "note": [
+     "**The public account earned 2,622 dollars a day before, and 659 after.** Its average was already going down since the summer, so this does not prove that the change was the reason.",
+     "**Rebates for waiting were 2% of what it earned before, and it had none after.** The platform also paid it 7,789 of other income, and it does not say of what.",
+     "At ninety-nine cents the fee is tiny, so the rebate is too."
+    ],
+    "public_account": {
+     "before": {
+      "from": "2026-04-05",
+      "to": "2026-11-20",
+      "days": 230,
+      "profit": 603049.47,
+      "a_day": 2621.95,
+      "rebates": 12779.56,
+      "other_income": 7788.81,
+      "without_rebates_a_day": 2566.39
+     },
+     "after": {
+      "from": "2026-11-21",
+      "to": "2026-12-27",
+      "days": 37,
+      "profit": 24373.68,
+      "a_day": 658.75,
+      "rebates": 0,
+      "other_income": -0.0,
+      "without_rebates_a_day": 658.75
+     }
+    },
+    "simulation": {
+     "way": "60 s, 1000 dollars, best queue",
+     "before": {
+      "days": 3,
+      "a_day": 1265.76592,
+      "waits": true,
+      "rebate_part": 0.2,
+      "rebate_a_day_not_added": 21.47389
+     },
+     "after": {
+      "days": 4,
+      "a_day": 1227.07996,
+      "waits": true,
+      "rebate_part": 0,
+      "rebate_a_day_not_added": 0.0
+     }
+    }
+   },
+   "over_0.90": {
+    "note": "**This is the case that lives from it, and it is not known.** Being the first of the queue it has more hits than it needs, but only 3 of 1,856 markets lost. That is too few losses to say how often they come. Being the last, it had fewer hits than it needs.",
+    "by_rate": {
+     "0.05": {
+      "60 s, 1000 dollars, best queue": {
+       "purchases": 9220,
+       "markets": 1122,
+       "markets_that_lost": 2,
+       "shares": 875329.26065,
+       "dollars": 868390.94478,
+       "fee": 9.79401,
+       "needs": 99.20847,
+       "had": 99.76921,
+       "profit": 4908.31984,
+       "of_100": 0.56522,
+       "low": 0.20916,
+       "high": 0.8093,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 0.57166
+      },
+      "60 s, 1000 dollars, worst queue": {
+       "purchases": 1103,
+       "markets": 203,
+       "markets_that_lost": 2,
+       "shares": 158537.274,
+       "dollars": 157280.61278,
+       "fee": 13.64001,
+       "needs": 99.21594,
+       "had": 98.93603,
+       "profit": -443.7672,
+       "of_100": -0.28215,
+       "low": -1.95552,
+       "high": 0.84537,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": -0.27234
+      }
+     },
+     "0.07": {
+      "60 s, 1000 dollars, best queue": {
+       "purchases": 6544,
+       "markets": 734,
+       "markets_that_lost": 1,
+       "shares": 573926.36534,
+       "dollars": 569107.32927,
+       "fee": 11.6373,
+       "needs": 99.16237,
+       "had": 99.824,
+       "profit": 3797.29776,
+       "of_100": 0.66724,
+       "low": 0.28476,
+       "high": 0.88326,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": 0.67958
+      },
+      "60 s, 1000 dollars, worst queue": {
+       "purchases": 534,
+       "markets": 104,
+       "markets_that_lost": 1,
+       "shares": 79981.59153,
+       "dollars": 79304.55113,
+       "fee": 13.78456,
+       "needs": 99.17074,
+       "had": 98.73708,
+       "profit": -346.84517,
+       "of_100": -0.43736,
+       "low": -3.13184,
+       "high": 0.99328,
+       "answer": "Not known",
+       "of_100_with_the_highest_rebate": -0.42039
+      }
+     }
+    }
+   },
+   "who_filled_the_order": [],
+   "repeated_posts": [],
    "public_history": {
     "claimed_a_day": 2500.0,
     "days_until_the_post": 266,
@@ -1884,7 +2648,7 @@
     "Its real place in the queue.",
     "Other coins, and markets of fifteen minutes."
    ],
-   "traps_in_short": "Falls in: best-period, rare-loss. Could not be checked: always-filled, many-versions, dead-wallets, less-than-nothing.",
+   "traps_in_short": "Falls in: best-period, rare-loss. Could not be checked: always-filled, many-versions, dead-wallets, less-than-nothing, sure-profit.",
    "traps": [
     {
      "name": "fixed-fee",
@@ -1969,6 +2733,13 @@
      "state": "checked",
      "falls": false,
      "note": "1,856 purchases in the way that earns most. Without the 3 best, 98% of the profit is left. docs/more-traps.md"
+    },
+    {
+     "name": "sure-profit",
+     "title": "the sure profit",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "First in the queue it has more hits than it needs, but only 3 of 1,856 markets lost, and the rule asks for 10. Last, it had fewer than it needs. docs/before-and-after.md"
     }
    ]
   },
@@ -2041,6 +2812,17 @@
      "No data. The post does not say how many signals it saw and did not take."
     ]
    },
+   "before_and_after_the_change_of_fees": {
+    "note": [
+     "It is not in Polymarket, so this change does not touch it. The post does not name its exchange, and does not speak of rebates."
+    ]
+   },
+   "over_0.90": {
+    "note": "It does not apply: it is not a market where each share ends at zero or at one dollar.",
+    "by_rate": null
+   },
+   "who_filled_the_order": [],
+   "repeated_posts": [],
    "public_history": null,
    "assumed": [
     "The fees of a regular account in the biggest exchange, because the post does not name its own.",
@@ -2143,6 +2925,13 @@
      "state": "checked",
      "falls": true,
      "note": "It is 11 trades, and the post does not give the profit of each one"
+    },
+    {
+     "name": "sure-profit",
+     "title": "the sure profit",
+     "state": "does not apply",
+     "falls": null,
+     "note": "It is not a market where each share ends at 0 or at 1"
     }
    ]
   }

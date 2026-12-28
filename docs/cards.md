@@ -54,6 +54,14 @@ The kind says which fields the arithmetic cannot do without. All need `market`, 
 
 A card can be approved with missing fields. Then the answer may be "cannot be checked".
 
+## The same claim, told again
+
+A newer post with the same claim goes in the card of the first one, in `[[repeats]]`: its date, when it was read and if it shows the same account. **It is not a new case and not more evidence.** It has no numbers, and `scripts/cards.py` does not accept them.
+
+## The screen of a video
+
+`[demo]` has what a screen shows, always with `checked = false`. It explains an idea. No result comes from it.
+
 ## From a post to a card
 
 1. The post goes in `private/`, which git ignores.

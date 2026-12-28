@@ -142,3 +142,23 @@ The owner asked for them: a model that already knew the end, a profit smaller th
 ## 34. The simple options are compared by each 100 dollars
 
 The cases buy from 700 dollars to 1.7 million, so the total would only say who buys more. The favorite is bought in the middle of the market, or 30 seconds before the end for the case that buys near the end. Both are shown for all. An operation is one market, because all that is bought in it is decided by the same result.
+
+## 35. A repeated post is not more evidence
+
+The claim of 810 a day appeared again on 2026-12-28, in another language and with the same public account. It goes in the same card, only with its dates. Counting it would make a claim look stronger because more people repeat it. `scripts/cards.py` does not accept numbers in it.
+
+## 36. The screen of a video only explains
+
+The repeated post brings a video with a demonstration: 45 shares of Up at 33 cents on average, when Up is already for sale at 21. It is a good example of who sells to an order that waits, so the page of 810 uses it. The card has it with `checked = false`, and no result comes from it.
+
+## 37. The fees are a table with dates, and a missing day is an error
+
+They were in the documents and inside the code. Now they are in `reference/fee-table.toml`, by market, with the dates and the official source of each row. A test checks that all the code uses the same ones. It corrects decision 7 in one thing: **before November 20 a small account did get something back for waiting,** 20% of the fee. The profit of the simulation still has no rebate, and it is shown apart.
+
+## 38. Before and after are two results, and not one cause
+
+Each page separates what was earned on the two sides of the change, and says how much is rebates. The simulation has different days on each side, and the accounts were already changing. So the pages do not say that the change was the reason.
+
+## 39. The rebate for whoever takes is not added, and is said
+
+It depends on the volume of the account, and no post tells it. With 25% of the fee back, 134.60 would keep more than half of its claim. That asks for a million dollars of weighted volume in 30 days, and the account of the post has none. So the answer stays, and its page says it.

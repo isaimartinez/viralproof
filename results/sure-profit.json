@@ -1,0 +1,1196 @@
+{
+ "0.07": {
+  "all the real trades": {
+   "who took": {
+    "over_0.90": {
+     "purchases": 163011,
+     "markets": 739,
+     "markets_that_lost": 48,
+     "shares": 5261099.32939,
+     "dollars": 5094713.94305,
+     "fee": 11044.75187,
+     "needs": 97.04737,
+     "had": 97.65067,
+     "profit": 31739.84389,
+     "of_100": 0.623,
+     "low": -0.22535,
+     "high": 1.40458,
+     "answer": "Not known",
+     "of_100_with_the_highest_rebate": 0.73139
+    },
+    "by_price": {
+     "over 0.90 to 0.95": {
+      "purchases": 71375,
+      "markets": 739,
+      "markets_that_lost": 49,
+      "shares": 1448579.65073,
+      "dollars": 1350408.06947,
+      "fee": 6385.9157,
+      "needs": 93.66375,
+      "had": 94.29098,
+      "profit": 9086.00229,
+      "of_100": 0.67283,
+      "low": -1.44162,
+      "high": 2.58106,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.67283
+     },
+     "over 0.95, under 0.99": {
+      "purchases": 62640,
+      "markets": 739,
+      "markets_that_lost": 24,
+      "shares": 1759068.37571,
+      "dollars": 1710335.38728,
+      "fee": 3308.70585,
+      "needs": 97.41771,
+      "had": 98.07515,
+      "profit": 11564.939,
+      "of_100": 0.67618,
+      "low": -0.4713,
+      "high": 1.62052,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.67618
+     },
+     "0.99 or more": {
+      "purchases": 28996,
+      "markets": 739,
+      "markets_that_lost": 5,
+      "shares": 2053451.30295,
+      "dollars": 2033970.4863,
+      "fee": 1350.13032,
+      "needs": 99.11706,
+      "had": 99.65708,
+      "profit": 11088.9026,
+      "of_100": 0.54519,
+      "low": 0.10257,
+      "high": 0.86886,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.54519
+     }
+    },
+    "rebates": {
+     "volume_in_30_days": 0.0,
+     "part": 0.2,
+     "a_day": 0.0,
+     "fee_a_day": 82863.39336,
+     "profit_a_day": -67020.3483
+    }
+   },
+   "who waited": {
+    "over_0.90": {
+     "purchases": 70632,
+     "markets": 739,
+     "markets_that_lost": 39,
+     "shares": 6174778.10681,
+     "dollars": 6016005.19551,
+     "fee": 0.0,
+     "needs": 97.42869,
+     "had": 98.14199,
+     "profit": 44045.13896,
+     "of_100": 0.73213,
+     "low": -0.35929,
+     "high": 1.58167,
+     "answer": "Not known",
+     "of_100_with_the_highest_rebate": 0.76721
+    },
+    "by_price": {
+     "over 0.90 to 0.95": {
+      "purchases": 27967,
+      "markets": 736,
+      "markets_that_lost": 42,
+      "shares": 1318197.11612,
+      "dollars": 1227739.2295,
+      "fee": 0.0,
+      "needs": 93.13776,
+      "had": 94.93686,
+      "profit": 23715.7503,
+      "of_100": 1.93166,
+      "low": -0.15004,
+      "high": 3.81779,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 1.93166
+     },
+     "over 0.95, under 0.99": {
+      "purchases": 21557,
+      "markets": 737,
+      "markets_that_lost": 18,
+      "shares": 1479737.24273,
+      "dollars": 1437262.85151,
+      "fee": 0.0,
+      "needs": 97.1296,
+      "had": 98.05507,
+      "profit": 13694.4652,
+      "of_100": 0.95282,
+      "low": -0.553,
+      "high": 2.14263,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.95282
+     },
+     "0.99 or more": {
+      "purchases": 21108,
+      "markets": 737,
+      "markets_that_lost": 2,
+      "shares": 3376843.74796,
+      "dollars": 3351003.1145,
+      "fee": 0.0,
+      "needs": 99.23477,
+      "had": 99.43125,
+      "profit": 6634.92346,
+      "of_100": 0.198,
+      "low": -0.69893,
+      "high": 0.80374,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.198
+     }
+    },
+    "rebates": {
+     "volume_in_30_days": 35512843.6783,
+     "part": 0.2,
+     "a_day": 16572.66038,
+     "fee_a_day": 0.0,
+     "profit_a_day": -15843.04497
+    }
+   }
+  },
+  "810 a day": {
+   "best queue": {
+    "over_0.90": {
+     "purchases": 10459,
+     "markets": 611,
+     "markets_that_lost": 35,
+     "shares": 28532.16338,
+     "dollars": 27082.85655,
+     "fee": 6.11072,
+     "needs": 94.94186,
+     "had": 95.24078,
+     "profit": 85.28904,
+     "of_100": 0.31492,
+     "low": -1.52805,
+     "high": 1.99427,
+     "answer": "Not known",
+     "of_100_with_the_highest_rebate": 0.39176
+    },
+    "by_price": {
+     "over 0.90 to 0.95": {
+      "purchases": 5721,
+      "markets": 569,
+      "markets_that_lost": 34,
+      "shares": 16248.41438,
+      "dollars": 15096.00212,
+      "fee": 5.21446,
+      "needs": 92.93963,
+      "had": 92.86351,
+      "profit": -12.36886,
+      "of_100": -0.08193,
+      "low": -2.68826,
+      "high": 2.34699,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": -0.08193
+     },
+     "over 0.95, under 0.99": {
+      "purchases": 3277,
+      "markets": 499,
+      "markets_that_lost": 11,
+      "shares": 8625.22934,
+      "dollars": 8364.92023,
+      "fee": 0.87946,
+      "needs": 96.9922,
+      "had": 97.87613,
+      "profit": 76.24075,
+      "of_100": 0.91143,
+      "low": -1.03544,
+      "high": 2.43778,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.91143
+     },
+     "0.99 or more": {
+      "purchases": 1461,
+      "markets": 336,
+      "markets_that_lost": 2,
+      "shares": 3658.51966,
+      "dollars": 3621.9342,
+      "fee": 0.0168,
+      "needs": 99.00045,
+      "had": 99.58586,
+      "profit": 21.41715,
+      "of_100": 0.59132,
+      "low": -0.19684,
+      "high": 1.05082,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.59132
+     }
+    },
+    "rebates": {
+     "volume_in_30_days": 3014133.7371,
+     "part": 0.2,
+     "a_day": 1406.59574,
+     "fee_a_day": 649.29866,
+     "profit_a_day": -14504.67983
+    }
+   },
+   "worst queue": {
+    "over_0.90": {
+     "purchases": 4726,
+     "markets": 552,
+     "markets_that_lost": 34,
+     "shares": 13307.03371,
+     "dollars": 12491.36653,
+     "fee": 4.56663,
+     "needs": 93.90472,
+     "had": 92.88135,
+     "profit": -136.18097,
+     "of_100": -1.0902,
+     "low": -3.81596,
+     "high": 1.42334,
+     "answer": "Not known",
+     "of_100_with_the_highest_rebate": -0.99417
+    },
+    "by_price": {
+     "over 0.90 to 0.95": {
+      "purchases": 3459,
+      "markets": 496,
+      "markets_that_lost": 34,
+      "shares": 9872.29991,
+      "dollars": 9160.92701,
+      "fee": 3.97335,
+      "needs": 92.8345,
+      "had": 91.59844,
+      "profit": -122.02749,
+      "of_100": -1.33204,
+      "low": -4.54396,
+      "high": 1.61039,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": -1.33204
+     },
+     "over 0.95, under 0.99": {
+      "purchases": 1169,
+      "markets": 340,
+      "markets_that_lost": 10,
+      "shares": 3164.71732,
+      "dollars": 3063.12302,
+      "fee": 0.58488,
+      "needs": 96.80826,
+      "had": 96.46749,
+      "profit": -10.78446,
+      "of_100": -0.35207,
+      "low": -3.23479,
+      "high": 2.0134,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": -0.35207
+     },
+     "0.99 or more": {
+      "purchases": 98,
+      "markets": 79,
+      "markets_that_lost": 2,
+      "shares": 270.01648,
+      "dollars": 267.3165,
+      "fee": 0.0084,
+      "needs": 99.00318,
+      "had": 97.75547,
+      "profit": -3.36902,
+      "of_100": -1.26031,
+      "low": -4.68686,
+      "high": 1.08979,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": -1.26031
+     }
+    },
+    "rebates": {
+     "volume_in_30_days": 2442669.1902,
+     "part": 0.2,
+     "a_day": 1139.91229,
+     "fee_a_day": 495.4061,
+     "profit_a_day": -17811.03299
+    }
+   }
+  },
+  "541 a day": {
+   "2 cents under, best queue": {
+    "over_0.90": {
+     "purchases": 1649,
+     "markets": 518,
+     "markets_that_lost": 35,
+     "shares": 4344.83617,
+     "dollars": 4060.98523,
+     "fee": 1.26226,
+     "needs": 93.49599,
+     "had": 93.87716,
+     "profit": 16.56134,
+     "of_100": 0.40782,
+     "low": -2.31198,
+     "high": 2.77709,
+     "answer": "Not known",
+     "of_100_with_the_highest_rebate": 0.50808
+    },
+    "by_price": {
+     "over 0.90 to 0.95": {
+      "purchases": 1362,
+      "markets": 456,
+      "markets_that_lost": 35,
+      "shares": 3585.64762,
+      "dollars": 3328.88373,
+      "fee": 1.20151,
+      "needs": 92.87263,
+      "had": 92.98497,
+      "profit": 4.02816,
+      "of_100": 0.12101,
+      "low": -3.14315,
+      "high": 2.87927,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.12101
+     },
+     "over 0.95, under 0.99": {
+      "purchases": 287,
+      "markets": 190,
+      "markets_that_lost": 3,
+      "shares": 759.18855,
+      "dollars": 732.1015,
+      "fee": 0.06075,
+      "needs": 96.44011,
+      "had": 98.09097,
+      "profit": 12.53318,
+      "of_100": 1.71195,
+      "low": -0.90575,
+      "high": 3.67199,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 1.71195
+     },
+     "0.99 or more": null
+    },
+    "rebates": {
+     "volume_in_30_days": 657624.7434,
+     "part": 0.2,
+     "a_day": 306.89155,
+     "fee_a_day": 447.53643,
+     "profit_a_day": -4215.0139
+    }
+   },
+   "2 cents under, worst queue": {
+    "over_0.90": {
+     "purchases": 969,
+     "markets": 403,
+     "markets_that_lost": 31,
+     "shares": 2601.36177,
+     "dollars": 2429.34893,
+     "fee": 1.13171,
+     "needs": 93.43109,
+     "had": 92.79242,
+     "profit": -16.61398,
+     "of_100": -0.68389,
+     "low": -3.69455,
+     "high": 2.11178,
+     "answer": "Not known",
+     "of_100_with_the_highest_rebate": -0.57787
+    },
+    "by_price": {
+     "over 0.90 to 0.95": {
+      "purchases": 801,
+      "markets": 355,
+      "markets_that_lost": 31,
+      "shares": 2157.11885,
+      "dollars": 2000.77763,
+      "fee": 1.08468,
+      "needs": 92.8026,
+      "had": 91.71092,
+      "profit": -23.54871,
+      "of_100": -1.17698,
+      "low": -4.75164,
+      "high": 2.07817,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": -1.17698
+     },
+     "over 0.95, under 0.99": {
+      "purchases": 168,
+      "markets": 120,
+      "markets_that_lost": 2,
+      "shares": 444.24292,
+      "dollars": 428.5713,
+      "fee": 0.04703,
+      "needs": 96.48287,
+      "had": 98.04389,
+      "profit": 6.93473,
+      "of_100": 1.6181,
+      "low": -1.76166,
+      "high": 3.89994,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 1.6181
+     },
+     "0.99 or more": null
+    },
+    "rebates": {
+     "volume_in_30_days": 367907.6885,
+     "part": 0.2,
+     "a_day": 171.69025,
+     "fee_a_day": 440.48259,
+     "profit_a_day": -3903.48788
+    }
+   }
+  },
+  "2,500 at 99 cents": {
+   "60 s, 1000 dollars, best queue": {
+    "over_0.90": {
+     "purchases": 6544,
+     "markets": 734,
+     "markets_that_lost": 1,
+     "shares": 573926.36534,
+     "dollars": 569107.32927,
+     "fee": 11.6373,
+     "needs": 99.16237,
+     "had": 99.824,
+     "profit": 3797.29776,
+     "of_100": 0.66724,
+     "low": 0.28476,
+     "high": 0.88326,
+     "answer": "Not known",
+     "of_100_with_the_highest_rebate": 0.67958
+    },
+    "by_price": {
+     "over 0.90 to 0.95": {
+      "purchases": 3,
+      "markets": 3,
+      "markets_that_lost": 0,
+      "shares": 1671.43101,
+      "dollars": 1587.85946,
+      "fee": 5.55752,
+      "needs": 95.3325,
+      "had": 100.0,
+      "profit": 78.01403,
+      "of_100": 4.91316,
+      "low": 2.88911,
+      "high": 8.90755,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 4.91316
+     },
+     "over 0.95, under 0.99": {
+      "purchases": 8,
+      "markets": 4,
+      "markets_that_lost": 0,
+      "shares": 1523.36,
+      "dollars": 1481.0678,
+      "fee": 2.87057,
+      "needs": 97.41219,
+      "had": 100.0,
+      "profit": 39.42163,
+      "of_100": 2.6617,
+      "low": 0.92923,
+      "high": 4.31045,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 2.6617
+     },
+     "0.99 or more": {
+      "purchases": 6533,
+      "markets": 734,
+      "markets_that_lost": 1,
+      "shares": 570731.57433,
+      "dollars": 566038.40201,
+      "fee": 3.20921,
+      "needs": 99.17825,
+      "had": 99.82302,
+      "profit": 3679.8621,
+      "of_100": 0.65011,
+      "low": 0.26865,
+      "high": 0.86298,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.65011
+     }
+    },
+    "rebates": {
+     "volume_in_30_days": 46015.4855,
+     "part": 0.2,
+     "a_day": 21.47389,
+     "fee_a_day": 3.8791,
+     "profit_a_day": 1265.76592
+    }
+   },
+   "60 s, 1000 dollars, worst queue": {
+    "over_0.90": {
+     "purchases": 534,
+     "markets": 104,
+     "markets_that_lost": 1,
+     "shares": 79981.59153,
+     "dollars": 79304.55113,
+     "fee": 13.78456,
+     "needs": 99.17074,
+     "had": 98.73708,
+     "profit": -346.84517,
+     "of_100": -0.43736,
+     "low": -3.13184,
+     "high": 0.99328,
+     "answer": "Not known",
+     "of_100_with_the_highest_rebate": -0.42039
+    },
+    "by_price": {
+     "over 0.90 to 0.95": {
+      "purchases": 4,
+      "markets": 4,
+      "markets_that_lost": 0,
+      "shares": 1862.04101,
+      "dollars": 1768.93896,
+      "fee": 6.1913,
+      "needs": 95.3325,
+      "had": 100.0,
+      "profit": 86.91075,
+      "of_100": 4.91316,
+      "low": 2.38935,
+      "high": 8.86017,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 4.91316
+     },
+     "over 0.95, under 0.99": {
+      "purchases": 12,
+      "markets": 7,
+      "markets_that_lost": 0,
+      "shares": 1641.68,
+      "dollars": 1596.9714,
+      "fee": 3.03624,
+      "needs": 97.4616,
+      "had": 100.0,
+      "profit": 41.67236,
+      "of_100": 2.60946,
+      "low": 0.68096,
+      "high": 4.82569,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 2.60946
+     },
+     "0.99 or more": {
+      "purchases": 518,
+      "markets": 103,
+      "markets_that_lost": 1,
+      "shares": 76477.87052,
+      "dollars": 75938.64077,
+      "fee": 4.55702,
+      "needs": 99.30088,
+      "had": 98.67922,
+      "profit": -475.42828,
+      "of_100": -0.62607,
+      "low": -3.3908,
+      "high": 0.81439,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": -0.62607
+     }
+    },
+    "rebates": {
+     "volume_in_30_days": 4690.9788,
+     "part": 0.2,
+     "a_day": 2.18912,
+     "fee_a_day": 4.59485,
+     "profit_a_day": -115.61506
+    }
+   }
+  },
+  "10,000 on paper": {
+   "the values of its code": {
+    "over_0.90": null,
+    "by_price": {
+     "over 0.90 to 0.95": null,
+     "over 0.95, under 0.99": null,
+     "0.99 or more": null
+    },
+    "rebates": {
+     "volume_in_30_days": 0.0,
+     "part": 0.2,
+     "a_day": 0.0,
+     "fee_a_day": 233.20756,
+     "profit_a_day": 459.41543
+    }
+   }
+  }
+ },
+ "0.05": {
+  "all the real trades": {
+   "who took": {
+    "over_0.90": {
+     "purchases": 242470,
+     "markets": 1124,
+     "markets_that_lost": 74,
+     "shares": 8840903.19403,
+     "dollars": 8555345.86315,
+     "fee": 13535.8112,
+     "needs": 96.92315,
+     "had": 97.21068,
+     "profit": 25420.06616,
+     "of_100": 0.29712,
+     "low": -0.58297,
+     "high": 1.12116,
+     "answer": "Not known",
+     "of_100_with_the_highest_rebate": 0.39205
+    },
+    "by_price": {
+     "over 0.90 to 0.95": {
+      "purchases": 112244,
+      "markets": 1124,
+      "markets_that_lost": 75,
+      "shares": 2483722.50103,
+      "dollars": 2315452.30805,
+      "fee": 7817.34677,
+      "needs": 93.53982,
+      "had": 94.45551,
+      "profit": 22743.22269,
+      "of_100": 0.98224,
+      "low": -0.73598,
+      "high": 2.56551,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.98224
+     },
+     "over 0.95, under 0.99": {
+      "purchases": 89436,
+      "markets": 1123,
+      "markets_that_lost": 31,
+      "shares": 3260804.73589,
+      "dollars": 3171954.19864,
+      "fee": 4310.64129,
+      "needs": 97.40739,
+      "had": 97.44377,
+      "profit": 1186.32769,
+      "of_100": 0.0374,
+      "low": -1.12153,
+      "high": 1.06481,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.0374
+     },
+     "0.99 or more": {
+      "purchases": 40790,
+      "markets": 1122,
+      "markets_that_lost": 14,
+      "shares": 3096375.95711,
+      "dollars": 3067939.35646,
+      "fee": 1407.82314,
+      "needs": 99.12708,
+      "had": 99.17522,
+      "profit": 1490.51578,
+      "of_100": 0.04858,
+      "low": -0.59687,
+      "high": 0.55636,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.04858
+     }
+    },
+    "rebates": {
+     "volume_in_30_days": 0.0,
+     "part": 0,
+     "a_day": 0.0,
+     "fee_a_day": 68130.90591,
+     "profit_a_day": -103466.58392
+    }
+   },
+   "who waited": {
+    "over_0.90": {
+     "purchases": 100191,
+     "markets": 1124,
+     "markets_that_lost": 52,
+     "shares": 10420533.09317,
+     "dollars": 10194879.99765,
+     "fee": 0.0,
+     "needs": 97.83453,
+     "had": 98.82394,
+     "profit": 103101.15597,
+     "of_100": 1.0113,
+     "low": 0.55975,
+     "high": 1.41845,
+     "answer": "It earned",
+     "of_100_with_the_highest_rebate": 1.0271
+    },
+    "by_price": {
+     "over 0.90 to 0.95": {
+      "purchases": 38069,
+      "markets": 1120,
+      "markets_that_lost": 61,
+      "shares": 1788624.42742,
+      "dollars": 1665798.60217,
+      "fee": 0.0,
+      "needs": 93.13294,
+      "had": 95.95256,
+      "profit": 50432.40339,
+      "of_100": 3.02752,
+      "low": 1.32034,
+      "high": 4.53801,
+      "answer": "It earned",
+      "of_100_with_the_highest_rebate": 3.02752
+     },
+     "over 0.95, under 0.99": {
+      "purchases": 28672,
+      "markets": 1114,
+      "markets_that_lost": 26,
+      "shares": 2143738.78141,
+      "dollars": 2084513.52578,
+      "fee": 0.0,
+      "needs": 97.23729,
+      "had": 98.29532,
+      "profit": 22681.33294,
+      "of_100": 1.08809,
+      "low": 0.12995,
+      "high": 1.8739,
+      "answer": "It earned",
+      "of_100_with_the_highest_rebate": 1.08809
+     },
+     "0.99 or more": {
+      "purchases": 33450,
+      "markets": 1123,
+      "markets_that_lost": 6,
+      "shares": 6488169.88434,
+      "dollars": 6444567.8697,
+      "fee": 0.0,
+      "needs": 99.32798,
+      "had": 99.79016,
+      "profit": 29987.41964,
+      "of_100": 0.46531,
+      "low": 0.26783,
+      "high": 0.62221,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.46531
+     }
+    },
+    "rebates": {
+     "volume_in_30_days": 40878517.68405,
+     "part": 0.15,
+     "a_day": 10219.62942,
+     "fee_a_day": 0.0,
+     "profit_a_day": 35335.67827
+    }
+   }
+  },
+  "810 a day": {
+   "best queue": {
+    "over_0.90": {
+     "purchases": 14855,
+     "markets": 916,
+     "markets_that_lost": 51,
+     "shares": 40166.62132,
+     "dollars": 38210.96648,
+     "fee": 6.40489,
+     "needs": 95.14709,
+     "had": 96.4756,
+     "profit": 533.61558,
+     "of_100": 1.3965,
+     "low": -0.03222,
+     "high": 2.68563,
+     "answer": "Not known",
+     "of_100_with_the_highest_rebate": 1.43996
+    },
+    "by_price": {
+     "over 0.90 to 0.95": {
+      "purchases": 7575,
+      "markets": 853,
+      "markets_that_lost": 51,
+      "shares": 21571.62087,
+      "dollars": 20033.61196,
+      "fee": 5.39407,
+      "needs": 92.89523,
+      "had": 94.74199,
+      "profit": 398.37587,
+      "of_100": 1.98854,
+      "low": -0.03722,
+      "high": 3.86919,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 1.98854
+     },
+     "over 0.95, under 0.99": {
+      "purchases": 4541,
+      "markets": 737,
+      "markets_that_lost": 15,
+      "shares": 11999.77831,
+      "dollars": 11648.08492,
+      "fee": 0.97332,
+      "needs": 97.07728,
+      "had": 97.88227,
+      "profit": 96.5974,
+      "of_100": 0.8293,
+      "low": -0.66241,
+      "high": 2.04853,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.8293
+     },
+     "0.99 or more": {
+      "purchases": 2739,
+      "markets": 560,
+      "markets_that_lost": 3,
+      "shares": 6595.22214,
+      "dollars": 6529.2696,
+      "fee": 0.0375,
+      "needs": 99.00056,
+      "had": 99.58648,
+      "profit": 38.64231,
+      "of_100": 0.59183,
+      "low": -0.01446,
+      "high": 1.01046,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.59183
+     }
+    },
+    "rebates": {
+     "volume_in_30_days": 3553907.01255,
+     "part": 0.07,
+     "a_day": 414.62248,
+     "fee_a_day": 583.05121,
+     "profit_a_day": -16726.59829
+    }
+   },
+   "worst queue": {
+    "over_0.90": {
+     "purchases": 6330,
+     "markets": 835,
+     "markets_that_lost": 51,
+     "shares": 17689.41922,
+     "dollars": 16621.54845,
+     "fee": 4.88852,
+     "needs": 93.99086,
+     "had": 94.35638,
+     "profit": 64.65796,
+     "of_100": 0.389,
+     "low": -1.80473,
+     "high": 2.36677,
+     "answer": "Not known",
+     "of_100_with_the_highest_rebate": 0.44706
+    },
+    "by_price": {
+     "over 0.90 to 0.95": {
+      "purchases": 4524,
+      "markets": 722,
+      "markets_that_lost": 51,
+      "shares": 12787.57134,
+      "dollars": 11858.74419,
+      "fee": 4.19238,
+      "needs": 92.76927,
+      "had": 93.42678,
+      "profit": 84.08005,
+      "of_100": 0.70901,
+      "low": -1.73988,
+      "high": 2.94881,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.70901
+     },
+     "over 0.95, under 0.99": {
+      "purchases": 1566,
+      "markets": 507,
+      "markets_that_lost": 15,
+      "shares": 4217.08005,
+      "dollars": 4084.88376,
+      "fee": 0.67364,
+      "needs": 96.88119,
+      "had": 96.68994,
+      "profit": -8.06511,
+      "of_100": -0.19744,
+      "low": -2.30192,
+      "high": 1.58489,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": -0.19744
+     },
+     "0.99 or more": {
+      "purchases": 240,
+      "markets": 184,
+      "markets_that_lost": 3,
+      "shares": 684.76783,
+      "dollars": 677.9205,
+      "fee": 0.0225,
+      "needs": 99.00334,
+      "had": 97.34482,
+      "profit": -11.35698,
+      "of_100": -1.67527,
+      "low": -6.03897,
+      "high": 0.98025,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": -1.67527
+     }
+    },
+    "rebates": {
+     "volume_in_30_days": 2882208.0435,
+     "part": 0.07,
+     "a_day": 336.25761,
+     "fee_a_day": 452.44911,
+     "profit_a_day": -20001.62257
+    }
+   }
+  },
+  "541 a day": {
+   "2 cents under, best queue": {
+    "over_0.90": {
+     "purchases": 2204,
+     "markets": 710,
+     "markets_that_lost": 40,
+     "shares": 5726.4189,
+     "dollars": 5349.57705,
+     "fee": 1.32614,
+     "needs": 93.4424,
+     "had": 94.19964,
+     "profit": 43.36262,
+     "of_100": 0.81058,
+     "low": -1.30176,
+     "high": 2.76318,
+     "answer": "Not known",
+     "of_100_with_the_highest_rebate": 0.87078
+    },
+    "by_price": {
+     "over 0.90 to 0.95": {
+      "purchases": 1787,
+      "markets": 637,
+      "markets_that_lost": 39,
+      "shares": 4643.02587,
+      "dollars": 4303.67825,
+      "fee": 1.26314,
+      "needs": 92.71845,
+      "had": 93.90978,
+      "profit": 55.31418,
+      "of_100": 1.28528,
+      "low": -0.90562,
+      "high": 3.31807,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 1.28528
+     },
+     "over 0.95, under 0.99": {
+      "purchases": 417,
+      "markets": 255,
+      "markets_that_lost": 13,
+      "shares": 1083.39303,
+      "dollars": 1045.8988,
+      "fee": 0.063,
+      "needs": 96.545,
+      "had": 95.44184,
+      "profit": -11.95156,
+      "of_100": -1.14271,
+      "low": -3.90436,
+      "high": 1.21288,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": -1.14271
+     },
+     "0.99 or more": null
+    },
+    "rebates": {
+     "volume_in_30_days": 909095.61855,
+     "part": 0.03,
+     "a_day": 45.45478,
+     "fee_a_day": 331.67461,
+     "profit_a_day": -5018.4923
+    }
+   },
+   "2 cents under, worst queue": {
+    "over_0.90": {
+     "purchases": 1230,
+     "markets": 516,
+     "markets_that_lost": 37,
+     "shares": 3267.39825,
+     "dollars": 3049.80401,
+     "fee": 1.16197,
+     "needs": 93.37601,
+     "had": 93.14217,
+     "profit": -7.6403,
+     "of_100": -0.25052,
+     "low": -2.67895,
+     "high": 2.01938,
+     "answer": "Not known",
+     "of_100_with_the_highest_rebate": -0.18373
+    },
+    "by_price": {
+     "over 0.90 to 0.95": {
+      "purchases": 1017,
+      "markets": 464,
+      "markets_that_lost": 35,
+      "shares": 2690.23276,
+      "dollars": 2492.56551,
+      "fee": 1.11717,
+      "needs": 92.69394,
+      "had": 92.64254,
+      "profit": -1.38275,
+      "of_100": -0.05547,
+      "low": -2.82063,
+      "high": 2.48937,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": -0.05547
+     },
+     "over 0.95, under 0.99": {
+      "purchases": 213,
+      "markets": 151,
+      "markets_that_lost": 9,
+      "shares": 577.16549,
+      "dollars": 557.2385,
+      "fee": 0.0448,
+      "needs": 96.5552,
+      "had": 95.47101,
+      "profit": -6.25755,
+      "of_100": -1.12296,
+      "low": -4.60404,
+      "high": 1.81873,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": -1.12296
+     },
+     "0.99 or more": null
+    },
+    "rebates": {
+     "volume_in_30_days": 525674.87415,
+     "part": 0.03,
+     "a_day": 26.28374,
+     "fee_a_day": 316.44609,
+     "profit_a_day": -4015.67909
+    }
+   }
+  },
+  "2,500 at 99 cents": {
+   "60 s, 1000 dollars, best queue": {
+    "over_0.90": {
+     "purchases": 9220,
+     "markets": 1122,
+     "markets_that_lost": 2,
+     "shares": 875329.26065,
+     "dollars": 868390.94478,
+     "fee": 9.79401,
+     "needs": 99.20847,
+     "had": 99.76921,
+     "profit": 4908.31984,
+     "of_100": 0.56522,
+     "low": 0.20916,
+     "high": 0.8093,
+     "answer": "Not known",
+     "of_100_with_the_highest_rebate": 0.57166
+    },
+    "by_price": {
+     "over 0.90 to 0.95": {
+      "purchases": 5,
+      "markets": 3,
+      "markets_that_lost": 0,
+      "shares": 964.89342,
+      "dollars": 904.36225,
+      "fee": 2.82773,
+      "needs": 94.01971,
+      "had": 100.0,
+      "profit": 57.70344,
+      "of_100": 6.38057,
+      "low": 3.16964,
+      "high": 9.3243,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 6.38057
+     },
+     "over 0.95, under 0.99": {
+      "purchases": 11,
+      "markets": 6,
+      "markets_that_lost": 0,
+      "shares": 2717.15404,
+      "dollars": 2649.36531,
+      "fee": 3.29835,
+      "needs": 97.62655,
+      "had": 100.0,
+      "profit": 64.49038,
+      "of_100": 2.43418,
+      "low": 1.27829,
+      "high": 3.67048,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 2.43418
+     },
+     "0.99 or more": {
+      "purchases": 9204,
+      "markets": 1122,
+      "markets_that_lost": 2,
+      "shares": 871647.21319,
+      "dollars": 864837.21722,
+      "fee": 3.66793,
+      "needs": 99.21914,
+      "had": 99.76823,
+      "profit": 4786.12602,
+      "of_100": 0.55341,
+      "low": 0.19736,
+      "high": 0.79691,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 0.55341
+     }
+    },
+    "rebates": {
+     "volume_in_30_days": 50031.8526,
+     "part": 0,
+     "a_day": 0.0,
+     "fee_a_day": 2.4485,
+     "profit_a_day": 1227.07996
+    }
+   },
+   "60 s, 1000 dollars, worst queue": {
+    "over_0.90": {
+     "purchases": 1103,
+     "markets": 203,
+     "markets_that_lost": 2,
+     "shares": 158537.274,
+     "dollars": 157280.61278,
+     "fee": 13.64001,
+     "needs": 99.21594,
+     "had": 98.93603,
+     "profit": -443.7672,
+     "of_100": -0.28215,
+     "low": -1.95552,
+     "high": 0.84537,
+     "answer": "Not known",
+     "of_100_with_the_highest_rebate": -0.27234
+    },
+    "by_price": {
+     "over 0.90 to 0.95": {
+      "purchases": 6,
+      "markets": 3,
+      "markets_that_lost": 0,
+      "shares": 1151.66439,
+      "dollars": 1077.18118,
+      "fee": 3.47299,
+      "needs": 93.83412,
+      "had": 100.0,
+      "profit": 71.01022,
+      "of_100": 6.59223,
+      "low": 2.66111,
+      "high": 11.53434,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 6.59223
+     },
+     "over 0.95, under 0.99": {
+      "purchases": 13,
+      "markets": 9,
+      "markets_that_lost": 0,
+      "shares": 3783.62311,
+      "dollars": 3703.77323,
+      "fee": 3.89737,
+      "needs": 97.9926,
+      "had": 100.0,
+      "profit": 75.95251,
+      "of_100": 2.05068,
+      "low": 1.16667,
+      "high": 2.92953,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": 2.05068
+     },
+     "0.99 or more": {
+      "purchases": 1084,
+      "markets": 203,
+      "markets_that_lost": 2,
+      "shares": 153601.9865,
+      "dollars": 152499.65837,
+      "fee": 6.26965,
+      "needs": 99.28643,
+      "had": 98.90184,
+      "profit": -590.72993,
+      "of_100": -0.38736,
+      "low": -2.09773,
+      "high": 0.75683,
+      "answer": "Not known",
+      "of_100_with_the_highest_rebate": -0.38736
+     }
+    },
+    "rebates": {
+     "volume_in_30_days": 7250.75115,
+     "part": 0,
+     "a_day": 0.0,
+     "fee_a_day": 3.41,
+     "profit_a_day": -110.9418
+    }
+   }
+  },
+  "10,000 on paper": {
+   "the values of its code": {
+    "over_0.90": null,
+    "by_price": {
+     "over 0.90 to 0.95": null,
+     "over 0.95, under 0.99": null,
+     "0.99 or more": null
+    },
+    "rebates": {
+     "volume_in_30_days": 0.0,
+     "part": 0,
+     "a_day": 0.0,
+     "fee_a_day": 150.8254,
+     "profit_a_day": 3920.73508
+    }
+   }
+  }
+ }
+}

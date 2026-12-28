@@ -27,7 +27,18 @@ It is not known why. The markets before November 20 have the type `crypto_fees_v
 
 ## Rebates
 
-Since 2026-11-20, whoever waits in the queue receives a part of the fee by volume in 30 days: 0% under 200,000 dollars, then 3%, 7%, 10% and 15%. [Maker rebates](https://docs.polymarket.com/programs/maker-rebates). `rebateRate`, which says 0.2, is of the market and not of the account: [Market details](https://docs.polymarket.com/market-data/market-details).
+Both change on 2026-11-20 at 23:59 UTC. The table that the code uses, with the dates and the sources of each row, is `reference/fee-table.toml`: `python3 scripts/fees.py` shows it. Read on 2026-12-28.
+
+| Who | Before | Since then |
+| --- | --- | --- |
+| Whoever waits | 20% of the fee of whoever took its orders, without a minimum volume. [Copy of November 3](https://web.archive.org/web/20261103220858/https://docs.polymarket.com/programs/maker-rebates.md) | By volume in 30 days: 0% under 200,000 dollars, then 3%, 7%, 10% and 15%. [Maker rebates](https://docs.polymarket.com/programs/maker-rebates) |
+| Whoever takes | From 3% with 2,000 dollars of volume to 50% with 10 million. [Copy of November 3](https://web.archive.org/web/20261103220740/https://docs.polymarket.com/programs/taker-rebates.md) | 0% under 200,000 dollars, then 10%, 25%, 40%, 50% and 60%. [Taker rebates](https://docs.polymarket.com/programs/taker-rebates) |
+
+- The volume is weighted: shares x price x (1 - price). So 200,000 of it are at least 800,000 shares.
+- `rebateRate`, which says 0.2, is of the market and not of the account: [Market details](https://docs.polymarket.com/market-data/market-details).
+- **What an account was really paid for waiting** is public, by the day when it was earned: `https://clob.polymarket.com/rebates/current`, in the page of maker rebates. It is paid the day after. In 810 and in 541 a day it explains all the other income but 448 dollars.
+- **What an account has today** is public too: [taker tiers](https://docs.polymarket.com/api-reference/rebates/get-taker-tiers-for-addresses) and [maker tiers](https://docs.polymarket.com/api-reference/rebates/get-maker-tiers-for-addresses). On 2026-12-28 none of the four public accounts of the posts gets anything back for taking, and the one of 134.60 had zero volume taking in 30 days.
+- **Not found:** the rate between March 30 and May 10, and when the rebate for whoever takes began. The table has no row for those days, and the code fails if it is asked for one.
 
 ## The delay of the market
 

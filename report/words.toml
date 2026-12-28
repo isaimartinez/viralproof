@@ -2,6 +2,7 @@
 # scripts/report.py fills from results/, reference/ or the card. A test fails if there is a digit.
 
 [134-net-in-one-trade]
+sure = "It does not apply: it buys both sides near the middle of the price, and nothing over ninety cents."
 short = "{left} left after the real fee"
 line = "Of the {claim} dollars, {left} are left after the real fee."
 method = "Buys Up and Down at the same time, when the two cost less than one dollar together, and gets one dollar back."
@@ -17,8 +18,13 @@ unknown = ["How much each pair that failed lost.", "The day of the trade. If it 
 simple = "It was not compared: only {filled_all} purchases were filled in the real book, and that is too little."
 sample = "**{filled_all} purchases in all the days,** of {sent_all} orders. That is far from the one hundred that the rule asks for. The answer does not come from them, but from the arithmetic. There are not enough to take out the three best."
 dropped = ["The post says that {failed} of its {pairs} pairs failed, and not how much they lost.", "In the simulation, {sent_all} orders were sent and {filled_all} were filled."]
+cut = [
+    "**The post does not give the day of the trade,** so the two are shown.",
+    "**No rebate is counted, and the post does not speak of any.** To keep half of its claim it would need {tier_part}% of the fee back. That asks for {tier_volume} dollars of weighted volume in thirty days, and then {tier_left} would be left. The account that the post links has none in its last thirty days, as the platform says.",
+]
 
 [bot-810-a-day]
+sure = "**The post says that from ninety cents up it earns {said_low} to {said_high}%. The simulation gives {sure_low} to {sure_high}%, and it is not known if that is over zero.** It is right almost always, and it needs to be right almost always: the difference between the two is smaller than what luck moves. What it buys cheaper loses much more than this."
 short = "loses {pct_best} to {pct_worst}% of what it buys"
 line = "With the real book it loses {pct_best} to {pct_worst}% of what it buys, with every delay that was tried."
 method = "Leaves orders at every cent, on both sides, from the start of each market, and waits for somebody to sell."
@@ -34,8 +40,21 @@ unknown = ["Its real place in the queue.", "Ethereum and Solana."]
 simple = "**It is worse than not trading.** It loses with every way, and not trading loses nothing."
 sample = "**{operations} operations, one for each market.** The result is {sum} dollars. Without the three best it is {sum_less}, a change of {sum_change}%. It is the way that loses least."
 dropped = ["It bought something in all the {seen} markets, so it did not leave out any.", "{not_filled} of its {sent_all} orders were never filled.", "The post does not say what it leaves out."]
+cut = [
+    "**The public account earned {acc_before} dollars a day before, and {acc_after} after.** The post that repeats the claim came after the change.",
+    "**Rebates were {reb_share}% of what it earned before, and it had none after.** So losing them explains only a small part.",
+    "**It was already falling.** In the month of the change, until that day, it earned {acc_near} a day. So this does not prove that the change was the reason.",
+    "In the simulation the method loses on both sides, also with the rebate that it would have.",
+]
+filled = [
+    "The video of the repeated post shows a screen. **It is a demonstration, and not a trade that was checked,** but it explains the problem well.",
+    "It has {demo_shares} shares of Up, bought at {demo_average} cents on average: {demo_cost} dollars. On that same screen Up is already for sale at {demo_ask}. **The same shares would cost {demo_now} now, {demo_less} less.** If it sold them, at {demo_bid}, it would get {demo_back} back.",
+    "**So who filled those orders? Somebody who wanted to be out of Up, or in Down, while Up was falling.** An order that waits does not choose when it is filled: the others do. When the price goes up, almost nobody sells to it. When it goes down, all its orders are filled, one after the other.",
+    "In the real book it is the same: one second after a purchase, the price is already {move_low} to {move_high} cents lower.",
+]
 
 [541-a-day-small-trades]
+sure = "**It is not known.** Over ninety cents the simulation gives {sure_low} to {sure_high}%, and the interval goes through zero in all its ways. It is a small part of what it buys."
 short = "loses {pct_best} to {pct_worst}% of what it buys"
 line = "With the real book it loses {pct_best} to {pct_worst}% of what it buys, in the {ways} ways that were tried."
 method = "Waits on both sides with small orders near the best price, and buys again when one is filled."
@@ -51,8 +70,14 @@ unknown = ["Its real place in the queue.", "Markets of fifteen minutes."]
 simple = "**It is worse than not trading.** It loses with every way, and not trading loses nothing."
 sample = "**{operations} operations, one for each market.** The result is {sum} dollars. Without the three best it is {sum_less}, a change of {sum_change}%. It is the way that loses least dollars."
 dropped = ["It bought something in all the {seen} markets, so it did not leave out any.", "{not_filled} of its {sent_all} orders were never filled. Most were changed for another price.", "The post does not say what it leaves out."]
+cut = [
+    "**The public account earned {acc_before} dollars a day before, and {acc_after} after.** But all that loss came in the {after_days} days after the post, with other trades: bigger, and that take. From the change until the post it still earned {acc_until_post} a day. So the change did not stop it.",
+    "**Rebates were {reb_share}% of what it earned before.** After the change it still had {reb_after} dollars, because it trades enough to have a tier. A small account has none.",
+    "In the simulation the method loses on both sides, also with the rebate that it would have.",
+]
 
 [paper-10k-to-50k]
+sure = "It does not apply: in the simulation it bought nothing over ninety cents."
 short = "nobody knows when each price arrived"
 line = "It earns in the simulation, but nobody knows when each price of Bitcoin arrived, and without that it proves nothing."
 method = "Looks at Bitcoin on another exchange, and buys in the market before it reacts."
@@ -69,8 +94,13 @@ unknown = ["The clocks. Without them the answer cannot be better than this one."
 simple = "**In the simulation it beats both, but that cannot be believed.** Its profit depends on when each price of Bitcoin arrived, and nobody knows it."
 sample = "**{operations} operations, one for each market.** The profit is {sum} dollars. Without the three best it is {sum_less}, a change of {sum_change}%."
 dropped = ["It looked at {seen} markets. In {no_order} it found no reason to buy.", "In {no_fill} it sent an order and nothing was filled: the offer was already gone.", "Of {missed} that it missed for being {decides} ms late, {missed_that_won} would have won."]
+cut = [
+    "**It takes, so there is no rebate for waiting.** What comes back to whoever takes depends on its volume, and the post does not say it. Nothing is added.",
+    "The two sides are also other days, and they do not look alike. The difference is not only of the fee.",
+]
 
 [2500-a-day-at-99-cents]
+sure = "**This is the case that lives from it, and it is not known.** Being the first of the queue it has more hits than it needs, but only {sure_lost} of {sure_markets} markets lost. That is too few losses to say how often they come. Being the last, it had fewer hits than it needs."
 short = "depends on a queue that nobody sees"
 line = "Being the first of the queue it earns, being the last almost nothing is left, and nobody can see its place."
 method = "Buys at ninety-nine cents or more what is almost certain, near the end, and waits."
@@ -87,8 +117,14 @@ unknown = ["Its real place in the queue.", "Other coins, and markets of fifteen 
 simple = "**It is not known if it beats them.** What it earns or loses is small, and the favorite moves much more than that by luck: near the end almost nobody sells it, so it has few purchases."
 sample = "**{operations} operations, one for each market.** The profit is {sum} dollars. Without the three best it is {sum_less}, a change of {sum_change}%. It is the way that earns most, being the first of the queue."
 dropped = ["It looked at {seen} markets. In {no_order} it found nothing to buy, and in {no_fill} its orders were not filled.", "{not_filled} of its {sent_all} orders were never filled.", "The post does not say what it leaves out."]
+cut = [
+    "**The public account earned {acc_before} dollars a day before, and {acc_after} after.** Its average was already going down since the summer, so this does not prove that the change was the reason.",
+    "**Rebates for waiting were {reb_share}% of what it earned before, and it had none after.** The platform also paid it {other_before} of other income, and it does not say of what.",
+    "At ninety-nine cents the fee is tiny, so the rebate is too.",
+]
 
 [68-to-5249-in-11-trades]
+sure = "It does not apply: it is not a market where each share ends at zero or at one dollar."
 short = "ends right before a losing trade"
 line = "Its numbers agree with each other, but it ends right before a loss, and it was not tested with real prices."
 method = "Follows a signal in the futures of three coins, with the whole balance in every trade."
@@ -104,3 +140,7 @@ unknown = ["The exchange.", "The prices of each trade in a real book. It is not 
 simple = "It was not compared. The simple option would be to hold the same coins, and the post does not name its exchange or the prices of each trade."
 sample = "**{trades} trades.** That is far from the one hundred that the rule asks for. The post does not give the profit of each one, so the three best cannot be taken out."
 dropped = ["No data. The post does not say how many signals it saw and did not take."]
+cut = ["It is not in Polymarket, so this change does not touch it. The post does not name its exchange, and does not speak of rebates."]
+
+[index]
+sure = "Is buying over ninety cents almost free money? Here are all the real trades of those markets, {dollars} dollars bought by who took. **Being right almost always is not enough, because it is needed almost always.** With the fee of today, whoever took needed {took_new_needs}% of hits and had {took_new_had}%: it is not known if that earns. **Whoever waited did earn:** it needed {waited_new_needs}% and had {waited_new_had}%, which is {waited_new_of_100} dollars for each hundred. With the old fee it is not known for either. That is what everybody who waited earned together, and not what a new account would get: nobody chooses its place in the queue, and in the cases that were simulated it could not be confirmed."

@@ -118,6 +118,22 @@ class Format(unittest.TestCase):
         ):
             self.fails(changed(price={"origin": "said", "value": 1, "note": text}), words)
 
+    def test_a_repeated_post_only_has_its_dates(self):
+        r = {"post_date": date(2026, 12, 28), "read_on": date(2026, 12, 28), "same_account": True}
+        self.assertEqual(problems(changed(repeats=[r])), [])
+        self.fails(changed(repeats=[r | {"claimed_profit": 900}]), "repeats: needs its date")
+        self.fails(changed(repeats=[{"post_date": date(2026, 12, 28)}]), "repeats: needs its date")
+        self.fails(changed(repeats=[r | {"post_date": date(2026, 12, 1)}]), "newer than the one of the card")
+        self.fails(changed(repeats=[r | {"note": "see x.com/someone"}]), "a link")
+
+    def test_a_screen_is_never_a_trade_that_was_checked(self):
+        d = {"checked": False, "from": "a video", "side": "Up", "shares": 45, "average": 0.33, "cost": 14.85, "bid": 0.20, "ask": 0.21}
+        self.assertEqual(problems(changed(demo=d)), [])
+        self.fails(changed(demo=d | {"checked": True}), "checked must be false")
+        self.fails(changed(demo=d | {"cost": 15.85}), "not the shares by their average")
+        self.fails(changed(demo=d | {"bid": 0.21}), "not under the sale")
+        self.fails(changed(demo=d | {"profit": 30}), "demo: needs")
+
     def test_an_approved_card_can_have_missing_fields(self):
         """Then the answer is that it cannot be checked. It is not an error."""
         card = changed(second_price={"origin": "missing"}, evidence={"origin": "missing"})

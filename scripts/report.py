@@ -13,11 +13,14 @@ import json
 import re
 import sys
 import tomllib
+from datetime import date, timedelta
 from pathlib import Path
 
+import fees
 import traps
 from cards import CARDS, FIELDS, ROOT
 from cases import BINANCE_LATE, DAYS, DECIDES, DELAYS
+from sure import REAL
 
 OUT = ROOT / "report"
 WORDS = OUT / "words.toml"
@@ -33,6 +36,8 @@ BOOK = {
     "paper-10k-to-50k": "10,000 on paper",
     "2500-a-day-at-99-cents": "2,500 at 99 cents",
 }
+PERIODS = {"before": OLD, "after": NEW}
+HALF = 0.5  # under this part of the claim, it does not survive: docs/phase-1-rule.md
 SLOW = 500  # the delay of the staircase: the slowest one that decides
 WARNING = "This is not investment advice. It judges the method that a post tells, and not who wrote it."
 
@@ -170,6 +175,53 @@ def simple_facts(case: str, x: dict | None, cases: dict, bets: dict) -> dict[str
     return f
 
 
+def with_a_tier(claimed: float, left: float, paid: float, day: date) -> dict[str, float] | None:
+    """The smallest rebate for whoever takes that would leave half of the claim."""
+    volume = fees.first_tier("taker", day, (HALF * claimed - left) / paid)
+    if volume is None:
+        return None
+    part = fees.rebate("taker", day, volume)
+    return {"volume": volume, "part": part, "left": left + part * paid}
+
+
+def real_facts(sure: dict) -> dict[str, str]:
+    """The numbers of all the real trades over 0.90."""
+    f = {}
+    for name, r in (("new", NEW), ("old", OLD)):
+        for who, y in sure[r][REAL].items():
+            x, short = y["over_0.90"], who.split()[-1]
+            f |= {f"{short}_{name}_needs": n(x["needs"], 2), f"{short}_{name}_had": n(x["had"], 2), f"{short}_{name}_of_100": n(abs(x["of_100"]), 2)}
+    return f | {"dollars": n(sum(sure[r][REAL]["who took"]["over_0.90"]["dollars"] for r in RATES))}
+
+
+def cut_facts(case: str, c: dict, sums: dict, account: dict | None, history: dict | None, sure: dict) -> dict[str, str]:
+    """The numbers of the change of fees, of the screen of a video and of the repeated posts."""
+    f = {}
+    if account:
+        b, a = account["before"], account["after"]
+        f |= {"acc_before": n(b["a_day"]), "acc_after": n(a["a_day"]), "reb_before": n(b["rebates"]), "reb_after": n(a["rebates"]), "reb_share": n(b["rebates"] / b["profit"] * 100), "acc_near": n(b["since_the_first_of_that_month_a_day"]), "other_before": n(b["other_income"])}
+        later = history["after_the_post"]
+        if fees.after_the_cut(date.fromisoformat(history["post"])):
+            f["acc_until_post"] = n((a["profit"] - later["profit"]) / (a["days"] - later["days"]))
+    if case == "134-net-in-one-trade":
+        rows = {r["what"]: r["value"] for r in sums["rows"]}
+        tier = with_a_tier(c["claimed_profit"]["value"], rows[f"what is left with the rate of {NEW}"], rows[f"fee with the rate of {NEW}"], fees.load()["cut"].date() + timedelta(days=1))
+        f |= {"tier_part": n(tier["part"] * 100), "tier_volume": n(tier["volume"]), "tier_left": n(tier["left"], 2)}
+    ways = [(w, x["over_0.90"]) for r in RATES for w, x in sure[r].get(BOOK.get(case), {}).items() if x["over_0.90"]]
+    if ways:
+        first = [x for w, x in ways if w.endswith("best queue")]
+        f |= dict(zip(("sure_low", "sure_high"), span([x["of_100"] for _, x in ways], 1)))
+        f |= {"sure_lost": n(sum(x["markets_that_lost"] for x in first)), "sure_markets": n(sum(x["markets"] for x in first))}
+    if case == "bot-810-a-day":
+        said = tomllib.loads((ROOT / "inputs" / f"{case}.toml").read_text(encoding="utf-8"))["post"]["high_return_pct"]
+        f |= {"said_low": n(said[0], 1), "said_high": n(said[1])}
+    if "demo" in c:
+        d = c["demo"]
+        f |= {"demo_shares": n(d["shares"]), "demo_average": n(d["average"] * 100), "demo_cost": n(d["cost"], 2), "demo_ask": n(d["ask"] * 100), "demo_bid": n(d["bid"] * 100)}
+        f |= {"demo_now": n(d["shares"] * d["ask"], 2), "demo_less": n(d["cost"] - d["shares"] * d["ask"], 2), "demo_back": n(d["shares"] * d["bid"], 2)}
+    return f
+
+
 def facts(case: str, cases: dict, bets: dict, sums: dict, history: dict | None) -> dict[str, str]:
     """Every number that the words of a case use."""
     c = card(case)
@@ -229,9 +281,24 @@ def claim(case: str, c: dict, history: dict | None) -> str:
 
 # All together
 
+def before_and_after(case: str, account: dict | None, sure: dict, cases: dict, sums: dict) -> dict:
+    """What was earned on each side of the change of fees, and how much of it is rebates."""
+    found = {}
+    if account:
+        found["public_account"] = {p: {k: x[k] for k in ("from", "to", "days", "profit", "a_day", "rebates", "other_income", "without_rebates_a_day")} for p, x in account.items()}
+    if case == "134-net-in-one-trade":
+        rows = {r["what"]: r["value"] for r in sums["rows"]}
+        found["one_trade"] = {p: {"left": rows[f"what is left with the rate of {r}"], "fee": rows[f"fee with the rate of {r}"]} for p, r in PERIODS.items()}
+    elif case in BOOK:
+        way = next(iter(sure[NEW][BOOK[case]]))
+        found["simulation"] = {"way": way} | {p: {"days": len(cases[r]["days"]), "a_day": x["profit_a_day"], "waits": x["volume_in_30_days"] > 0, "rebate_part": x["part"], "rebate_a_day_not_added": x["a_day"]} for p, r in PERIODS.items() for x in [sure[r][BOOK[case]][way]["rebates"]]}
+    return found
+
+
 def together() -> dict:
     """Everything that the pages show. This is summary.json."""
     cases, bets, simple = read("phase-3.json"), read("phase-3-bets.json"), read("phase-3-simple.json")
+    sure, accounts = read("sure-profit.json"), read("before-and-after.json")
     sums = {x["id"]: x for x in read("phase-1.json")}
     history = {x["id"]: x for x in read("phase-1.5.json")}
     words = tomllib.loads(WORDS.read_text(encoding="utf-8"))
@@ -241,7 +308,7 @@ def together() -> dict:
     for case in ORDER:
         c, w, h = card(case), words[case], history.get(case)
         easy = simple["cases"].get(BOOK.get(case))
-        f = facts(case, cases, bets, sums[case], h) | simple_facts(case, easy, cases, bets)
+        f = facts(case, cases, bets, sums[case], h) | simple_facts(case, easy, cases, bets) | cut_facts(case, c, sums[case], accounts.get(case), h, sure)
         say = lambda text: text.format(**f)  # noqa: B023, E731
         book = {r: cases[r]["answers"][BOOK[case]] for r in RATES} if case in BOOK else None
         claimed = float(f["claim_pct"]) if "claim_pct" in f else None
@@ -263,6 +330,10 @@ def together() -> dict:
             "against_doing_nothing": {"note": say(w["simple"]), "answer": easy["answer"] if easy else None, "compared_with": easy["favorite"] if easy else None, "of_each_100_dollars": {r: {"Not trading": 0.0} | {f"Always the favorite, {when}": {k: simple["favorite"][r][when][str(SLOW)][k] for k in ("of_100", "low", "high", "markets")} for when in simple["favorite"][r]} | {way: v["of_100"] for way, v in easy["by_way"][r].items()} for r in RATES} if easy else None},
             "sample": {"note": say(w["sample"]), **(easy["sample"] | {"way": easy["way"]} if easy else {})},
             "left_out_by_the_strategy": {"notes": [say(x) for x in w["dropped"]], **(easy["left_out"] if easy else {})},
+            "before_and_after_the_change_of_fees": {"note": [say(x) for x in w["cut"]], **before_and_after(case, accounts.get(case), sure, cases, sums[case])},
+            "over_0.90": {"note": say(w["sure"]), "by_rate": {r: {way: x["over_0.90"] for way, x in sure[r][BOOK[case]].items() if x["over_0.90"]} for r in RATES} if "sure_low" in f else None},
+            "who_filled_the_order": [say(x) for x in w.get("filled", [])],
+            "repeated_posts": [{"post_date": str(x["post_date"]), "same_account": x["same_account"]} for x in c.get("repeats", [])],
             "public_history": {"claimed_a_day": h["claimed_a_day"], "days_until_the_post": h["until_the_post"]["days"], "a_day_until_the_post": h["history"]["a_day"], "answer": h["history"]["answer"], "days_after_the_post": h["after_the_post"]["days"], "profit_after_the_post": h["after_the_post"]["profit"]} if h else None,
             "assumed": [say(x) for x in w["assumed"]] + [f"{k.removesuffix('_pct').replace('_', ' ').capitalize()}: {v}" for k, v in sums[case]["assumed"].items()],
             "left_out_by_the_post": [f"{FIELDS_SAID[k]}{'. ' + v['note'] if 'note' in v else ''}" for k, v in c.items() if isinstance(v, dict) and v.get("origin") == "missing"],
@@ -276,6 +347,9 @@ def together() -> dict:
         "answers": {a: answers.count(a) for a in (NO, SURVIVES, UNKNOWN)} | {"Only works if you are faster": sum(a.startswith("Only works") for a in answers)},
         "markets": sum(cases[r]["markets"] for r in RATES),
         "days": {d: {"rate": next((float(r) for r in RATES if d in cases[r]["days"]), None), "used": any(d in cases[r]["days"] for r in RATES), "good": x["good"], "markets": x["markets"]} for d, x in bets["days"].items()},
+        "change_of_fees": f"{fees.load()['cut']:%Y-%m-%d %H:%M} UTC",
+        "sure_profit": {"note": words["index"]["sure"].format(**real_facts(sure)), "by_rate": {r: sure[r][REAL] for r in RATES}},
+        "repeated_posts_that_do_not_count": sum(len(x["repeated_posts"]) for x in found),
         "cases": found,
     }
 
@@ -421,6 +495,60 @@ def days(found: dict, used: bool = True) -> str:
     return f'<div class="scroll"><table><thead><tr><th>Day</th><th class="num">Fee rate</th><th class="num">Good markets</th><th></th></tr></thead><tbody>{rows}</tbody></table></div>'
 
 
+def cut_table(x: dict) -> str:
+    """What it earned on each side of the change of fees."""
+    b = x["before_and_after_the_change_of_fees"]
+    rows = []
+
+    def group(title: str, lines: list[tuple[str, list[str]]]) -> None:
+        rows.append(f'<tr class="group"><th colspan="3">{html.escape(title)}</th></tr>')
+        rows.extend(f'<tr><th>{html.escape(name)}</th>' + "".join(f'<td class="num">{v}</td>' for v in values) + "</tr>" for name, values in lines)
+
+    line = lambda part, key, digits=0: [n(part[p][key], digits) if p in part else "-" for p in PERIODS]  # noqa: E731
+    if "public_account" in b:
+        a = b["public_account"]
+        group("Its public account, in dollars", [
+            ("Days", line(a, "days")),
+            ("Profit of each day", line(a, "a_day")),
+            ("Profit in total", line(a, "profit")),
+            ("Of that, from rebates for waiting", line(a, "rebates")),
+            ("Of that, other income from the platform", line(a, "other_income")),
+            ("Profit of each day without those rebates", line(a, "without_rebates_a_day")),
+        ])
+    if "simulation" in b:
+        s = b["simulation"]
+        lines = [("Days", line(s, "days")), ("Profit of each day, with no rebate", line(s, "a_day"))]
+        if s["after"]["waits"]:
+            lines.append(("The rebate of each day that it would have, apart", [f"{n(s[p]['rebate_a_day_not_added'], 2)} <span class=\"small\">({s[p]['rebate_part']:.0%} of the fee)</span>" for p in PERIODS]))
+        group(f"The simulation, in dollars. {label(s['way'])}", lines)
+    if "one_trade" in b:
+        group("The trade of the post, in dollars", [("The fee", line(b["one_trade"], "fee", 2)), ("What is left, with no rebate", line(b["one_trade"], "left", 2))])
+    table = f'<div class="scroll"><table><thead><tr><th></th><th class="num">Before</th><th class="num">After</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>' if rows else ""
+    return items(b["note"]) + table
+
+
+def hits(by_rate: dict[str, dict[str, dict]]) -> str:
+    """How many hits each buyer needs over 0.90, and how many it had."""
+    rows = []
+    for rate, buyers in by_rate.items():
+        rows.append(f'<tr class="group"><th colspan="6">{RATES[rate]}</th></tr>')
+        for name, v in buyers.items():
+            rows.append(f'<tr><th>{html.escape(name)}</th><td class="num">{n(v["needs"], 2)}%</td><td class="num">{n(v["had"], 2)}%</td><td class="num">{n(v["of_100"], 2)} <span class="small">({n(v["low"], 2)} to {n(v["high"], 2)})</span></td><td class="num">{n(v["markets_that_lost"])} of {n(v["markets"])}</td><td>{v["answer"]}</td></tr>')
+    return f'<p class="small">Hits by shares. The profit is for each 100 dollars bought, after the fee and with no rebate, with its 95% interval between brackets.</p><div class="scroll"><table><thead><tr><th>Who buys</th><th class="num">Needs</th><th class="num">Had</th><th class="num">Profit</th><th class="num">Markets that lost</th><th>Answer</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+
+
+def sure_part(x: dict) -> str:
+    s = x["over_0.90"]
+    return f"<p>{text(s['note'])}</p>" + (hits({r: {label(w): v for w, v in ways.items()} for r, ways in s["by_rate"].items()}) if s["by_rate"] else "")
+
+
+def repeated(x: dict) -> str:
+    if not x["repeated_posts"]:
+        return ""
+    said = "; ".join(f"{r['post_date']}{', with the same public account' if r['same_account'] else ''}" for r in x["repeated_posts"])
+    return f'<p class="small">The same claim was posted again: {said}. It is the same case, and it does not count as more evidence.</p>'
+
+
 def headline(x: dict) -> str:
     return f'<h1 class="{"no" if x["answer"] == NO else "unknown"}"><span class="mark" aria-hidden="true">{MARK.get(x["answer"], "✓")}</span> {x["answer"]}. {text(x["first_line"])}</h1>'
 
@@ -436,6 +564,7 @@ def case_page(x: dict, found: dict) -> str:
 <nav><a href="index.html">All the cases</a></nav>
 <p class="said"><b>The post says:</b> {x["claim"]}.</p>
 <p>{text(x["method"])}</p>
+{repeated(x)}
 <p class="small">{WARNING}</p>
 <h2>What is left, step by step</h2>
 <p>{text(x["staircase"]["title"])}.</p>
@@ -443,6 +572,11 @@ def case_page(x: dict, found: dict) -> str:
 {bars(x["staircase"], digits)}
 <h2>Why</h2>
 {items(x["why"])}
+{"<h2>Who filled your order?</h2>" + "".join(f"<p>{text(p)}</p>" for p in x["who_filled_the_order"]) if x["who_filled_the_order"] else ""}
+<h2>Before and after the change of fees</h2>
+{cut_table(x)}
+<h2>The sure profit: buying over 0.90</h2>
+{sure_part(x)}
 <h2>With each delay</h2>
 {delays(x)}
 <h2>Against doing nothing</h2>
@@ -478,10 +612,14 @@ def index_page(found: dict) -> str:
 <p class="small">{WARNING}</p>
 <h2>The cases</h2>
 <table class="cards"><thead><tr><th>The post says</th><th>Answer</th><th>In one line</th></tr></thead><tbody>{rows}</tbody></table>
+{f'<p class="small">{COUNT[found["repeated_posts_that_do_not_count"]].capitalize()} of these posts appeared again with the same account. It counts once.</p>' if found["repeated_posts_that_do_not_count"] else ""}
 <h2>How to read it</h2>
 <ul><li><strong>Does not survive:</strong> it loses, or keeps less than half of what the post says.</li>
 <li><strong>Survives in the simulation:</strong> with this data, these days and this size. It would not be a promise.</li>
 <li><strong>Cannot be checked:</strong> something necessary is missing. The page says what.</li></ul>
+<h2>The sure profit: buying over 0.90</h2>
+<p>{text(found["sure_profit"]["note"])}</p>
+{hits({r: {f"{who[0].upper() + who[1:]}, {name}": v for who, y in x.items() for name, v in [("over 0.90", y["over_0.90"]), *y["by_price"].items()]} for r, x in found["sure_profit"]["by_rate"].items()})}
 <h2>The days</h2>
 {days(found)}
 <h2>How it was tested</h2>

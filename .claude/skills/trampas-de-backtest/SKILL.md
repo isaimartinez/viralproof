@@ -144,3 +144,13 @@ Added on 2026-12-27.
 - **How it is detected:** count the operations, one for each market, and take out the 3 best. `scripts/simple.py` does it. Test: `SmallSample`.
 - **How it is fixed:** at least 100 operations, and a profit that is still a profit without the 3 best. The report always says both numbers.
 - **Our case:** 68 to 5,249. It is 11 trades with the whole balance, and it does not give the profit of each one.
+
+### sure-profit: the sure profit
+
+Added on 2026-12-28.
+
+- **The error:** taking a purchase over 0.90 for almost free money, because it is right almost always.
+- **Why it fools:** 9 of each 10 are right, and at 0.95 it needs more than 95 of each 100. One loss takes what 19 purchases earned, and it comes late.
+- **How it is detected:** over 0.90, (dollars + fee) / shares is what it needs, and shares that won / shares is what it had. `scripts/sure.py` does it. Test: `SureProfit`.
+- **How it is fixed:** the two numbers go together, with the 95% interval and how many markets lost. With fewer than 10 losses it is not known.
+- **Our case:** 810 a day. It says that from 0.90 up it earns 1.5 to 3%. In the simulation it is -1.1 to 1.4%, and the interval goes through zero in its four results.

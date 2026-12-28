@@ -19,6 +19,7 @@ import bets  # noqa: E402
 import cases  # noqa: E402
 import simple  # noqa: E402
 import simulator  # noqa: E402
+import sure  # noqa: E402
 import traps  # noqa: E402
 from cases import DELAYS, answers, numbers, whole  # noqa: E402
 from report import final  # noqa: E402
@@ -316,6 +317,42 @@ class SmallSample(unittest.TestCase):
         self.assertFalse(simple.sample([58.0] * 60 + [-42.0] * 60)["small"])
         # A loss does not need its best ones to be a loss
         self.assertFalse(simple.sample([-1.0] * 200)["small"])
+
+
+class SureProfit(unittest.TestCase):
+    """Buying over 0.90, judged as scripts/sure.py does it."""
+
+    def judged(self, asks, days, loses, rate=0.05):
+        """100 shares at the second 1 in 288 markets a day. `loses(d, n)` says which ones."""
+        lines = []
+        for d in range(days):
+            for n in range(288):
+                tape = market(up=asks, won=DOWN if loses(d, n) else UP)
+                p = Player("x", Buy(), 0, rate)
+                Engine(tape, [p]).run()
+                s = sure.Sum()
+                for f in p.fills:
+                    s.add(f.price, f.shares, f.fee, f.token == tape.won, f.waited)
+                lines += [(d * 86400 + n * 300, *x) for name, x in s.parts.items() if name in sure.PARTS]
+        return sure.sure(lines, days)
+
+    def test_it_fails(self):
+        """It is right 9 of each 10 times, and it looks almost free. At 0.95 it needs 95.24."""
+        found = self.judged(({0.94: 9000}, {0.95: 9000}), 2, lambda d, n: n % 10 == 0)
+        self.assertGreater(found["had"], 89)
+        self.assertAlmostEqual(found["needs"], 95.2375, places=4)
+        self.assertLess(found["had"], found["needs"])
+        self.assertEqual(found["answer"], sure.LOST)
+
+    def test_without_a_loss_it_is_not_known(self):
+        """All win, and that is not a proof: the loss that is missing cannot be seen."""
+        found = self.judged(({0.94: 9000}, {0.95: 9000}), 1, lambda d, n: False)
+        self.assertEqual((found["had"], found["markets_that_lost"], found["answer"]), (100, 0, sure.UNKNOWN))
+
+    def test_a_good_one_passes(self):
+        """If nothing could pass, a test that fails would say nothing. It pays 0.92, and wins 23 of each 24."""
+        found = self.judged(({0.91: 9000}, {0.92: 9000}), 2, lambda d, n: n % 24 == 0)
+        self.assertEqual((found["markets_that_lost"], found["answer"]), (24, sure.EARNED))
 
 
 GOOD = """### one: a title

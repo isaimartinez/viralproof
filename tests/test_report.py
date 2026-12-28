@@ -3,6 +3,7 @@ import re
 import sys
 import tomllib
 import unittest
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree
@@ -10,6 +11,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import fees as fee_table  # noqa: E402
 import repeat  # noqa: E402
 import report  # noqa: E402
 from cards import FORBIDDEN  # noqa: E402
@@ -74,7 +76,7 @@ class ThePages(unittest.TestCase):
             self.assertEqual([t["name"] for t in x["traps"]], list(known))
             for t in x["traps"]:
                 self.assertIn(t["title"][1:], body)
-            for part in ("What is left, step by step", "With each delay", "Against doing nothing", "How big the sample is", "What the strategy left out", "What was assumed", "What the post leaves out", "What could not be checked", "The days"):
+            for part in ("What is left, step by step", "With each delay", "Against doing nothing", "How big the sample is", "What the strategy left out", "Before and after the change of fees", "The sure profit: buying over 0.90", "What was assumed", "What the post leaves out", "What could not be checked", "The days"):
                 self.assertIn(f"<h2>{part}</h2>", body)
             self.assertIn(x["page"], self.pages["index.html"])
 
@@ -167,6 +169,81 @@ class TheWordsAreStillTrue(unittest.TestCase):
             total = sum(self.book[r]["cases"][name][x["way"]]["delays"]["500"]["profit"] for r in RATES)
             self.assertAlmostEqual(x["sample"]["profit"], total, delta=0.05)
 
+    def test_before_and_after_agree_with_the_history(self):
+        """The two sides together are the whole account."""
+        history = {x["id"]: x for x in report.read("phase-1.5.json")}
+        for name, x in report.read("before-and-after.json").items():
+            self.assertEqual(x["before"]["days"] + x["after"]["days"], history[name]["whole"]["days"])
+            self.assertAlmostEqual(x["before"]["profit"] + x["after"]["profit"], history[name]["whole"]["profit"], delta=0.02)
+            income = sum(x[p][k] for p in x for k in ("rebates", "other_income"))
+            self.assertAlmostEqual(income, history[name]["whole"]["profit"] - history[name]["whole"]["without_rebates"], delta=0.05)
+
+    def test_the_words_of_the_change_of_fees(self):
+        found = report.read("before-and-after.json")
+        for name in ("bot-810-a-day", "2500-a-day-at-99-cents"):
+            self.assertEqual(round(found[name]["after"]["rebates"]), 0)
+            self.assertGreater(found[name]["before"]["a_day"], 3 * found[name]["after"]["a_day"])
+        x = found["bot-810-a-day"]["before"]
+        self.assertLess(x["rebates"], 0.15 * x["profit"])
+        self.assertLess(x["since_the_first_of_that_month_a_day"], 0.5 * x["a_day"])
+        self.assertGreater(date(2026, 12, 28), fee_table.load()["cut"].date())
+        # The loss of 541 after the change is all of the days after its post
+        after, later = found["541-a-day-small-trades"]["after"], next(x for x in report.read("phase-1.5.json") if x["id"].startswith("541"))["after_the_post"]
+        self.assertGreater(after["profit"] - later["profit"], 0)
+        self.assertGreater(after["rebates"], 0)
+
+    def test_the_rebate_changes_no_side_of_the_simulation(self):
+        for rate, buyers in report.read("sure-profit.json").items():
+            for case in ("810 a day", "541 a day"):
+                for x in buyers[case].values():
+                    self.assertLess(x["rebates"]["profit_a_day"] + x["rebates"]["a_day"], 0, (rate, case))
+
+    def test_the_sure_profit_buys_the_same_as_the_cases(self):
+        """Two scripts that buy the same have to give the same total."""
+        found = report.read("sure-profit.json")
+        for rate, buyers in found.items():
+            for case, ways in buyers.items():
+                if case == report.REAL:
+                    continue
+                for way, x in ways.items():
+                    self.assertAlmostEqual(x["rebates"]["profit_a_day"], self.book[rate]["cases"][case][way]["delays"]["500"]["profit_a_day"], delta=0.05, msg=(rate, case, way))
+
+    def test_the_words_of_the_sure_profit(self):
+        found = report.read("sure-profit.json")
+        real = {(r, who): x["over_0.90"]["answer"] for r in RATES for who, x in found[r][report.REAL].items()}
+        self.assertEqual(real, {("0.05", "who took"): "Not known", ("0.05", "who waited"): "It earned", ("0.07", "who took"): "Not known", ("0.07", "who waited"): "Not known"})
+        for case in ("810 a day", "541 a day"):
+            for r in RATES:
+                for x in found[r][case].values():
+                    self.assertTrue(x["over_0.90"]["low"] < 0 < x["over_0.90"]["high"], case)
+                    self.assertLess(x["over_0.90"]["of_100"], 1.5)
+        for r in RATES:
+            for way, x in found[r]["2,500 at 99 cents"].items():
+                x = x["over_0.90"]
+                self.assertEqual(x["had"] > x["needs"], "best queue" in way)
+                self.assertLess(x["markets_that_lost"], 10)
+            self.assertTrue(all(x["over_0.90"] is None for x in found[r]["10,000 on paper"].values()))
+        for case, x in self.cases.items():
+            answers = {v["answer"] for ways in (x["over_0.90"]["by_rate"] or {}).values() for v in ways.values()}
+            self.assertEqual(states_of(x)["sure-profit"], "could not be checked" if answers == {"Not known"} else "does not apply", case)
+
+    def test_the_134_needs_a_tier_to_keep_half(self):
+        words = " ".join(self.cases["134-net-in-one-trade"]["before_and_after_the_change_of_fees"]["note"])
+        # 52.44 + 25% of 84.76. With 10% it would be 60.92, under the 67.30 that is half
+        for value in ("25%", "1,000,000", "73.63"):
+            self.assertIn(value, words)
+        self.assertIsNone(report.with_a_tier(1000, 52.44, 84.76, date(2026, 12, 1)))
+
+    def test_the_screen_and_the_repeated_post(self):
+        x = self.cases["bot-810-a-day"]
+        words = " ".join(x["who_filled_the_order"])
+        # 45 x 0.33 = 14.85.  45 x 0.21 = 9.45.  45 x 0.20 = 9.00
+        for value in ("45 shares", "14.85", "9.45", "5.40 less", "9.00 back", "a demonstration, and not a trade that was checked"):
+            self.assertIn(value, words)
+        self.assertEqual(x["repeated_posts"], [{"post_date": "2026-12-28", "same_account": True}])
+        whole = together()
+        self.assertEqual((len(whole["cases"]), sum(whole["answers"].values()), whole["repeated_posts_that_do_not_count"]), (6, 6, 1))
+
     def test_nothing_survives(self):
         self.assertEqual({x["answer"] for x in self.cases.values()}, {NO, UNKNOWN})
 
@@ -241,11 +318,11 @@ class TheAnswer(unittest.TestCase):
 
 class Repeating(unittest.TestCase):
     def test_it_sees_what_is_different(self):
-        before = {"each.json": [1], "cases.json": {"a": 1.0}, "bets.json": [], "simple.json": []}
+        before = {"each.json": [1], "cases.json": {"a": 1.0}, "bets.json": [], "simple.json": [], "sure.json": []}
         self.assertEqual(repeat.different(before, dict(before)), [])
         self.assertEqual(repeat.different(before, before | {"cases.json": {"a": 1.1}}), ["cases.json"])
-        self.assertEqual(repeat.different({}, before), ["each.json", "cases.json", "bets.json", "simple.json"])
-        self.assertEqual(len(repeat.SAVED), 3)
+        self.assertEqual(repeat.different({}, before), ["each.json", "cases.json", "bets.json", "simple.json", "sure.json"])
+        self.assertEqual(len(repeat.SAVED), 4)
 
 
 if __name__ == "__main__":

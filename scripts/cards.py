@@ -43,9 +43,11 @@ FIELDS = {
     "evidence": "real money, simulated, or past data",
 }
 ORIGINS = {"said", "assumed", "missing"}
-HEAD = {"id", "title", "kind", "platform", "status", "post_read", "post_date", "public_history", "approved_on"}
+HEAD = {"id", "title", "kind", "platform", "status", "post_read", "post_date", "public_history", "approved_on", "repeats", "demo"}
 KEYS = {"origin", "value", "range", "unit", "where", "why", "remembered", "note"}
 WHERE = {"post", "repository"}
+REPEAT = {"post_date", "read_on", "same_account", "note"}
+DEMO = {"checked", "from", "side", "shares", "average", "cost", "bid", "ask", "note"}
 
 # Without these the arithmetic of phase 1 has no answer.
 ALWAYS = {"market", "dates", "execution", "size", "trades", "claimed_profit", "claimed_period"}
@@ -129,11 +131,35 @@ def problems(card: dict) -> list[str]:
         if limits is not None and not ordered(limits):
             found.append(f"{name}: range must be two numbers, from low to high")
 
+    found += [f"repeats: {p}" for p in repeat_problems(card)] + [f"demo: {p}" for p in demo_problems(card.get("demo"))]
     for text in strings(card):
         for what, pattern in FORBIDDEN.items():
             if pattern.search(text):
                 found.append(f"{what} in the text: {text[:60]!r}")
     return found
+
+
+def repeat_problems(card: dict) -> list[str]:
+    """A post that tells the same again. It only has its dates and if it shows the same account."""
+    found = []
+    for r in card.get("repeats", []):
+        if r.keys() - REPEAT or not {"post_date", "read_on", "same_account"} <= r.keys():
+            found.append(f"needs its date, when it was read and if it has the same account, and nothing else than {', '.join(sorted(REPEAT))}")
+        elif type(card.get("post_date")) is date and r["post_date"] <= card["post_date"]:
+            found.append("a repeated post is newer than the one of the card")
+    return found
+
+
+def demo_problems(demo: dict | None) -> list[str]:
+    """What the screen of a video shows. It explains an idea, and is never a result."""
+    if demo is None:
+        return []
+    if demo.keys() - DEMO or not DEMO - {"note"} <= demo.keys():
+        return [f"needs {', '.join(sorted(DEMO - {'note'}))}"]
+    found = [] if demo["checked"] is False else ["it is a screen, so checked must be false"]
+    if abs(demo["shares"] * demo["average"] - demo["cost"]) > 0.005 * demo["shares"]:
+        found.append("the cost is not the shares by their average price")
+    return found if demo["bid"] < demo["ask"] else [*found, "the purchase is not under the sale"]
 
 
 def ordered(limits: object) -> bool:

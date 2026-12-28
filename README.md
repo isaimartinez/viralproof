@@ -26,9 +26,11 @@ It starts with money. For a post such as "my bot earns 810 dollars a day", the q
 
 **810 and 541 are worse than not trading at all,** and always buying the favorite does not earn either. [The simple options](docs/more-traps.md).
 
+**Is buying over 90 cents a sure profit?** It is right almost always, and it needs to be. In the real trades, whoever took needed 96.92% of hits and had 97.21%, so it is not known. Whoever waited did earn, about 1 dollar for each 100. No case could confirm it. [Needed and had](docs/before-and-after.md).
+
 More: [the real book](docs/phase-3.md), [the arithmetic](docs/phase-1.md) and [the traps of each case](.claude/skills/trampas-de-backtest/SKILL.md).
 
-**Three posts link a public account, and those did earn what the posts say, or almost.** They earn much less now, and one went from 32,512 dollars of profit to a loss, three days after its post. [Month by month](docs/phase-1.5.md). So the accounts did something that the posts do not tell, or that changed.
+**Three posts link a public account, and those did earn what the posts say, or almost.** They earn much less since the change of fees of November 20, and one went from 32,512 dollars of profit to a loss, three days after its post. [Month by month](docs/phase-1.5.md). So the accounts did something that the posts do not tell, or that changed.
 
 **This is not investment advice.** It never trades. It has no keys, no wallet and no account, and it only reads public data.
 
@@ -74,6 +76,12 @@ Add up the public history of the accounts. The addresses are not in the reposito
 
 ```bash
 python3 scripts/history.py
+```
+
+See the fees and the rebates, with their dates and sources:
+
+```bash
+python3 scripts/fees.py
 ```
 
 See what is left of buying both sides at once:

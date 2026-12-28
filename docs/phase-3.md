@@ -102,6 +102,6 @@ The files of each day are downloaded by hand, because the dataset asks for an ac
 python3 scripts/repeat.py
 ```
 
-Repeated on 2026-12-27, all the seven days: the files of each day and the two results were the same. The simple options came later, and only October 5 was repeated.
+Repeated on 2026-12-27, all the seven days: the files of each day and the two results were the same. The simple options came later, and only October 5 was repeated. The sure profit too, and only October 25.
 
 `cases.py answers --save` and `bets.py answers --save` write the results again, and `report.py` the report.

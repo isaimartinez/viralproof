@@ -1,0 +1,89 @@
+# The fees and the rebates of Polymarket, by date and by market. Read on 2026-12-28.
+# scripts/fees.py reads it, and fails if a day has no row. `from` counts, and `until` does not.
+# Only crypto is here. `known_by` says if the date is announced, or only the first copy that shows it.
+
+cut = 2026-11-20T23:59:00Z  # the change of fees and of rebates
+
+[sources]
+fees = "https://docs.polymarket.com/trading/fees"
+changelog = "https://docs.polymarket.com/changelog/predictions"
+maker = "https://docs.polymarket.com/programs/maker-rebates"
+taker = "https://docs.polymarket.com/programs/taker-rebates"
+fees_may = "https://web.archive.org/web/20260510/https://docs.polymarket.com/trading/fees.md"
+fees_november = "https://web.archive.org/web/20261103/https://docs.polymarket.com/trading/fees.md"
+maker_november = "https://web.archive.org/web/20261103220858/https://docs.polymarket.com/programs/maker-rebates.md"
+taker_november = "https://web.archive.org/web/20261103220740/https://docs.polymarket.com/programs/taker-rebates.md"
+
+# Whoever takes pays shares x rate x price x (1 - price). Whoever waits pays nothing.
+# Before May 10 there is no row: the curve was another one, and the first number that was found is of that day.
+
+[[fee]]
+market = "crypto-btc-5m-15m"
+from = 2026-05-10T00:00:00Z
+until = 2026-11-20T23:59:00Z
+taker = 0.07
+maker = 0
+known_by = "copy"
+sources = ["fees_may", "fees_november"]
+note = "The changelog announces new rates on March 30, and does not say the number"
+
+[[fee]]
+market = "crypto-btc-5m-15m"
+from = 2026-11-20T23:59:00Z
+taker = 0.05
+maker = 0
+known_by = "announced"
+sources = ["changelog", "fees"]
+
+[[fee]]
+market = "crypto-other"
+from = 2026-05-10T00:00:00Z
+until = 2026-11-20T23:59:00Z
+taker = 0.07
+maker = 0
+known_by = "copy"
+sources = ["fees_may", "fees_november"]
+
+[[fee]]
+market = "crypto-other"
+from = 2026-11-20T23:59:00Z
+taker = 0.01
+maker = 0
+known_by = "announced"
+sources = ["changelog", "fees"]
+
+# Rebates are a part of the fee, for whoever waits (maker) or takes (taker).
+# `tiers` is [weighted volume in 30 days, part]. The volume of who waits is shares x p x (1 - p),
+# and the one of who takes is shares x p x (1 - p) too, which the platform writes as dollars x (1 - p).
+
+[[rebate]]
+who = "maker"
+from = 2026-05-10T00:00:00Z
+until = 2026-11-20T23:59:00Z
+tiers = [[0, 0.20]]
+known_by = "copy"
+sources = ["fees_may", "maker_november"]
+note = "A pool for each market with 20% of its fees, shared by the fee that each order brings. So each one gets 20% of the fee of whoever took its orders"
+
+[[rebate]]
+who = "maker"
+from = 2026-11-20T23:59:00Z
+tiers = [[0, 0], [200_000, 0.03], [1_000_000, 0.07], [4_000_000, 0.10], [10_000_000, 0.15]]
+known_by = "announced"
+sources = ["changelog", "maker"]
+
+[[rebate]]
+who = "taker"
+from = 2026-11-03T00:00:00Z
+until = 2026-11-20T23:59:00Z
+tiers = [[0, 0], [2_000, 0.03], [20_000, 0.08], [200_000, 0.18], [1_000_000, 0.32], [4_000_000, 0.44], [10_000_000, 0.50]]
+known_by = "copy"
+sources = ["taker_november"]
+note = "The volume also had a weight for each category, and there was a prize for each new tier. When it began was not found"
+
+[[rebate]]
+who = "taker"
+from = 2026-11-20T23:59:00Z
+tiers = [[0, 0], [200_000, 0.10], [1_000_000, 0.25], [4_000_000, 0.40], [10_000_000, 0.50], [75_000_000, 0.60]]
+known_by = "announced"
+sources = ["changelog", "taker"]

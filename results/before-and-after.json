@@ -1,0 +1,83 @@
+{
+ "2500-a-day-at-99-cents": {
+  "before": {
+   "from": "2026-04-05",
+   "to": "2026-11-20",
+   "days": 230,
+   "profit": 603049.47,
+   "a_day": 2621.95,
+   "rebates": 12779.56,
+   "other_income": 7788.81,
+   "without_rebates": 590269.91,
+   "without_rebates_a_day": 2566.39,
+   "fees": 66094.43,
+   "since_the_first_of_that_month_a_day": 920.98
+  },
+  "after": {
+   "from": "2026-11-21",
+   "to": "2026-12-27",
+   "days": 37,
+   "profit": 24373.68,
+   "a_day": 658.75,
+   "rebates": 0,
+   "other_income": -0.0,
+   "without_rebates": 24373.68,
+   "without_rebates_a_day": 658.75,
+   "fees": 266.0
+  }
+ },
+ "541-a-day-small-trades": {
+  "before": {
+   "from": "2026-10-15",
+   "to": "2026-11-20",
+   "days": 37,
+   "profit": 16791.44,
+   "a_day": 453.82,
+   "rebates": 5032.46,
+   "other_income": -0.0,
+   "without_rebates": 11758.98,
+   "without_rebates_a_day": 317.81,
+   "fees": -0.0,
+   "since_the_first_of_that_month_a_day": 679.0
+  },
+  "after": {
+   "from": "2026-11-21",
+   "to": "2026-12-27",
+   "days": 37,
+   "profit": -19009.3,
+   "a_day": -513.76,
+   "rebates": 2207.86,
+   "other_income": -0.8,
+   "without_rebates": -21217.16,
+   "without_rebates_a_day": -573.44,
+   "fees": 2393.35
+  }
+ },
+ "bot-810-a-day": {
+  "before": {
+   "from": "2025-12-03",
+   "to": "2026-11-20",
+   "days": 353,
+   "profit": 313686.16,
+   "a_day": 888.63,
+   "rebates": 28990.66,
+   "other_income": 447.87,
+   "without_rebates": 284695.5,
+   "without_rebates_a_day": 806.5,
+   "fees": -0.0,
+   "since_the_first_of_that_month_a_day": 344.1
+  },
+  "after": {
+   "from": "2026-11-21",
+   "to": "2026-12-27",
+   "days": 37,
+   "profit": 301.69,
+   "a_day": 8.15,
+   "rebates": 0,
+   "other_income": -0.0,
+   "without_rebates": 301.69,
+   "without_rebates_a_day": 8.15,
+   "fees": 0
+  }
+ }
+}
