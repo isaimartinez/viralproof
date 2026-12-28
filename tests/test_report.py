@@ -5,6 +5,7 @@ import tomllib
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -92,7 +93,7 @@ class ThePages(unittest.TestCase):
 
     def test_nobody_is_named(self):
         for name, whole in self.made.items():
-            body = re.sub(r"<style>.*?</style>", "", whole, flags=re.S)
+            body = re.sub(r"<style>.*?</style>", "", whole, flags=re.S).replace('xmlns="http://www.w3.org/2000/svg"', "")
             for what, pattern in FORBIDDEN.items():
                 self.assertIsNone(re.search(pattern, body), f"{name}: {what}")
             self.assertNotRegex(body.lower(), r"\bscam|\bfraud|0x[0-9a-f]{6}|@[a-z]")
@@ -153,6 +154,32 @@ class TheStaircase(unittest.TestCase):
         steps = next(x for x in together()["cases"] if x["id"].startswith("134"))["staircase"]["by_rate"]["0.05"]
         self.assertEqual((steps[0]["value"], steps[2]["value"], steps[3]["value"]), (134.6, None, None))
         self.assertAlmostEqual(steps[-1]["value"], 52.4447, places=4)
+
+
+class ThePicture(unittest.TestCase):
+    """The image of the README: the same staircase, and the same numbers in its words."""
+
+    def test_its_bars_are_the_ones_of_the_results(self):
+        steps = [s for s in together()["cases"][0]["staircase"]["by_rate"]["0.05"] if s["value"] is not None]
+        for mode in ("light", "dark"):
+            root = ElementTree.fromstring(files()[f"readme-{mode}.svg"])
+            bars = [float(r.get("width")) for r in root.iter("{http://www.w3.org/2000/svg}rect")]
+            self.assertEqual(len(bars), len(steps))
+            for bar, s in zip(bars, steps):
+                self.assertAlmostEqual(bar / bars[0], abs(s["value"]) / steps[0]["value"], places=2)
+            words = " ".join(t.text for t in root.iter("{http://www.w3.org/2000/svg}text"))
+            for s in steps:
+                self.assertIn(n(s["value"], 2), words)
+            self.assertIn("Not measured here: the delay and the orders that fail.", words)
+
+    def test_the_readme_shows_it_with_the_same_numbers(self):
+        body = (ROOT / "README.md").read_text(encoding="utf-8")
+        steps = together()["cases"][0]["staircase"]["by_rate"]["0.05"]
+        alt = re.search(r'<img [^>]*alt="([^"]+)"', body).group(1)
+        for value in (steps[0]["value"], -steps[1]["value"], steps[-1]["value"]):
+            self.assertIn(n(value, 2), alt)
+        for link in re.findall(r'(?:src|srcset)="([^"]+)"', body):
+            self.assertTrue((ROOT / link).exists(), link)
 
 
 class TheAnswer(unittest.TestCase):

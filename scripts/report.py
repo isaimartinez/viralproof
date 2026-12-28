@@ -447,9 +447,40 @@ def index_page(found: dict) -> str:
 <p class="small">Repeats the five cases from the files of the days, and fails if anything is different. The same numbers are in <a href="summary.json">summary.json</a>.</p>""")
 
 
+def picture(x: dict, mode: str) -> str:
+    """The staircase of a case with the rate of today, as an image for the README. GitHub picks the one of each mode."""
+    light, dark = (dict(re.findall(r"--(\w+):(#\w+)", line)) for line in STYLE.splitlines()[1:3])
+    ink = {"light": light, "dark": dark}[mode]
+    steps = x["staircase"]["by_rate"][NEW]
+    shown = [s for s in steps if s["value"] is not None]
+    left_out = [s["name"][0].lower() + s["name"][1:] for s in steps if s["value"] is None]
+    top, wide, begin = max(max(s["from"], s["to"]) for s in shown), 330, 200
+    title = f"Of {n(steps[0]['value'], 2)} dollars, {n(steps[-1]['value'], 2)} are left"
+    rows = []
+    for i, s in enumerate(shown):
+        y, total = 92 + i * 48, s["kind"] == "total"
+        a, b = sorted((s["from"], s["to"]))
+        color = ink["total"] if total else ink["up"] if s["value"] > 0 else ink["down"]
+        weight = ' font-weight="600"' if total else ""
+        rows.append(f'<text x="0" y="{y + 19}"{weight}>{html.escape(s["name"])}</text>'
+                    f'<rect x="{begin + a / top * wide:.1f}" y="{y}" width="{(b - a) / top * wide:.1f}" height="28" rx="4" fill="{color}"/>'
+                    f'<text x="640" y="{y + 19}" text-anchor="end"{weight}>{n(s["value"], 2)}</text>')
+    end = 92 + len(shown) * 48
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 {end + 34}" role="img" aria-label="{title}" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="{ink["ink"]}">
+<title>{title}</title>
+<text x="0" y="28" font-size="25" font-weight="700">{title}</text>
+<text x="0" y="56" fill="{ink["ink2"]}">{html.escape(x["staircase"]["title"])}. {RATES[NEW]}.</text>
+<line x1="{begin}" x2="{begin}" y1="80" y2="{end - 8}" stroke="{ink["line"]}"/>
+{chr(10).join(rows)}
+<text x="0" y="{end + 20}" fill="{ink["ink2"]}">Not measured here: {" and ".join(left_out)}.</text>
+</svg>
+"""
+
+
 def files() -> dict[str, str]:
     found = together()
     made = {"index.html": index_page(found), "summary.json": json.dumps(found, indent=1, ensure_ascii=False) + "\n"}
+    made |= {f"readme-{mode}.svg": picture(found["cases"][0], mode) for mode in ("light", "dark")}
     return made | {x["page"]: case_page(x, found) for x in found["cases"]}
 
 

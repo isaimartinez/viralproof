@@ -4,7 +4,14 @@ A smoke detector for posts on X that share a repository or a method to achieve s
 
 It starts with money. For a post such as "my bot earns 810 dollars a day", the question is if the strategy still earns after fees, delays and orders that only fill in part.
 
-**None of the six strategies survives.** Three do not, and three cannot be checked. Open [`report/index.html`](report/index.html) in a browser: it needs no connection, and has one page for each case.
+**None of the six strategies survives.** Three do not, and three cannot be checked. **[Read the report](https://isaimartinez.github.io/viralproof/report/)**, with one page for each case. It also opens without a connection, from [`report/index.html`](report/index.html).
+
+<a href="https://isaimartinez.github.io/viralproof/report/134-net-in-one-trade.html">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="report/readme-dark.svg">
+    <img src="report/readme-light.svg" width="720" alt="One of the six cases. The post says 134.60 dollars net in one trade. The rest of the real fee takes away 82.16, and 52.44 are left.">
+  </picture>
+</a>
 
 **What it found,** with six posts and 1,863 real markets of Bitcoin in seven days:
 
