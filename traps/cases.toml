@@ -11,6 +11,9 @@ many-versions = { state = "could not be checked", note = "The post does not say 
 dead-wallets = { state = "does not apply", note = "The answer comes from the arithmetic of the trade, and not from the account" }
 rare-loss = { state = "could not be checked", note = "It says that 11 of 66 pairs failed, and not how much they lost" }
 lucky-few = { state = "could not be checked", note = "Only one trade is shown" }
+knew-the-end = { state = "does not apply", note = "It follows a fixed rule: the two sides cost less than one dollar. No model decides" }
+less-than-nothing = { state = "could not be checked", note = "Only 8 purchases were filled in seven days. It lost with them, and that is too little to compare. docs/more-traps.md" }
+small-sample = { state = "checked", falls = true, note = "In the real book 8 purchases were filled in seven days. The post shows one trade. docs/more-traps.md" }
 
 [bot-810-a-day]
 fixed-fee = { state = "checked", falls = false, note = "The history of the account is after fees, and it got back all that it paid. docs/phase-1.5.md" }
@@ -22,6 +25,9 @@ many-versions = { state = "could not be checked", note = "The post does not say 
 dead-wallets = { state = "could not be checked", note = "Only the account of the post was looked at, and not the ones that did the same and are gone" }
 rare-loss = { state = "checked", falls = false, note = "Its account has losing days, and they are inside its average. The simulation loses every day. docs/phase-1.5.md" }
 lucky-few = { state = "checked", falls = false, note = "Without its best month, 782 of 892 a day are left. Single trades were not looked at. docs/phase-1.5.md" }
+knew-the-end = { state = "does not apply", note = "It leaves orders at every cent, by a fixed rule. No model decides" }
+less-than-nothing = { state = "checked", falls = true, note = "The simulation loses 7 dollars of each 100 that it buys, at best. Not trading loses nothing, and the favorite loses 1 to 6. docs/more-traps.md" }
+small-sample = { state = "checked", falls = false, note = "It buys in all the 1,863 markets, and loses with and without the 3 best. docs/more-traps.md" }
 
 [68-to-5249-in-11-trades]
 fixed-fee = { state = "could not be checked", note = "The post does not name its exchange, so the fee is only a range. docs/phase-1.md" }
@@ -33,6 +39,9 @@ many-versions = { state = "could not be checked", note = "The post does not say 
 dead-wallets = { state = "could not be checked", note = "Only the account of the post was looked at, and not the ones that did the same and are gone" }
 rare-loss = { state = "checked", falls = true, note = "It shows 11 wins and no loss, and the next signal takes 31 to 34% of the balance. docs/phase-1.md" }
 lucky-few = { state = "could not be checked", note = "It has only 11 trades, and all of them won" }
+knew-the-end = { state = "does not apply", note = "Its signal is a fixed rule of price and volume. No model decides, as far as the post says" }
+less-than-nothing = { state = "could not be checked", note = "It needs the prices of its three coins on its exchange, and the post does not name it" }
+small-sample = { state = "checked", falls = true, note = "It is 11 trades, and the post does not give the profit of each one" }
 
 [paper-10k-to-50k]
 fixed-fee = { state = "checked", falls = false, note = "Its code takes out the fee with 0.07, the rate of October" }
@@ -44,6 +53,9 @@ many-versions = { state = "could not be checked", note = "Its code can run sever
 dead-wallets = { state = "does not apply", note = "It shows no public account" }
 rare-loss = { state = "checked", falls = false, note = "It loses more than half of its purchases, so its losses are in the data. docs/phase-3.md" }
 lucky-few = { state = "checked", falls = true, note = "With 0.07 it earns 1,378 dollars, and loses 2,439 without its 5 best purchases of 198. With 0.05 it still earns without them. docs/phase-3.md" }
+knew-the-end = { state = "does not apply", note = "Its code was read: a formula decides, and not a language model" }
+less-than-nothing = { state = "could not be checked", note = "In the simulation it beats the two, but without the clocks that profit proves nothing. docs/more-traps.md" }
+small-sample = { state = "checked", falls = false, note = "462 purchases. Without the 3 best, a quarter of the profit is gone and it still earns. In the days with 0.07 alone, see the lucky few. docs/more-traps.md" }
 
 [541-a-day-small-trades]
 fixed-fee = { state = "checked", falls = false, note = "The history of the account is after fees: 54 dollars until the post. docs/phase-1.5.md" }
@@ -55,6 +67,9 @@ many-versions = { state = "could not be checked", note = "The post does not say 
 dead-wallets = { state = "could not be checked", note = "Only the account of the post was looked at, and not the ones that did the same and are gone" }
 rare-loss = { state = "checked", falls = false, note = "19 of its 61 days with trades did not win, and they are inside its average. The big loss after the post came with other trades, bigger and that take. docs/phase-1.5.md" }
 lucky-few = { state = "checked", falls = false, note = "Without its best month, 371 of 467 a day are left. Single trades were not looked at. docs/phase-1.5.md" }
+knew-the-end = { state = "does not apply", note = "It follows the best price, by a fixed rule. No model decides" }
+less-than-nothing = { state = "checked", falls = true, note = "The simulation loses 6 dollars of each 100 that it buys, at best. Not trading loses nothing. docs/more-traps.md" }
+small-sample = { state = "checked", falls = false, note = "It buys in all the 1,863 markets, and loses with and without the 3 best. docs/more-traps.md" }
 
 [2500-a-day-at-99-cents]
 fixed-fee = { state = "checked", falls = false, note = "The history of the account is after 66,360 dollars of fees. docs/phase-1.5.md" }
@@ -66,3 +81,6 @@ many-versions = { state = "could not be checked", note = "The post does not say 
 dead-wallets = { state = "could not be checked", note = "Only the account of the post was looked at, and not the ones that did the same and are gone" }
 rare-loss = { state = "checked", falls = true, note = "Its account does have losing days. But taking in the last 30 seconds, none of 265 simulated purchases of 1,000 dollars lost, and that still allows more losses than it can pay. docs/phase-3.md" }
 lucky-few = { state = "checked", falls = false, note = "Without its best month, 1,871 of 2,352 a day are left. In the simulation no purchase earns much. docs/phase-1.5.md" }
+knew-the-end = { state = "does not apply", note = "It buys what costs 99 cents or more, by a fixed rule. No model decides" }
+less-than-nothing = { state = "could not be checked", note = "It earns or loses less than 2 dollars of each 100, and the favorite moves much more than that by luck. docs/more-traps.md" }
+small-sample = { state = "checked", falls = false, note = "1,856 purchases in the way that earns most. Without the 3 best, 98% of the profit is left. docs/more-traps.md" }

@@ -2,9 +2,9 @@
 
     python3 scripts/repeat.py [--workers=5] [--days=2026-12-11]
 
-For each day: the quality of its markets, the five cases, and the list of purchases.
-Then it joins the days and compares with what is saved in results/. It saves nothing
-there. With all the days it takes about an hour. With `--days` it only compares those
+For each day: the quality of its markets, the five cases, the list of purchases
+and the simple options. Then it joins the days and compares with what is saved in results/. It saves nothing
+there. With all the days it takes more than an hour. With `--days` it only compares those
 days with what they gave before, and does not join them.
 """
 
@@ -16,8 +16,8 @@ from pathlib import Path
 from cases import DAYS, ROOT
 
 BOOKS = ROOT / "data" / "books"
-MADE = ("each.json", "cases.json", "bets.json")
-SAVED = {"cases.py": "phase-3.json", "bets.py": "phase-3-bets.json"}
+MADE = ("each.json", "cases.json", "bets.json", "simple.json")
+SAVED = {"cases.py": "phase-3.json", "bets.py": "phase-3-bets.json", "simple.py": "phase-3-simple.json"}
 
 
 def script(*arguments: str) -> str:
@@ -50,6 +50,7 @@ def main(arguments: list[str]) -> int:
         script("scripts/rebuild.py", str(folder / "BTC_clob.jsonl.gz"), str(folder / "markets.json"), workers)
         script("scripts/cases.py", "run", str(folder), str(rates[day]), workers)
         script("scripts/bets.py", "run", str(folder), str(rates[day]), workers)
+        script("scripts/simple.py", "run", str(folder), str(rates[day]), workers)
         bad = different(before, read(folder))
         wrong += [f"{day} {name}" for name in bad]
         print(day, f"different: {', '.join(bad)}" if bad else "the same", flush=True)

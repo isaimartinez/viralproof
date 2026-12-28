@@ -17,9 +17,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bets  # noqa: E402
 import cases  # noqa: E402
+import simple  # noqa: E402
 import simulator  # noqa: E402
 import traps  # noqa: E402
 from cases import DELAYS, answers, numbers, whole  # noqa: E402
+from report import final  # noqa: E402
 from simulator import Engine, Player, Strategy  # noqa: E402
 from tape import ASK  # noqa: E402
 from test_simulator import DOWN, T0, UP, change, market  # noqa: E402
@@ -207,6 +209,113 @@ class LuckyFew(unittest.TestCase):
         self.assertGreater(found["profit"], 0)
         self.assertLess(found["without_best_5"], 0)
         self.assertEqual(verdict(Buy, day, rate=0), UNKNOWN)
+
+
+class KnewTheEnd(unittest.TestCase):
+    """A model that remembers who won until the day 4, and after it always buys Up."""
+
+    CUTOFF, DAYS = "2026-06-04", [f"2026-06-{d:02}" for d in range(1, 9)]
+
+    def play(self, first):
+        remembers = {}
+
+        def day(d, n):
+            won = UP if n % 5 < 2 else DOWN
+            remembers["token"] = won if self.DAYS[first + d] <= self.CUTOFF else UP
+            return market(up=BIG, won=won)
+
+        return verdict(lambda: Buy(token=remembers["token"]), day)
+
+    def test_it_fails(self):
+        self.assertEqual(self.play(0), SURVIVES)
+        known = simple.knew_the_end(self.DAYS[:4], self.CUTOFF, live=False)
+        self.assertEqual(final("Passes the arithmetic", {"0.05": SURVIVES}, known), UNKNOWN)
+        # With days that it could not have read, there is nothing
+        self.assertEqual(self.play(4), LOSES)
+
+    def test_only_live_and_after_the_date_counts(self):
+        self.assertFalse(simple.knew_the_end(self.DAYS[4:], self.CUTOFF, live=True))
+        for days, cutoff, live in ((self.DAYS[4:], self.CUTOFF, False), (self.DAYS[3:], self.CUTOFF, True), (self.DAYS[4:], None, True), ([], self.CUTOFF, True)):
+            self.assertTrue(simple.knew_the_end(days, cutoff, live))
+        # The arithmetic does not depend on any day
+        self.assertEqual(final(LOSES, {"0.05": SURVIVES}, True), LOSES)
+
+
+class LessThanNothing(unittest.TestCase):
+    """Up costs 0.60 and wins 4 of 5. Buying it is easy, and the strategy also buys some of the other side."""
+
+    class Both(Strategy):
+        def begin(self, view):
+            view.later(T0 + 1000, lambda v: [v.buy(t, v.ask(t), "take", shares=s) for t, s in ((UP, 100), (DOWN, 40))])
+
+    def day(self, d, n):
+        return market(up=({0.58: 9000}, {0.60: 9000}), won=UP if n % 5 < 4 else DOWN)
+
+    def of_100(self, make):
+        found = []
+        for n in range(120):
+            tape = self.day(0, n)
+            p = Player("x", make(), 500, 0.05)
+            Engine(tape, [p]).run()
+            r = p.result(tape.won)
+            found.append((n * 720, r["cost"], r["profit"]))
+        return simple.favorite(found, 1)
+
+    def test_it_fails(self):
+        self.assertEqual(verdict(self.Both, self.day), SURVIVES)
+        mine, easy = self.of_100(self.Both), self.of_100(lambda: simple.Favorite(150))
+        self.assertEqual((easy["markets"], easy["won"]), (120, 96))
+        self.assertGreater(mine["of_100"], 0)
+        self.assertLess(mine["of_100"], easy["low"])
+        self.assertEqual(simple.compared([simple.beats(mine["of_100"], easy)]), "does not beat them")
+
+    def test_the_interval_is_of_the_same_100_dollars(self):
+        """Two days, and the same in every hour: the interval has no width, and it is the profit of 100 dollars."""
+        found = simple.favorite([(h * 3600, 50, 2) for h in range(48)], 2)
+        self.assertEqual([round(found[k], 9) for k in ("of_100", "low", "high")], [4, 4, 4])
+
+    def test_the_three_answers(self):
+        easy = {"low": 2, "high": 5}
+        self.assertEqual([simple.beats(x, easy) for x in (-1, 0, 1, 3, 6)], [False, False, False, None, True])
+        # With a favorite that loses, not trading is still better than losing less
+        self.assertFalse(simple.beats(-1, {"low": -9, "high": -5}))
+        self.assertEqual([simple.compared(x) for x in ([False] * 2, [True] * 2, [True, False], [None, True], [])], ["does not beat them", "beats them", "not known", "not known", "not known"])
+
+    def test_the_favorite(self):
+        """It buys the side that is worth more, once, and nothing if the two are the same."""
+        for up, token in ((0.60, UP), (0.42, DOWN), (0.51, None)):
+            p = Player("x", simple.Favorite(150), 0, 0.05)
+            Engine(market(up=({round(up - 0.02, 2): 9000}, {up: 9000})), [p]).run()
+            self.assertEqual([f.token for f in p.fills], [] if token is None else [token])
+
+
+class SmallSample(unittest.TestCase):
+    def profits(self, markets, winners):
+        """Buys 100 shares at 0.02, and only the first ones win."""
+        found = []
+        for n in range(markets):
+            tape = market(up=({0.01: 9000}, {0.02: 9000}), won=UP if n < winners else DOWN)
+            p = Player("x", Buy(), 0, 0)
+            Engine(tape, [p]).run()
+            found.append(p.result(tape.won)["profit"])
+        return found
+
+    def test_it_fails(self):
+        """150 purchases and 4 that win: the profit is all of 3 of them."""
+        found = simple.sample(self.profits(150, 4))
+        self.assertAlmostEqual(found["profit"], 100)
+        self.assertAlmostEqual(found["without_best_3"], -194)
+        self.assertTrue(found["small"])
+
+    def test_a_few_that_all_won(self):
+        found = simple.sample(self.profits(11, 11))
+        self.assertGreater(found["without_best_3"], 0)
+        self.assertTrue(found["small"])
+
+    def test_a_big_one_passes(self):
+        self.assertFalse(simple.sample([58.0] * 60 + [-42.0] * 60)["small"])
+        # A loss does not need its best ones to be a loss
+        self.assertFalse(simple.sample([-1.0] * 200)["small"])
 
 
 GOOD = """### one: a title

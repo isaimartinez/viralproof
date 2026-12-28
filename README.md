@@ -24,6 +24,8 @@ It starts with money. For a post such as "my bot earns 810 dollars a day", the q
 | 2,500 dollars a day at 99 cents | **Cannot be checked.** It earns if it is first in the queue, and almost nothing if it is last |
 | 68 to 5,249 dollars in 45 hours | **Cannot be checked.** Its numbers agree with each other, but it ends right before a loss, and it was not tested with real prices |
 
+**810 and 541 are worse than not trading at all,** and always buying the favorite does not earn either. [The simple options](docs/more-traps.md).
+
 More: [the real book](docs/phase-3.md), [the arithmetic](docs/phase-1.md) and [the traps of each case](.claude/skills/trampas-de-backtest/SKILL.md).
 
 **Three posts link a public account, and those did earn what the posts say, or almost.** They earn much less now, and one went from 32,512 dollars of profit to a loss, three days after its post. [Month by month](docs/phase-1.5.md). So the accounts did something that the posts do not tell, or that changed.

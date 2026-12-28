@@ -114,3 +114,33 @@ Added on 2026-12-27.
 - **How it is detected:** the interval of the days, and the profit without the 5 best purchases. `scripts/bets.py` does it. Test: `LuckyFew`.
 - **How it is fixed:** the low end of the interval has to be over zero, and the report shows what is left without the best ones.
 - **Our case:** 10,000 on paper. In three days with 0.07 it earns 1,378 dollars, and loses 2,439 without its 5 best purchases of 198.
+
+### knew-the-end: the model already knew the end
+
+Added on 2026-12-27.
+
+- **The error:** a language model decides, and the test uses days from before its knowledge ends.
+- **Why it fools:** it has read what happened. It looks as if it predicts, and it remembers. No delay and no fee shows it.
+- **How it is detected:** ask if a model decides, which one, and until when it knows. Compare that date with the first day of the test. Test: `KnewTheEnd`.
+- **How it is fixed:** the answer is "cannot be checked". Only what was tested live, after that date, counts. If the date is not known, it does not count either.
+- **Our case:** No case yet.
+
+### less-than-nothing: it earned, but less than doing nothing
+
+Added on 2026-12-27.
+
+- **The error:** showing a profit alone, without what a simple option gives with the same days.
+- **Why it fools:** if the favorite wins a lot in those days, almost anything that buys it earns. The strategy adds nothing, or takes away.
+- **How it is detected:** the same markets, fee and delay for two options: not trading, and always buying the favorite. `scripts/simple.py` does it. Test: `LessThanNothing`.
+- **How it is fixed:** next to each profit goes the one of the simple options, for each 100 dollars bought. It has to beat both.
+- **Our case:** 810 a day. At best it loses 7 dollars of each 100 that it buys, in the simulation. Not trading loses nothing, and the favorite loses 1 to 6.
+
+### small-sample: a small sample
+
+Added on 2026-12-27.
+
+- **The error:** giving a result without how many operations it comes from.
+- **Why it fools:** with a few operations, two or three decide everything. A percentage of 11 trades looks the same as one of 1,100.
+- **How it is detected:** count the operations, one for each market, and take out the 3 best. `scripts/simple.py` does it. Test: `SmallSample`.
+- **How it is fixed:** at least 100 operations, and a profit that is still a profit without the 3 best. The report always says both numbers.
+- **Our case:** 68 to 5,249. It is 11 trades with the whole balance, and it does not give the profit of each one.

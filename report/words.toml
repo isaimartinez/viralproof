@@ -2,6 +2,7 @@
 # scripts/report.py fills from results/, reference/ or the card. A test fails if there is a digit.
 
 [134-net-in-one-trade]
+short = "{left} left after the real fee"
 line = "Of the {claim} dollars, {left} are left after the real fee."
 method = "Buys Up and Down at the same time, when the two cost less than one dollar together, and gets one dollar back."
 chart = "One trade of {shares} shares of each side, in dollars"
@@ -13,8 +14,12 @@ why = [
 ]
 assumed = ["The markets are of Bitcoin of five minutes. The post is about fifteen, and there is no detailed data of those."]
 unknown = ["How much each pair that failed lost.", "The day of the trade. If it is from before the change of fee, {left_old} are left."]
+simple = "It was not compared: only {filled_all} purchases were filled in the real book, and that is too little."
+sample = "**{filled_all} purchases in all the days,** of {sent_all} orders. That is far from the one hundred that the rule asks for. The answer does not come from them, but from the arithmetic. There are not enough to take out the three best."
+dropped = ["The post says that {failed} of its {pairs} pairs failed, and not how much they lost.", "In the simulation, {sent_all} orders were sent and {filled_all} were filled."]
 
 [bot-810-a-day]
+short = "loses {pct_best} to {pct_worst}% of what it buys"
 line = "With the real book it loses {pct_best} to {pct_worst}% of what it buys, with every delay that was tried."
 method = "Leaves orders at every cent, on both sides, from the start of each market, and waits for somebody to sell."
 chart = "Profit of each day in the simulation, in dollars"
@@ -26,8 +31,12 @@ why = [
 ]
 assumed = ["Orders of {size} dollars at each cent, again every five seconds, until the last minute.", "It is tried being the first of the queue and the last.", "No rebate is counted."]
 unknown = ["Its real place in the queue.", "Ethereum and Solana."]
+simple = "**It is worse than not trading.** It loses with every way, and not trading loses nothing."
+sample = "**{operations} operations, one for each market.** The result is {sum} dollars. Without the three best it is {sum_less}, a change of {sum_change}%. It is the way that loses least."
+dropped = ["It bought something in all the {seen} markets, so it did not leave out any.", "{not_filled} of its {sent_all} orders were never filled.", "The post does not say what it leaves out."]
 
 [541-a-day-small-trades]
+short = "loses {pct_best} to {pct_worst}% of what it buys"
 line = "With the real book it loses {pct_best} to {pct_worst}% of what it buys, in the {ways} ways that were tried."
 method = "Waits on both sides with small orders near the best price, and buys again when one is filled."
 chart = "Profit of each day in the simulation, in dollars. The way that loses least: {way}"
@@ -39,8 +48,12 @@ why = [
 ]
 assumed = ["One order of {size} dollars on each side, that follows the best price.", "It is tried being the first of the queue and the last.", "No rebate is counted."]
 unknown = ["Its real place in the queue.", "Markets of fifteen minutes."]
+simple = "**It is worse than not trading.** It loses with every way, and not trading loses nothing."
+sample = "**{operations} operations, one for each market.** The result is {sum} dollars. Without the three best it is {sum_less}, a change of {sum_change}%. It is the way that loses least dollars."
+dropped = ["It bought something in all the {seen} markets, so it did not leave out any.", "{not_filled} of its {sent_all} orders were never filled. Most were changed for another price.", "The post does not say what it leaves out."]
 
 [paper-10k-to-50k]
+short = "nobody knows when each price arrived"
 line = "It earns in the simulation, but nobody knows when each price of Bitcoin arrived, and without that it proves nothing."
 method = "Looks at Bitcoin on another exchange, and buys in the market before it reacts."
 chart = "Profit of each bet, in % of the bet"
@@ -53,8 +66,12 @@ why = [
 ]
 assumed = ["Each price of Bitcoin arrives {late} ms after its time. The public files do not say it.", "The values that its code brings. The code was read, and never run."]
 unknown = ["The clocks. Without them the answer cannot be better than this one.", "How many versions were tried before this one."]
+simple = "**In the simulation it beats both, but that cannot be believed.** Its profit depends on when each price of Bitcoin arrived, and nobody knows it."
+sample = "**{operations} operations, one for each market.** The profit is {sum} dollars. Without the three best it is {sum_less}, a change of {sum_change}%."
+dropped = ["It looked at {seen} markets. In {no_order} it found no reason to buy.", "In {no_fill} it sent an order and nothing was filled: the offer was already gone.", "Of {missed} that it missed for being {decides} ms late, {missed_that_won} would have won."]
 
 [2500-a-day-at-99-cents]
+short = "depends on a queue that nobody sees"
 line = "Being the first of the queue it earns, being the last almost nothing is left, and nobody can see its place."
 method = "Buys at ninety-nine cents or more what is almost certain, near the end, and waits."
 chart = "Profit of each day in the simulation, in dollars. The way that earns most: {way}"
@@ -67,8 +84,12 @@ why = [
 ]
 assumed = ["It buys in the last sixty, thirty or ten seconds, with one hundred or one thousand dollars.", "The tiny bets under ten cents are left out, because the post does not say how it chooses them."]
 unknown = ["Its real place in the queue.", "Other coins, and markets of fifteen minutes."]
+simple = "**It is not known if it beats them.** What it earns or loses is small, and the favorite moves much more than that by luck: near the end almost nobody sells it, so it has few purchases."
+sample = "**{operations} operations, one for each market.** The profit is {sum} dollars. Without the three best it is {sum_less}, a change of {sum_change}%. It is the way that earns most, being the first of the queue."
+dropped = ["It looked at {seen} markets. In {no_order} it found nothing to buy, and in {no_fill} its orders were not filled.", "{not_filled} of its {sent_all} orders were never filled.", "The post does not say what it leaves out."]
 
 [68-to-5249-in-11-trades]
+short = "ends right before a losing trade"
 line = "Its numbers agree with each other, but it ends right before a loss, and it was not tested with real prices."
 method = "Follows a signal in the futures of three coins, with the whole balance in every trade."
 chart = "The balance, in dollars, with the most expensive costs that are possible"
@@ -80,3 +101,6 @@ why = [
 ]
 assumed = ["The fees of a regular account in the biggest exchange, because the post does not name its own."]
 unknown = ["The exchange.", "The prices of each trade in a real book. It is not Polymarket, so the simulator does not cover it."]
+simple = "It was not compared. The simple option would be to hold the same coins, and the post does not name its exchange or the prices of each trade."
+sample = "**{trades} trades.** That is far from the one hundred that the rule asks for. The post does not give the profit of each one, so the three best cannot be taken out."
+dropped = ["No data. The post does not say how many signals it saw and did not take."]

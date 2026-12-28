@@ -110,3 +110,9 @@ Ten minutes of September 16 gave 254 equal pictures of 254. The whole day gave 9
 For the 2,500, the price seemed to fall 57 cents after each purchase, and the case still earned. Only 22 of 930 orders had that number: the ones that won have no price of sale any more.
 
 **Rule:** next to each average goes how many it comes from. If it is a few of many, find out why the others are missing.
+
+### A count that joined two ways of the same thing
+
+The first text of 134.60 said 12 purchases, and they were 8: the strict way buys some of the same ones as the loose way. The state of the trap, written by hand, said 8, and the two did not agree.
+
+**Rule:** the ways of a case are never added up. Only the days are.

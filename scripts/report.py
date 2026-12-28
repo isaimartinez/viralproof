@@ -47,10 +47,12 @@ def n(value: float, digits: int = 0) -> str:
     return text[1:] if text.startswith("-") and not text.strip("-0.,") else text
 
 
-def final(arithmetic: str, book: dict[str, str] | None) -> str:
-    """One of the three answers. The arithmetic can say no alone, and never yes."""
+def final(arithmetic: str, book: dict[str, str] | None, knew_the_end: bool = False) -> str:
+    """One of the three answers. The arithmetic can say no alone, and never yes. A model that knew the end proves nothing."""
     if arithmetic == NO:
         return NO
+    if knew_the_end:
+        return UNKNOWN
     found = set((book or {}).values())
     return found.pop() if len(found) == 1 else UNKNOWN
 
@@ -150,6 +152,24 @@ def span(values: list[float], digits: int = 0) -> tuple[str, str]:
     return n(min(values), digits), n(max(values), digits)
 
 
+def simple_facts(case: str, x: dict | None, cases: dict, bets: dict) -> dict[str, str]:
+    """The numbers of the sample and of what was left out."""
+    f = {}
+    if x:
+        s, out = x["sample"], x["left_out"]
+        change = (s["without_best_3"] - s["profit"]) / abs(s["profit"]) * 100
+        f |= {"operations": n(s["operations"]), "sum": n(s["profit"]), "sum_less": n(s["without_best_3"]), "sum_change": ("+" if change > 0 else "") + n(change, 1)}
+        f |= {"seen": n(out["markets"]), "no_order": n(out["without_an_order"]), "no_fill": n(out["without_a_purchase"] - out["without_an_order"]), "sent_all": n(out["orders"]), "not_filled": n(out["orders_not_filled"])}
+    if case == "134-net-in-one-trade":
+        post = tomllib.loads((ROOT / "inputs" / f"{case}.toml").read_text(encoding="utf-8"))["post"]
+        real = [cases[r]["cases"][BOOK[case]]["something left after the fee"]["delays"]["50"] for r in RATES]
+        f |= {"pairs": n(post["closed"] + post["failed"]), "failed": n(post["failed"]), "sent_all": n(sum(y["orders"] for y in real)), "filled_all": n(sum(y["filled"] for y in real))}
+    if case == "paper-10k-to-50k":
+        missed = bets["all"][BOOK[case]][str(SLOW)]
+        f |= {"missed": n(missed["missed"]), "missed_that_won": n(missed["missed_that_won"])}
+    return f
+
+
 def facts(case: str, cases: dict, bets: dict, sums: dict, history: dict | None) -> dict[str, str]:
     """Every number that the words of a case use."""
     c = card(case)
@@ -211,7 +231,7 @@ def claim(case: str, c: dict, history: dict | None) -> str:
 
 def together() -> dict:
     """Everything that the pages show. This is summary.json."""
-    cases, bets = read("phase-3.json"), read("phase-3-bets.json")
+    cases, bets, simple = read("phase-3.json"), read("phase-3-bets.json"), read("phase-3-simple.json")
     sums = {x["id"]: x for x in read("phase-1.json")}
     history = {x["id"]: x for x in read("phase-1.5.json")}
     words = tomllib.loads(WORDS.read_text(encoding="utf-8"))
@@ -220,7 +240,8 @@ def together() -> dict:
     found = []
     for case in ORDER:
         c, w, h = card(case), words[case], history.get(case)
-        f = facts(case, cases, bets, sums[case], h)
+        easy = simple["cases"].get(BOOK.get(case))
+        f = facts(case, cases, bets, sums[case], h) | simple_facts(case, easy, cases, bets)
         say = lambda text: text.format(**f)  # noqa: B023, E731
         book = {r: cases[r]["answers"][BOOK[case]] for r in RATES} if case in BOOK else None
         claimed = float(f["claim_pct"]) if "claim_pct" in f else None
@@ -229,8 +250,9 @@ def together() -> dict:
             "page": f"{case}.html",
             "title": c["title"],
             "claim": claim(case, c, h),
-            "answer": final(sums[case]["answer"], book),
+            "answer": final(sums[case]["answer"], book, bool(states[case]["knew-the-end"].get("falls"))),
             "first_line": say(w["line"]),
+            "in_short": say(w["short"]),
             "method": w["method"],
             "answer_of_the_arithmetic": sums[case]["answer"],
             "answer_of_the_real_book": book,
@@ -238,6 +260,9 @@ def together() -> dict:
             "staircase": {"title": say(w["chart"]), "note": say(w["compare"]), "claim_line": claimed, "by_rate": stairs(case, cases, sums[case])},
             "profit_a_day_by_delay": {r: {way: {"answer": x["answer"], **{d: round(x["delays"][d]["profit_a_day"], 2) for d in map(str, DELAYS)}} for way, x in cases[r]["cases"][BOOK[case]].items()} for r in RATES} if book else None,
             "delays_that_decide_ms": list(DECIDES[BOOK[case]]) if book else None,
+            "against_doing_nothing": {"note": say(w["simple"]), "answer": easy["answer"] if easy else None, "compared_with": easy["favorite"] if easy else None, "of_each_100_dollars": {r: {"Not trading": 0.0} | {f"Always the favorite, {when}": {k: simple["favorite"][r][when][str(SLOW)][k] for k in ("of_100", "low", "high", "markets")} for when in simple["favorite"][r]} | {way: v["of_100"] for way, v in easy["by_way"][r].items()} for r in RATES} if easy else None},
+            "sample": {"note": say(w["sample"]), **(easy["sample"] | {"way": easy["way"]} if easy else {})},
+            "left_out_by_the_strategy": {"notes": [say(x) for x in w["dropped"]], **(easy["left_out"] if easy else {})},
             "public_history": {"claimed_a_day": h["claimed_a_day"], "days_until_the_post": h["until_the_post"]["days"], "a_day_until_the_post": h["history"]["a_day"], "answer": h["history"]["answer"], "days_after_the_post": h["after_the_post"]["days"], "profit_after_the_post": h["after_the_post"]["profit"]} if h else None,
             "assumed": [say(x) for x in w["assumed"]] + [f"{k.removesuffix('_pct').replace('_', ' ').capitalize()}: {v}" for k, v in sums[case]["assumed"].items()],
             "left_out_by_the_post": [f"{FIELDS_SAID[k]}{'. ' + v['note'] if 'note' in v else ''}" for k, v in c.items() if isinstance(v, dict) and v.get("origin") == "missing"],
@@ -296,7 +321,7 @@ thead th{color:var(--ink2);font-weight:500}tbody th{font-weight:500}
 nav{margin:0 0 26px;font-size:14px}
 code{background:var(--soft);padding:2px 6px;border-radius:4px;font-size:13px}
 pre{background:var(--soft);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0 0 10px}pre code{padding:0;background:none}
-@media (max-width:620px){.step{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.step .track{grid-column:1/-1;grid-row:2}
+@media (max-width:620px){.num .small{display:block}.step{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.step .track{grid-column:1/-1;grid-row:2}
 .cards thead{display:none}.cards tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.cards td,.cards th{display:block;border:0;padding:2px 0}
 .traps thead{display:none}.traps tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.traps td,.traps th{display:block;border:0;padding:2px 0}}
 @media print{main{max-width:none;padding:0}}
@@ -379,6 +404,18 @@ def delays(x: dict) -> str:
     return f'<p class="small">Profit of each day, in dollars. The delay goes on top of the one of the market. {decide} ms decide the answer.</p><div class="scroll"><table><thead><tr><th>Way</th>{head}<th>Answer of this way</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
 
 
+def against(x: dict) -> str:
+    """What it earns next to the simple options."""
+    a = x["against_doing_nothing"]
+    if not a["of_each_100_dollars"]:
+        return f"<p>{text(a['note'])}</p>"
+    by_rate = a["of_each_100_dollars"]
+    said = lambda v: f"{n(v['of_100'], 2)} <span class=\"small\">({n(v['low'], 1)} to {n(v['high'], 1)})</span>" if isinstance(v, dict) else n(v, 2)  # noqa: E731
+    rows = "".join(f'<tr><th>{html.escape(label(way))}</th>' + "".join(f'<td class="num">{said(by_rate[r][way])}</td>' for r in RATES) + "</tr>" for way in by_rate[NEW])
+    head = "".join(f'<th class="num">{RATES[r].split(",")[0]}</th>' for r in RATES)
+    return f'<p>{text(a["note"])}</p><p class="small">Profit for each 100 dollars bought, with {SLOW} ms of delay and the same fee. Between brackets, the 95% interval. The case is compared with the favorite {a["compared_with"]}.</p><div class="scroll"><table><thead><tr><th>Option</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+
+
 def days(found: dict, used: bool = True) -> str:
     rows = "".join(f'<tr><th>{d}</th><td class="num">{x["rate"] or "-"}</td><td class="num">{x["good"]} of {x["markets"]}</td><td>{"Used" if x["used"] else "Left out: the recording lost changes"}</td></tr>' for d, x in found["days"].items())
     return f'<div class="scroll"><table><thead><tr><th>Day</th><th class="num">Fee rate</th><th class="num">Good markets</th><th></th></tr></thead><tbody>{rows}</tbody></table></div>'
@@ -408,6 +445,12 @@ def case_page(x: dict, found: dict) -> str:
 {items(x["why"])}
 <h2>With each delay</h2>
 {delays(x)}
+<h2>Against doing nothing</h2>
+{against(x)}
+<h2>How big the sample is</h2>
+<p>{text(x["sample"]["note"])}</p>
+<h2>What the strategy left out</h2>
+{items(x["left_out_by_the_strategy"]["notes"])}
 {past}
 <h2>The traps, one by one</h2>
 <p>{x["traps_in_short"].replace("-", " ")}</p>
@@ -477,10 +520,34 @@ def picture(x: dict, mode: str) -> str:
 """
 
 
+def scorecard(found: dict) -> str:
+    """All the cases in one image of 1600 x 900, for a post."""
+    ink = {"page": "#191919", "ink": "#efefef", "ink2": "#a8a8a6", "line": "#3a3a39", NO: "#eb6263", UNKNOWN: "#a8a8a6", SURVIVES: "#338ced"}
+    alive = sum(x["answer"] not in (NO, UNKNOWN) for x in found["cases"])
+    title = f"{len(found['cases'])} viral money posts, tested. {alive or 'None'} survive{'s' if alive < 2 else ''}."
+    rows = []
+    for i, x in enumerate(found["cases"]):
+        y = 236 + i * 92
+        rows.append(f'<line x1="80" x2="1520" y1="{y + 30}" y2="{y + 30}" stroke="{ink["line"]}"/>'
+                    f'<text x="80" y="{y}" font-size="34" font-weight="600">{html.escape(x["claim"][0].upper() + x["claim"][1:])}</text>'
+                    f'<text x="780" y="{y}" font-size="34" font-weight="700" fill="{ink.get(x["answer"], ink[SURVIVES])}">{MARK.get(x["answer"], "✓")}</text>'
+                    f'<text x="828" y="{y}" font-size="32">{html.escape(x["in_short"])}</text>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="{title}" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" fill="{ink["ink"]}">
+<title>{title}</title>
+<rect width="1600" height="900" fill="{ink["page"]}"/>
+<text x="80" y="120" font-size="60" font-weight="700">{title}</text>
+{chr(10).join(rows)}
+<text x="80" y="800" font-size="27" fill="{ink["ink2"]}">✕ does not survive · ? cannot be checked · {COUNT[sum(x["answer_of_the_real_book"] is not None for x in found["cases"])].capitalize()} ran on {n(found["markets"])} real Bitcoin markets, with fees and delays.</text>
+<text x="80" y="846" font-size="27" fill="{ink["ink2"]}">isaimartinez.github.io/viralproof/report · Not investment advice</text>
+</svg>
+"""
+
+
 def files() -> dict[str, str]:
     found = together()
     made = {"index.html": index_page(found), "summary.json": json.dumps(found, indent=1, ensure_ascii=False) + "\n"}
     made |= {f"readme-{mode}.svg": picture(found["cases"][0], mode) for mode in ("light", "dark")}
+    made["scorecard.svg"] = scorecard(found)
     return made | {x["page"]: case_page(x, found) for x in found["cases"]}
 
 

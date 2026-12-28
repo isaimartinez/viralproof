@@ -69,7 +69,7 @@ The delays of 100 and 500 ms are in the results. They change no answer.
 - **The same command gave the same result, byte by byte,** in the day that was repeated, December 11.
 - **All the purchases of 2,500 and of paper were added up apart,** one by one, and give the same as the results in the 42 numbers compared.
 - **Two traps were new,** and are now in [the skill](../.claude/skills/trampas-de-backtest/SKILL.md): a loss that has not come yet, and a few lucky purchases. They were found after seeing the results, so they explain them and change no answer.
-- `python3 scripts/traps.py` lists the nine traps in each case, also the ones that could not be checked.
+- `python3 scripts/traps.py` lists all the traps in each case, also the ones that could not be checked. Three came later: [the simple options and the small sample](more-traps.md).
 
 ## The days
 
@@ -102,6 +102,6 @@ The files of each day are downloaded by hand, because the dataset asks for an ac
 python3 scripts/repeat.py
 ```
 
-Repeated so far: December 11, with the same result byte by byte.
+Repeated on 2026-12-27, all the seven days: the files of each day and the two results were the same. The simple options came later, and only October 5 was repeated.
 
 `cases.py answers --save` and `bets.py answers --save` write the results again, and `report.py` the report.

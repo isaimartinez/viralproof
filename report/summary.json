@@ -71,6 +71,7 @@
    "claim": "134.60 dollars net in one trade",
    "answer": "Does not survive",
    "first_line": "Of the 134.60 dollars, 52.44 are left after the real fee.",
+   "in_short": "52.44 left after the real fee",
    "method": "Buys Up and Down at the same time, when the two cost less than one dollar together, and gets one dollar back.",
    "answer_of_the_arithmetic": "Does not survive",
    "answer_of_the_real_book": {
@@ -208,6 +209,21 @@
    "delays_that_decide_ms": [
     50
    ],
+   "against_doing_nothing": {
+    "note": "It was not compared: only 8 purchases were filled in the real book, and that is too little.",
+    "answer": null,
+    "compared_with": null,
+    "of_each_100_dollars": null
+   },
+   "sample": {
+    "note": "**8 purchases in all the days,** of 12 orders. That is far from the one hundred that the rule asks for. The answer does not come from them, but from the arithmetic. There are not enough to take out the three best."
+   },
+   "left_out_by_the_strategy": {
+    "notes": [
+     "The post says that 11 of its 66 pairs failed, and not how much they lost.",
+     "In the simulation, 12 orders were sent and 8 were filled."
+    ]
+   },
    "public_history": null,
    "assumed": [
     "The markets are of Bitcoin of five minutes. The post is about fifteen, and there is no detailed data of those.",
@@ -223,7 +239,7 @@
     "How much each pair that failed lost.",
     "The day of the trade. If it is from before the change of fee, 18.54 are left."
    ],
-   "traps_in_short": "Falls in: fixed-fee. Could not be checked: always-filled, best-period, many-versions, rare-loss, lucky-few.",
+   "traps_in_short": "Falls in: fixed-fee, small-sample. Could not be checked: always-filled, best-period, many-versions, rare-loss, lucky-few, less-than-nothing.",
    "traps": [
     {
      "name": "fixed-fee",
@@ -287,6 +303,27 @@
      "state": "could not be checked",
      "falls": null,
      "note": "Only one trade is shown"
+    },
+    {
+     "name": "knew-the-end",
+     "title": "the model already knew the end",
+     "state": "does not apply",
+     "falls": null,
+     "note": "It follows a fixed rule: the two sides cost less than one dollar. No model decides"
+    },
+    {
+     "name": "less-than-nothing",
+     "title": "it earned, but less than doing nothing",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "Only 8 purchases were filled in seven days. It lost with them, and that is too little to compare. docs/more-traps.md"
+    },
+    {
+     "name": "small-sample",
+     "title": "a small sample",
+     "state": "checked",
+     "falls": true,
+     "note": "In the real book 8 purchases were filled in seven days. The post shows one trade. docs/more-traps.md"
     }
    ]
   },
@@ -297,6 +334,7 @@
    "claim": "810 dollars a day",
    "answer": "Does not survive",
    "first_line": "With the real book it loses 6 to 11% of what it buys, with every delay that was tried.",
+   "in_short": "loses 6 to 11% of what it buys",
    "method": "Leaves orders at every cent, on both sides, from the start of each market, and waits for somebody to sell.",
    "answer_of_the_arithmetic": "Cannot be checked yet",
    "answer_of_the_real_book": {
@@ -435,6 +473,67 @@
     100,
     500
    ],
+   "against_doing_nothing": {
+    "note": "**It is worse than not trading.** It loses with every way, and not trading loses nothing.",
+    "answer": "does not beat them",
+    "compared_with": "in the middle",
+    "of_each_100_dollars": {
+     "0.05": {
+      "Not trading": 0.0,
+      "Always the favorite, in the middle": {
+       "of_100": -0.74815,
+       "low": -3.87602,
+       "high": 2.38507,
+       "markets": 1017
+      },
+      "Always the favorite, 30 s before the end": {
+       "of_100": -5.2596,
+       "low": -12.27643,
+       "high": 1.2138,
+       "markets": 126
+      },
+      "best queue": -6.83732,
+      "worst queue": -10.21316
+     },
+     "0.07": {
+      "Not trading": 0.0,
+      "Always the favorite, in the middle": {
+       "of_100": -5.85884,
+       "low": -10.12246,
+       "high": -1.7959,
+       "markets": 677
+      },
+      "Always the favorite, 30 s before the end": {
+       "of_100": 2.34231,
+       "low": -4.59344,
+       "high": 8.8239,
+       "markets": 90
+      },
+      "best queue": -6.9963,
+      "worst queue": -10.77912
+     }
+    }
+   },
+   "sample": {
+    "note": "**1,863 operations, one for each market.** The result is -110,420 dollars. Without the three best it is -120,065, a change of -8.7%. It is the way that loses least.",
+    "operations": 1863,
+    "profit": -110420.4349,
+    "without_best_3": -120065.1152,
+    "small": false,
+    "way": "best queue"
+   },
+   "left_out_by_the_strategy": {
+    "notes": [
+     "It bought something in all the 1,863 markets, so it did not leave out any.",
+     "174,344 of its 711,890 orders were never filled.",
+     "The post does not say what it leaves out."
+    ],
+    "markets": 1863,
+    "without_an_order": 0,
+    "without_a_purchase": 0,
+    "orders": 711890,
+    "orders_not_filled": 174344
+   },
    "public_history": {
     "claimed_a_day": 810.0,
     "days_until_the_post": 342,
@@ -462,7 +561,7 @@
     "Its real place in the queue.",
     "Ethereum and Solana."
    ],
-   "traps_in_short": "Falls in: best-period. Could not be checked: many-versions, dead-wallets.",
+   "traps_in_short": "Falls in: best-period, less-than-nothing. Could not be checked: many-versions, dead-wallets.",
    "traps": [
     {
      "name": "fixed-fee",
@@ -526,6 +625,27 @@
      "state": "checked",
      "falls": false,
      "note": "Without its best month, 782 of 892 a day are left. Single trades were not looked at. docs/phase-1.5.md"
+    },
+    {
+     "name": "knew-the-end",
+     "title": "the model already knew the end",
+     "state": "does not apply",
+     "falls": null,
+     "note": "It leaves orders at every cent, by a fixed rule. No model decides"
+    },
+    {
+     "name": "less-than-nothing",
+     "title": "it earned, but less than doing nothing",
+     "state": "checked",
+     "falls": true,
+     "note": "The simulation loses 7 dollars of each 100 that it buys, at best. Not trading loses nothing, and the favorite loses 1 to 6. docs/more-traps.md"
+    },
+    {
+     "name": "small-sample",
+     "title": "a small sample",
+     "state": "checked",
+     "falls": false,
+     "note": "It buys in all the 1,863 markets, and loses with and without the 3 best. docs/more-traps.md"
     }
    ]
   },
@@ -536,6 +656,7 @@
    "claim": "541 dollars a day",
    "answer": "Does not survive",
    "first_line": "With the real book it loses 4 to 12% of what it buys, in the 6 ways that were tried.",
+   "in_short": "loses 4 to 12% of what it buys",
    "method": "Waits on both sides with small orders near the best price, and buys again when one is filled.",
    "answer_of_the_arithmetic": "Passes the arithmetic",
    "answer_of_the_real_book": {
@@ -746,6 +867,75 @@
     100,
     500
    ],
+   "against_doing_nothing": {
+    "note": "**It is worse than not trading.** It loses with every way, and not trading loses nothing.",
+    "answer": "does not beat them",
+    "compared_with": "in the middle",
+    "of_each_100_dollars": {
+     "0.05": {
+      "Not trading": 0.0,
+      "Always the favorite, in the middle": {
+       "of_100": -0.74815,
+       "low": -3.87602,
+       "high": 2.38507,
+       "markets": 1017
+      },
+      "Always the favorite, 30 s before the end": {
+       "of_100": -5.2596,
+       "low": -12.27643,
+       "high": 1.2138,
+       "markets": 126
+      },
+      "0 cents under, best queue": -6.25238,
+      "1 cents under, best queue": -7.31282,
+      "2 cents under, best queue": -7.26056,
+      "0 cents under, worst queue": -10.63066,
+      "1 cents under, worst queue": -9.74548,
+      "2 cents under, worst queue": -8.84382
+     },
+     "0.07": {
+      "Not trading": 0.0,
+      "Always the favorite, in the middle": {
+       "of_100": -5.85884,
+       "low": -10.12246,
+       "high": -1.7959,
+       "markets": 677
+      },
+      "Always the favorite, 30 s before the end": {
+       "of_100": 2.34231,
+       "low": -4.59344,
+       "high": 8.8239,
+       "markets": 90
+      },
+      "0 cents under, best queue": -5.81508,
+      "1 cents under, best queue": -8.31449,
+      "2 cents under, best queue": -7.89812,
+      "0 cents under, worst queue": -11.61229,
+      "1 cents under, worst queue": -10.42886,
+      "2 cents under, worst queue": -10.96127
+     }
+    }
+   },
+   "sample": {
+    "note": "**1,863 operations, one for each market.** The result is -32,719 dollars. Without the three best it is -35,166, a change of -7.5%. It is the way that loses least dollars.",
+    "operations": 1863,
+    "profit": -32719.0101,
+    "without_best_3": -35166.1889,
+    "small": false,
+    "way": "2 cents under, best queue"
+   },
+   "left_out_by_the_strategy": {
+    "notes": [
+     "It bought something in all the 1,863 markets, so it did not leave out any.",
+     "1,223,838 of its 1,402,331 orders were never filled. Most were changed for another price.",
+     "The post does not say what it leaves out."
+    ],
+    "markets": 1863,
+    "without_an_order": 0,
+    "without_a_purchase": 0,
+    "orders": 1402331,
+    "orders_not_filled": 1223838
+   },
    "public_history": {
     "claimed_a_day": 540.98,
     "days_until_the_post": 71,
@@ -771,7 +961,7 @@
     "Its real place in the queue.",
     "Markets of fifteen minutes."
    ],
-   "traps_in_short": "Falls in: best-period. Could not be checked: many-versions, dead-wallets.",
+   "traps_in_short": "Falls in: best-period, less-than-nothing. Could not be checked: many-versions, dead-wallets.",
    "traps": [
     {
      "name": "fixed-fee",
@@ -835,6 +1025,27 @@
      "state": "checked",
      "falls": false,
      "note": "Without its best month, 371 of 467 a day are left. Single trades were not looked at. docs/phase-1.5.md"
+    },
+    {
+     "name": "knew-the-end",
+     "title": "the model already knew the end",
+     "state": "does not apply",
+     "falls": null,
+     "note": "It follows the best price, by a fixed rule. No model decides"
+    },
+    {
+     "name": "less-than-nothing",
+     "title": "it earned, but less than doing nothing",
+     "state": "checked",
+     "falls": true,
+     "note": "The simulation loses 6 dollars of each 100 that it buys, at best. Not trading loses nothing. docs/more-traps.md"
+    },
+    {
+     "name": "small-sample",
+     "title": "a small sample",
+     "state": "checked",
+     "falls": false,
+     "note": "It buys in all the 1,863 markets, and loses with and without the 3 best. docs/more-traps.md"
     }
    ]
   },
@@ -845,6 +1056,7 @@
    "claim": "10,000 dollars become 50,016 on paper",
    "answer": "Cannot be checked",
    "first_line": "It earns in the simulation, but nobody knows when each price of Bitcoin arrived, and without that it proves nothing.",
+   "in_short": "nobody knows when each price arrived",
    "method": "Looks at Bitcoin on another exchange, and buys in the market before it reacts.",
    "answer_of_the_arithmetic": "Cannot be checked yet",
    "answer_of_the_real_book": {
@@ -951,6 +1163,65 @@
    "delays_that_decide_ms": [
     500
    ],
+   "against_doing_nothing": {
+    "note": "**In the simulation it beats both, but that cannot be believed.** Its profit depends on when each price of Bitcoin arrived, and nobody knows it.",
+    "answer": "beats them",
+    "compared_with": "in the middle",
+    "of_each_100_dollars": {
+     "0.05": {
+      "Not trading": 0.0,
+      "Always the favorite, in the middle": {
+       "of_100": -0.74815,
+       "low": -3.87602,
+       "high": 2.38507,
+       "markets": 1017
+      },
+      "Always the favorite, 30 s before the end": {
+       "of_100": -5.2596,
+       "low": -12.27643,
+       "high": 1.2138,
+       "markets": 126
+      },
+      "the values of its code": 92.15282
+     },
+     "0.07": {
+      "Not trading": 0.0,
+      "Always the favorite, in the middle": {
+       "of_100": -5.85884,
+       "low": -10.12246,
+       "high": -1.7959,
+       "markets": 677
+      },
+      "Always the favorite, 30 s before the end": {
+       "of_100": 2.34231,
+       "low": -4.59344,
+       "high": 8.8239,
+       "markets": 90
+      },
+      "the values of its code": 8.87483
+     }
+    }
+   },
+   "sample": {
+    "note": "**462 operations, one for each market.** The profit is 17,061 dollars. Without the three best it is 12,881, a change of -24.5%.",
+    "operations": 462,
+    "profit": 17061.1858,
+    "without_best_3": 12880.7716,
+    "small": false,
+    "way": "the values of its code"
+   },
+   "left_out_by_the_strategy": {
+    "notes": [
+     "It looked at 1,863 markets. In 1,071 it found no reason to buy.",
+     "In 330 it sent an order and nothing was filled: the offer was already gone.",
+     "Of 195 that it missed for being 500 ms late, 100 would have won."
+    ],
+    "markets": 1863,
+    "without_an_order": 1071,
+    "without_a_purchase": 1401,
+    "orders": 792,
+    "orders_not_filled": 330
+   },
    "public_history": null,
    "assumed": [
     "Each price of Bitcoin arrives 100 ms after its time. The public files do not say it.",
@@ -967,7 +1238,7 @@
     "The clocks. Without them the answer cannot be better than this one.",
     "How many versions were tried before this one."
    ],
-   "traps_in_short": "Falls in: lucky-few. Could not be checked: clocks, best-period, many-versions.",
+   "traps_in_short": "Falls in: lucky-few. Could not be checked: clocks, best-period, many-versions, less-than-nothing.",
    "traps": [
     {
      "name": "fixed-fee",
@@ -1031,6 +1302,27 @@
      "state": "checked",
      "falls": true,
      "note": "With 0.07 it earns 1,378 dollars, and loses 2,439 without its 5 best purchases of 198. With 0.05 it still earns without them. docs/phase-3.md"
+    },
+    {
+     "name": "knew-the-end",
+     "title": "the model already knew the end",
+     "state": "does not apply",
+     "falls": null,
+     "note": "Its code was read: a formula decides, and not a language model"
+    },
+    {
+     "name": "less-than-nothing",
+     "title": "it earned, but less than doing nothing",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "In the simulation it beats the two, but without the clocks that profit proves nothing. docs/more-traps.md"
+    },
+    {
+     "name": "small-sample",
+     "title": "a small sample",
+     "state": "checked",
+     "falls": false,
+     "note": "462 purchases. Without the 3 best, a quarter of the profit is gone and it still earns. In the days with 0.07 alone, see the lucky few. docs/more-traps.md"
     }
    ]
   },
@@ -1041,6 +1333,7 @@
    "claim": "2,500 dollars a day",
    "answer": "Cannot be checked",
    "first_line": "Being the first of the queue it earns, being the last almost nothing is left, and nobody can see its place.",
+   "in_short": "depends on a queue that nobody sees",
    "method": "Buys at ninety-nine cents or more what is almost certain, near the end, and waits.",
    "answer_of_the_arithmetic": "Cannot be checked yet",
    "answer_of_the_real_book": {
@@ -1468,6 +1761,99 @@
     100,
     500
    ],
+   "against_doing_nothing": {
+    "note": "**It is not known if it beats them.** What it earns or loses is small, and the favorite moves much more than that by luck: near the end almost nobody sells it, so it has few purchases.",
+    "answer": "not known",
+    "compared_with": "30 s before the end",
+    "of_each_100_dollars": {
+     "0.05": {
+      "Not trading": 0.0,
+      "Always the favorite, in the middle": {
+       "of_100": -0.74815,
+       "low": -3.87602,
+       "high": 2.38507,
+       "markets": 1017
+      },
+      "Always the favorite, 30 s before the end": {
+       "of_100": -5.2596,
+       "low": -12.27643,
+       "high": 1.2138,
+       "markets": 126
+      },
+      "60 s, 100 dollars, taking": 0.39437,
+      "60 s, 100 dollars, best queue": 0.64598,
+      "60 s, 100 dollars, worst queue": -0.15676,
+      "60 s, 1000 dollars, taking": 0.19704,
+      "60 s, 1000 dollars, best queue": 0.56522,
+      "60 s, 1000 dollars, worst queue": -0.28215,
+      "30 s, 100 dollars, taking": 1.35308,
+      "30 s, 100 dollars, best queue": 0.74194,
+      "30 s, 100 dollars, worst queue": 0.68448,
+      "30 s, 1000 dollars, taking": 1.18901,
+      "30 s, 1000 dollars, best queue": 0.70385,
+      "30 s, 1000 dollars, worst queue": 0.65916,
+      "10 s, 100 dollars, taking": 1.54677,
+      "10 s, 100 dollars, best queue": 0.73282,
+      "10 s, 100 dollars, worst queue": 0.54446,
+      "10 s, 1000 dollars, taking": 1.16672,
+      "10 s, 1000 dollars, best queue": 0.61671,
+      "10 s, 1000 dollars, worst queue": 0.514
+     },
+     "0.07": {
+      "Not trading": 0.0,
+      "Always the favorite, in the middle": {
+       "of_100": -5.85884,
+       "low": -10.12246,
+       "high": -1.7959,
+       "markets": 677
+      },
+      "Always the favorite, 30 s before the end": {
+       "of_100": 2.34231,
+       "low": -4.59344,
+       "high": 8.8239,
+       "markets": 90
+      },
+      "60 s, 100 dollars, taking": 0.4939,
+      "60 s, 100 dollars, best queue": 0.74037,
+      "60 s, 100 dollars, worst queue": -0.08235,
+      "60 s, 1000 dollars, taking": 0.6491,
+      "60 s, 1000 dollars, best queue": 0.66724,
+      "60 s, 1000 dollars, worst queue": -0.43736,
+      "30 s, 100 dollars, taking": 1.2531,
+      "30 s, 100 dollars, best queue": 0.80355,
+      "30 s, 100 dollars, worst queue": 0.94555,
+      "30 s, 1000 dollars, taking": 1.07075,
+      "30 s, 1000 dollars, best queue": 0.74251,
+      "30 s, 1000 dollars, worst queue": 0.79703,
+      "10 s, 100 dollars, taking": 0.98189,
+      "10 s, 100 dollars, best queue": 0.77456,
+      "10 s, 100 dollars, worst queue": 0.5551,
+      "10 s, 1000 dollars, taking": 0.94493,
+      "10 s, 1000 dollars, best queue": 0.66656,
+      "10 s, 1000 dollars, worst queue": 0.5551
+     }
+    }
+   },
+   "sample": {
+    "note": "**1,856 operations, one for each market.** The profit is 8,706 dollars. Without the three best it is 8,569, a change of -1.6%. It is the way that earns most, being the first of the queue.",
+    "operations": 1856,
+    "profit": 8705.6088,
+    "without_best_3": 8569.2836,
+    "small": false,
+    "way": "60 s, 1000 dollars, best queue"
+   },
+   "left_out_by_the_strategy": {
+    "notes": [
+     "It looked at 1,863 markets. In 3 it found nothing to buy, and in 4 its orders were not filled.",
+     "2,216 of its 4,569 orders were never filled.",
+     "The post does not say what it leaves out."
+    ],
+    "markets": 1863,
+    "without_an_order": 3,
+    "without_a_purchase": 7,
+    "orders": 4569,
+    "orders_not_filled": 2216
+   },
    "public_history": {
     "claimed_a_day": 2500.0,
     "days_until_the_post": 266,
@@ -1498,7 +1884,7 @@
     "Its real place in the queue.",
     "Other coins, and markets of fifteen minutes."
    ],
-   "traps_in_short": "Falls in: best-period, rare-loss. Could not be checked: always-filled, many-versions, dead-wallets.",
+   "traps_in_short": "Falls in: best-period, rare-loss. Could not be checked: always-filled, many-versions, dead-wallets, less-than-nothing.",
    "traps": [
     {
      "name": "fixed-fee",
@@ -1562,6 +1948,27 @@
      "state": "checked",
      "falls": false,
      "note": "Without its best month, 1,871 of 2,352 a day are left. In the simulation no purchase earns much. docs/phase-1.5.md"
+    },
+    {
+     "name": "knew-the-end",
+     "title": "the model already knew the end",
+     "state": "does not apply",
+     "falls": null,
+     "note": "It buys what costs 99 cents or more, by a fixed rule. No model decides"
+    },
+    {
+     "name": "less-than-nothing",
+     "title": "it earned, but less than doing nothing",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "It earns or loses less than 2 dollars of each 100, and the favorite moves much more than that by luck. docs/more-traps.md"
+    },
+    {
+     "name": "small-sample",
+     "title": "a small sample",
+     "state": "checked",
+     "falls": false,
+     "note": "1,856 purchases in the way that earns most. Without the 3 best, 98% of the profit is left. docs/more-traps.md"
     }
    ]
   },
@@ -1572,6 +1979,7 @@
    "claim": "68.30 dollars become 5,249.71",
    "answer": "Cannot be checked",
    "first_line": "Its numbers agree with each other, but it ends right before a loss, and it was not tested with real prices.",
+   "in_short": "ends right before a losing trade",
    "method": "Follows a signal in the futures of three coins, with the whole balance in every trade.",
    "answer_of_the_arithmetic": "Passes the arithmetic",
    "answer_of_the_real_book": null,
@@ -1619,6 +2027,20 @@
    },
    "profit_a_day_by_delay": null,
    "delays_that_decide_ms": null,
+   "against_doing_nothing": {
+    "note": "It was not compared. The simple option would be to hold the same coins, and the post does not name its exchange or the prices of each trade.",
+    "answer": null,
+    "compared_with": null,
+    "of_each_100_dollars": null
+   },
+   "sample": {
+    "note": "**11 trades.** That is far from the one hundred that the rule asks for. The post does not give the profit of each one, so the three best cannot be taken out."
+   },
+   "left_out_by_the_strategy": {
+    "notes": [
+     "No data. The post does not say how many signals it saw and did not take."
+    ]
+   },
    "public_history": null,
    "assumed": [
     "The fees of a regular account in the biggest exchange, because the post does not name its own.",
@@ -1636,7 +2058,7 @@
     "The exchange.",
     "The prices of each trade in a real book. It is not Polymarket, so the simulator does not cover it."
    ],
-   "traps_in_short": "Falls in: rare-loss. Could not be checked: fixed-fee, always-maker, clocks, always-filled, best-period, many-versions, dead-wallets, lucky-few.",
+   "traps_in_short": "Falls in: rare-loss, small-sample. Could not be checked: fixed-fee, always-maker, clocks, always-filled, best-period, many-versions, dead-wallets, lucky-few, less-than-nothing.",
    "traps": [
     {
      "name": "fixed-fee",
@@ -1700,6 +2122,27 @@
      "state": "could not be checked",
      "falls": null,
      "note": "It has only 11 trades, and all of them won"
+    },
+    {
+     "name": "knew-the-end",
+     "title": "the model already knew the end",
+     "state": "does not apply",
+     "falls": null,
+     "note": "Its signal is a fixed rule of price and volume. No model decides, as far as the post says"
+    },
+    {
+     "name": "less-than-nothing",
+     "title": "it earned, but less than doing nothing",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "It needs the prices of its three coins on its exchange, and the post does not name it"
+    },
+    {
+     "name": "small-sample",
+     "title": "a small sample",
+     "state": "checked",
+     "falls": true,
+     "note": "It is 11 trades, and the post does not give the profit of each one"
     }
    ]
   }

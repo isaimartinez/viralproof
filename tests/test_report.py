@@ -74,7 +74,7 @@ class ThePages(unittest.TestCase):
             self.assertEqual([t["name"] for t in x["traps"]], list(known))
             for t in x["traps"]:
                 self.assertIn(t["title"][1:], body)
-            for part in ("What is left, step by step", "With each delay", "What was assumed", "What the post leaves out", "What could not be checked", "The days"):
+            for part in ("What is left, step by step", "With each delay", "Against doing nothing", "How big the sample is", "What the strategy left out", "What was assumed", "What the post leaves out", "What could not be checked", "The days"):
                 self.assertIn(f"<h2>{part}</h2>", body)
             self.assertIn(x["page"], self.pages["index.html"])
 
@@ -97,6 +97,10 @@ class ThePages(unittest.TestCase):
             for what, pattern in FORBIDDEN.items():
                 self.assertIsNone(re.search(pattern, body), f"{name}: {what}")
             self.assertNotRegex(body.lower(), r"\bscam|\bfraud|0x[0-9a-f]{6}|@[a-z]")
+
+
+def states_of(x):
+    return {t["name"]: t["state"] for t in x["traps"]}
 
 
 class TheWordsAreStillTrue(unittest.TestCase):
@@ -138,6 +142,30 @@ class TheWordsAreStillTrue(unittest.TestCase):
         first, last = (ways[f"2 cents under, {q}"]["delays"]["500"] for q in ("best queue", "worst queue"))
         self.assertLess(last["cost"], first["cost"])
         self.assertLess(last["profit"] / last["cost"], first["profit"] / first["cost"])
+
+    def test_the_new_traps_agree_with_the_results(self):
+        found = report.read("phase-3-simple.json")["cases"]
+        for case, x in self.cases.items():
+            states = {t["name"]: t for t in x["traps"]}
+            if case not in BOOK or BOOK[case] not in found:
+                continue
+            easy = found[BOOK[case]]
+            self.assertEqual(states["small-sample"]["falls"], easy["sample"]["small"], case)
+            self.assertEqual(states["less-than-nothing"]["falls"] is True, easy["answer"] == "does not beat them", case)
+        # It beats both, but without its clocks that is not an answer
+        self.assertEqual(states_of(self.cases["paper-10k-to-50k"])["less-than-nothing"], "could not be checked")
+        self.assertIn("**8 purchases in all the days,** of 12 orders", self.cases["134-net-in-one-trade"]["sample"]["note"])
+
+    def test_the_favorite_does_not_earn(self):
+        for rate in report.read("phase-3-simple.json")["favorite"].values():
+            for when in rate.values():
+                self.assertTrue(all(x["low"] < 0 for x in when.values()))
+
+    def test_it_is_the_same_as_the_cases(self):
+        """Two scripts that buy the same have to give the same total."""
+        for name, x in report.read("phase-3-simple.json")["cases"].items():
+            total = sum(self.book[r]["cases"][name][x["way"]]["delays"]["500"]["profit"] for r in RATES)
+            self.assertAlmostEqual(x["sample"]["profit"], total, delta=0.05)
 
     def test_nothing_survives(self):
         self.assertEqual({x["answer"] for x in self.cases.values()}, {NO, UNKNOWN})
@@ -182,6 +210,18 @@ class ThePicture(unittest.TestCase):
             self.assertTrue((ROOT / link).exists(), link)
 
 
+class TheScorecard(unittest.TestCase):
+    def test_it_has_every_case(self):
+        found = together()
+        root = ElementTree.fromstring(files()["scorecard.svg"])
+        words = " ".join(t.text for t in root.iter("{http://www.w3.org/2000/svg}text"))
+        self.assertIn("6 viral money posts, tested. None survives.", words)
+        for x in found["cases"]:
+            self.assertIn(x["in_short"], words)
+            self.assertIn(x["claim"][1:], words)
+        self.assertEqual((words.count("✕"), words.count("?")), (found["answers"][NO] + 1, found["answers"][UNKNOWN] + 1))
+
+
 class TheAnswer(unittest.TestCase):
     def test_the_arithmetic_can_only_say_no(self):
         self.assertEqual(final(NO, {"a": UNKNOWN}), NO)
@@ -201,10 +241,11 @@ class TheAnswer(unittest.TestCase):
 
 class Repeating(unittest.TestCase):
     def test_it_sees_what_is_different(self):
-        before = {"each.json": [1], "cases.json": {"a": 1.0}, "bets.json": []}
+        before = {"each.json": [1], "cases.json": {"a": 1.0}, "bets.json": [], "simple.json": []}
         self.assertEqual(repeat.different(before, dict(before)), [])
         self.assertEqual(repeat.different(before, before | {"cases.json": {"a": 1.1}}), ["cases.json"])
-        self.assertEqual(repeat.different({}, before), list(repeat.MADE))
+        self.assertEqual(repeat.different({}, before), ["each.json", "cases.json", "bets.json", "simple.json"])
+        self.assertEqual(len(repeat.SAVED), 3)
 
 
 if __name__ == "__main__":

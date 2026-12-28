@@ -134,3 +134,11 @@ The owner asked for the claim, minus the fee, the delay and the orders that are 
 ## 32. The report has no scripts
 
 It opens without a connection, in any browser, and the same results always give the same files. A test compares them.
+
+## 33. Three more traps, after knowing the answers
+
+The owner asked for them: a model that already knew the end, a profit smaller than doing nothing, and a small sample. [Their rule](more-traps-rule.md) was written before calculating, but after the answers of phase 3. So they can take away and never give: no "no" becomes a "yes". The first one is in the code that decides the answer. The others explain.
+
+## 34. The simple options are compared by each 100 dollars
+
+The cases buy from 700 dollars to 1.7 million, so the total would only say who buys more. The favorite is bought in the middle of the market, or 30 seconds before the end for the case that buys near the end. Both are shown for all. An operation is one market, because all that is bought in it is decided by the same result.

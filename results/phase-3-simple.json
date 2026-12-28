@@ -1,0 +1,438 @@
+{
+ "favorite": {
+  "0.07": {
+   "in the middle": {
+    "0": {
+     "markets": 705,
+     "won": 552,
+     "cost": 68878.482,
+     "profit": -4090.0812,
+     "of_100": -5.93811,
+     "low": -10.14974,
+     "high": -2.00879
+    },
+    "100": {
+     "markets": 701,
+     "won": 549,
+     "cost": 68249.8904,
+     "profit": -4157.2107,
+     "of_100": -6.09116,
+     "low": -10.35031,
+     "high": -2.13694
+    },
+    "500": {
+     "markets": 677,
+     "won": 531,
+     "cost": 66067.5996,
+     "profit": -3870.7935,
+     "of_100": -5.85884,
+     "low": -10.12246,
+     "high": -1.7959
+    }
+   },
+   "30 s before the end": {
+    "0": {
+     "markets": 107,
+     "won": 101,
+     "cost": 10044.3017,
+     "profit": 360.4143,
+     "of_100": 3.58825,
+     "low": -2.07335,
+     "high": 8.77775
+    },
+    "100": {
+     "markets": 102,
+     "won": 96,
+     "cost": 9753.1841,
+     "profit": 273.1056,
+     "of_100": 2.80017,
+     "low": -3.18226,
+     "high": 8.28069
+    },
+    "500": {
+     "markets": 90,
+     "won": 85,
+     "cost": 8263.5003,
+     "profit": 193.5564,
+     "of_100": 2.34231,
+     "low": -4.59344,
+     "high": 8.8239
+    }
+   }
+  },
+  "0.05": {
+   "in the middle": {
+    "0": {
+     "markets": 1053,
+     "won": 845,
+     "cost": 102854.591,
+     "profit": -1177.4926,
+     "of_100": -1.14481,
+     "low": -4.39483,
+     "high": 2.06034
+    },
+    "100": {
+     "markets": 1051,
+     "won": 844,
+     "cost": 101868.7772,
+     "profit": -882.7339,
+     "of_100": -0.86654,
+     "low": -4.02815,
+     "high": 2.29149
+    },
+    "500": {
+     "markets": 1017,
+     "won": 822,
+     "cost": 98582.071,
+     "profit": -737.5451,
+     "of_100": -0.74815,
+     "low": -3.87602,
+     "high": 2.38507
+    }
+   },
+   "30 s before the end": {
+    "0": {
+     "markets": 145,
+     "won": 125,
+     "cost": 12961.5426,
+     "profit": -445.38,
+     "of_100": -3.43617,
+     "low": -9.53288,
+     "high": 2.30465
+    },
+    "100": {
+     "markets": 138,
+     "won": 119,
+     "cost": 12791.3923,
+     "profit": -448.7474,
+     "of_100": -3.5082,
+     "low": -9.73274,
+     "high": 2.33598
+    },
+    "500": {
+     "markets": 126,
+     "won": 108,
+     "cost": 11573.4342,
+     "profit": -608.7158,
+     "of_100": -5.2596,
+     "low": -12.27643,
+     "high": 1.2138
+    }
+   }
+  }
+ },
+ "cases": {
+  "810 a day": {
+   "favorite": "in the middle",
+   "by_way": {
+    "0.07": {
+     "best queue": {
+      "of_100": -6.9963,
+      "beats": false
+     },
+     "worst queue": {
+      "of_100": -10.77912,
+      "beats": false
+     }
+    },
+    "0.05": {
+     "best queue": {
+      "of_100": -6.83732,
+      "beats": false
+     },
+     "worst queue": {
+      "of_100": -10.21316,
+      "beats": false
+     }
+    }
+   },
+   "answer": "does not beat them",
+   "way": "best queue",
+   "sample": {
+    "operations": 1863,
+    "profit": -110420.4349,
+    "without_best_3": -120065.1152,
+    "small": false
+   },
+   "left_out": {
+    "markets": 1863,
+    "without_an_order": 0,
+    "without_a_purchase": 0,
+    "orders": 711890,
+    "orders_not_filled": 174344
+   }
+  },
+  "541 a day": {
+   "favorite": "in the middle",
+   "by_way": {
+    "0.07": {
+     "0 cents under, best queue": {
+      "of_100": -5.81508,
+      "beats": false
+     },
+     "1 cents under, best queue": {
+      "of_100": -8.31449,
+      "beats": false
+     },
+     "2 cents under, best queue": {
+      "of_100": -7.89812,
+      "beats": false
+     },
+     "0 cents under, worst queue": {
+      "of_100": -11.61229,
+      "beats": false
+     },
+     "1 cents under, worst queue": {
+      "of_100": -10.42886,
+      "beats": false
+     },
+     "2 cents under, worst queue": {
+      "of_100": -10.96127,
+      "beats": false
+     }
+    },
+    "0.05": {
+     "0 cents under, best queue": {
+      "of_100": -6.25238,
+      "beats": false
+     },
+     "1 cents under, best queue": {
+      "of_100": -7.31282,
+      "beats": false
+     },
+     "2 cents under, best queue": {
+      "of_100": -7.26056,
+      "beats": false
+     },
+     "0 cents under, worst queue": {
+      "of_100": -10.63066,
+      "beats": false
+     },
+     "1 cents under, worst queue": {
+      "of_100": -9.74548,
+      "beats": false
+     },
+     "2 cents under, worst queue": {
+      "of_100": -8.84382,
+      "beats": false
+     }
+    }
+   },
+   "answer": "does not beat them",
+   "way": "2 cents under, best queue",
+   "sample": {
+    "operations": 1863,
+    "profit": -32719.0101,
+    "without_best_3": -35166.1889,
+    "small": false
+   },
+   "left_out": {
+    "markets": 1863,
+    "without_an_order": 0,
+    "without_a_purchase": 0,
+    "orders": 1402331,
+    "orders_not_filled": 1223838
+   }
+  },
+  "10,000 on paper": {
+   "favorite": "in the middle",
+   "by_way": {
+    "0.07": {
+     "the values of its code": {
+      "of_100": 8.87483,
+      "beats": true
+     }
+    },
+    "0.05": {
+     "the values of its code": {
+      "of_100": 92.15282,
+      "beats": true
+     }
+    }
+   },
+   "answer": "beats them",
+   "way": "the values of its code",
+   "sample": {
+    "operations": 462,
+    "profit": 17061.1858,
+    "without_best_3": 12880.7716,
+    "small": false
+   },
+   "left_out": {
+    "markets": 1863,
+    "without_an_order": 1071,
+    "without_a_purchase": 1401,
+    "orders": 792,
+    "orders_not_filled": 330
+   }
+  },
+  "2,500 at 99 cents": {
+   "favorite": "30 s before the end",
+   "by_way": {
+    "0.07": {
+     "60 s, 100 dollars, taking": {
+      "of_100": 0.4939,
+      "beats": null
+     },
+     "60 s, 100 dollars, best queue": {
+      "of_100": 0.74037,
+      "beats": null
+     },
+     "60 s, 100 dollars, worst queue": {
+      "of_100": -0.08235,
+      "beats": false
+     },
+     "60 s, 1000 dollars, taking": {
+      "of_100": 0.6491,
+      "beats": null
+     },
+     "60 s, 1000 dollars, best queue": {
+      "of_100": 0.66724,
+      "beats": null
+     },
+     "60 s, 1000 dollars, worst queue": {
+      "of_100": -0.43736,
+      "beats": false
+     },
+     "30 s, 100 dollars, taking": {
+      "of_100": 1.2531,
+      "beats": null
+     },
+     "30 s, 100 dollars, best queue": {
+      "of_100": 0.80355,
+      "beats": null
+     },
+     "30 s, 100 dollars, worst queue": {
+      "of_100": 0.94555,
+      "beats": null
+     },
+     "30 s, 1000 dollars, taking": {
+      "of_100": 1.07075,
+      "beats": null
+     },
+     "30 s, 1000 dollars, best queue": {
+      "of_100": 0.74251,
+      "beats": null
+     },
+     "30 s, 1000 dollars, worst queue": {
+      "of_100": 0.79703,
+      "beats": null
+     },
+     "10 s, 100 dollars, taking": {
+      "of_100": 0.98189,
+      "beats": null
+     },
+     "10 s, 100 dollars, best queue": {
+      "of_100": 0.77456,
+      "beats": null
+     },
+     "10 s, 100 dollars, worst queue": {
+      "of_100": 0.5551,
+      "beats": null
+     },
+     "10 s, 1000 dollars, taking": {
+      "of_100": 0.94493,
+      "beats": null
+     },
+     "10 s, 1000 dollars, best queue": {
+      "of_100": 0.66656,
+      "beats": null
+     },
+     "10 s, 1000 dollars, worst queue": {
+      "of_100": 0.5551,
+      "beats": null
+     }
+    },
+    "0.05": {
+     "60 s, 100 dollars, taking": {
+      "of_100": 0.39437,
+      "beats": null
+     },
+     "60 s, 100 dollars, best queue": {
+      "of_100": 0.64598,
+      "beats": null
+     },
+     "60 s, 100 dollars, worst queue": {
+      "of_100": -0.15676,
+      "beats": false
+     },
+     "60 s, 1000 dollars, taking": {
+      "of_100": 0.19704,
+      "beats": null
+     },
+     "60 s, 1000 dollars, best queue": {
+      "of_100": 0.56522,
+      "beats": null
+     },
+     "60 s, 1000 dollars, worst queue": {
+      "of_100": -0.28215,
+      "beats": false
+     },
+     "30 s, 100 dollars, taking": {
+      "of_100": 1.35308,
+      "beats": true
+     },
+     "30 s, 100 dollars, best queue": {
+      "of_100": 0.74194,
+      "beats": null
+     },
+     "30 s, 100 dollars, worst queue": {
+      "of_100": 0.68448,
+      "beats": null
+     },
+     "30 s, 1000 dollars, taking": {
+      "of_100": 1.18901,
+      "beats": null
+     },
+     "30 s, 1000 dollars, best queue": {
+      "of_100": 0.70385,
+      "beats": null
+     },
+     "30 s, 1000 dollars, worst queue": {
+      "of_100": 0.65916,
+      "beats": null
+     },
+     "10 s, 100 dollars, taking": {
+      "of_100": 1.54677,
+      "beats": true
+     },
+     "10 s, 100 dollars, best queue": {
+      "of_100": 0.73282,
+      "beats": null
+     },
+     "10 s, 100 dollars, worst queue": {
+      "of_100": 0.54446,
+      "beats": null
+     },
+     "10 s, 1000 dollars, taking": {
+      "of_100": 1.16672,
+      "beats": null
+     },
+     "10 s, 1000 dollars, best queue": {
+      "of_100": 0.61671,
+      "beats": null
+     },
+     "10 s, 1000 dollars, worst queue": {
+      "of_100": 0.514,
+      "beats": null
+     }
+    }
+   },
+   "answer": "not known",
+   "way": "60 s, 1000 dollars, best queue",
+   "sample": {
+    "operations": 1856,
+    "profit": 8705.6088,
+    "without_best_3": 8569.2836,
+    "small": false
+   },
+   "left_out": {
+    "markets": 1863,
+    "without_an_order": 3,
+    "without_a_purchase": 7,
+    "orders": 4569,
+    "orders_not_filled": 2216
+   }
+  }
+ }
+}
