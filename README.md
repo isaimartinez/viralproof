@@ -4,7 +4,9 @@ A smoke detector for posts on X that share a repository or a method to achieve s
 
 It starts with money. For a post such as "my bot earns 810 dollars a day", the question is if the strategy still earns after fees, delays and orders that only fill in part.
 
-**What it found so far,** with six posts and 1,863 real markets of Bitcoin in seven days:
+**None of the six strategies survives.** Three do not, and three cannot be checked. Open [`report/index.html`](report/index.html) in a browser: it needs no connection, and has one page for each case.
+
+**What it found,** with six posts and 1,863 real markets of Bitcoin in seven days:
 
 | The post says | Answer |
 | --- | --- |
@@ -13,9 +15,9 @@ It starts with money. For a post such as "my bot earns 810 dollars a day", the q
 | 541 dollars a day | **Does not survive.** The method loses 4 to 12% of what it buys |
 | 10,000 to 50,016 on paper | **Cannot be checked.** Nobody knows when each price arrived |
 | 2,500 dollars a day at 99 cents | **Cannot be checked.** It earns if it is first in the queue, and almost nothing if it is last |
-| 68 to 5,249 dollars in 45 hours | **Not tested with a book.** Its numbers agree with each other, but it ends right before a loss, and the post does not name its exchange |
+| 68 to 5,249 dollars in 45 hours | **Cannot be checked.** Its numbers agree with each other, but it ends right before a loss, and it was not tested with real prices |
 
-**None of the five that ran with the real book survives.** [The real book](docs/phase-3.md), [the arithmetic](docs/phase-1.md) and [the traps of each case](.claude/skills/trampas-de-backtest/SKILL.md).
+More: [the real book](docs/phase-3.md), [the arithmetic](docs/phase-1.md) and [the traps of each case](.claude/skills/trampas-de-backtest/SKILL.md).
 
 **Three posts link a public account, and those did earn what the posts say, or almost.** They earn much less now, and one went from 32,512 dollars of profit to a loss, three days after its post. [Month by month](docs/phase-1.5.md). So the accounts did something that the posts do not tell, or that changed.
 
@@ -71,10 +73,16 @@ See what is left of buying both sides at once:
 python3 scripts/pair.py 3430 0.43 0.53
 ```
 
-Run the five cases with one day of the real book. Its file is downloaded by hand: [how](docs/phase-3.md#how-to-repeat-it):
+Repeat the five cases from the files of the seven days, and fail if anything is different. The files are downloaded by hand: [how](docs/phase-3.md#how-to-repeat-it):
 
 ```bash
-python3 scripts/cases.py run data/books/2026-12-11 0.05
+python3 scripts/repeat.py
+```
+
+Write the report again:
+
+```bash
+python3 scripts/report.py
 ```
 
 List the backtest traps of each case:
@@ -98,6 +106,7 @@ python3 -m unittest discover -s tests
 | `inputs/` | The numbers and the ranges that each calculation uses, with why |
 | `results/` | What came out |
 | `traps/` | The state of each backtest trap in each case |
+| `report/` | The report, `summary.json` with the same numbers, and its words |
 | `reference/` | The fees, each one with its date |
 | `scripts/` | The checks |
 | `tests/` | The tests, with no network |

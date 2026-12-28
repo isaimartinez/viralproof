@@ -1,0 +1,1707 @@
+{
+ "warning": "This is not investment advice. It judges the method that a post tells, and not who wrote it.",
+ "answers": {
+  "Does not survive": 3,
+  "Survives in the simulation": 0,
+  "Cannot be checked": 3,
+  "Only works if you are faster": 0
+ },
+ "markets": 1863,
+ "days": {
+  "2026-09-15": {
+   "rate": null,
+   "used": false,
+   "good": 0,
+   "markets": 288
+  },
+  "2026-09-16": {
+   "rate": null,
+   "used": false,
+   "good": 0,
+   "markets": 288
+  },
+  "2026-10-05": {
+   "rate": 0.07,
+   "used": true,
+   "good": 214,
+   "markets": 288
+  },
+  "2026-10-25": {
+   "rate": 0.07,
+   "used": true,
+   "good": 268,
+   "markets": 288
+  },
+  "2026-11-14": {
+   "rate": 0.07,
+   "used": true,
+   "good": 257,
+   "markets": 288
+  },
+  "2026-11-26": {
+   "rate": 0.05,
+   "used": true,
+   "good": 285,
+   "markets": 288
+  },
+  "2026-12-01": {
+   "rate": 0.05,
+   "used": true,
+   "good": 284,
+   "markets": 288
+  },
+  "2026-12-06": {
+   "rate": 0.05,
+   "used": true,
+   "good": 280,
+   "markets": 288
+  },
+  "2026-12-11": {
+   "rate": 0.05,
+   "used": true,
+   "good": 275,
+   "markets": 288
+  }
+ },
+ "cases": [
+  {
+   "id": "134-net-in-one-trade",
+   "page": "134-net-in-one-trade.html",
+   "title": "134.60 dollars net in one trade",
+   "claim": "134.60 dollars net in one trade",
+   "answer": "Does not survive",
+   "first_line": "Of the 134.60 dollars, 52.44 are left after the real fee.",
+   "method": "Buys Up and Down at the same time, when the two cost less than one dollar together, and gets one dollar back.",
+   "answer_of_the_arithmetic": "Does not survive",
+   "answer_of_the_real_book": {
+    "0.05": "Cannot be checked",
+    "0.07": "Cannot be checked"
+   },
+   "why": [
+    "**The fee is 84.76 dollars, and not the 2.60 of the post.** It is shares x rate x price x (one minus price), for each side.",
+    "**The chance almost never appears.** In 7 days, Up plus Down cost less than one dollar 58 times, and all together they lasted 0.016 seconds.",
+    "**In the real book it sent 6 orders with this rate, and 4 were filled.** It lost 231 dollars. That is too little to answer, so the delay and the orders that fail are not measured."
+   ],
+   "staircase": {
+    "title": "One trade of 3,430 shares of each side, in dollars",
+    "note": "The size is the same as in the post, so the claim can be compared.",
+    "claim_line": null,
+    "by_rate": {
+     "0.05": [
+      {
+       "name": "The post says",
+       "value": 134.6,
+       "kind": "total",
+       "from": 0.0,
+       "to": 134.6
+      },
+      {
+       "name": "The rest of the real fee",
+       "value": -82.15530000000001,
+       "kind": "change",
+       "from": 134.6,
+       "to": 52.44469999999998
+      },
+      {
+       "name": "The delay",
+       "value": null,
+       "kind": "change",
+       "from": 52.44469999999998,
+       "to": 52.44469999999998
+      },
+      {
+       "name": "The orders that fail",
+       "value": null,
+       "kind": "change",
+       "from": 52.44469999999998,
+       "to": 52.44469999999998
+      },
+      {
+       "name": "What is left",
+       "value": 52.4447,
+       "kind": "total",
+       "from": 0.0,
+       "to": 52.4447
+      }
+     ],
+     "0.07": [
+      {
+       "name": "The post says",
+       "value": 134.6,
+       "kind": "total",
+       "from": 0.0,
+       "to": 134.6
+      },
+      {
+       "name": "The rest of the real fee",
+       "value": -116.0574,
+       "kind": "change",
+       "from": 134.6,
+       "to": 18.542599999999993
+      },
+      {
+       "name": "The delay",
+       "value": null,
+       "kind": "change",
+       "from": 18.542599999999993,
+       "to": 18.542599999999993
+      },
+      {
+       "name": "The orders that fail",
+       "value": null,
+       "kind": "change",
+       "from": 18.542599999999993,
+       "to": 18.542599999999993
+      },
+      {
+       "name": "What is left",
+       "value": 18.5426,
+       "kind": "total",
+       "from": 0.0,
+       "to": 18.5426
+      }
+     ]
+    }
+   },
+   "profit_a_day_by_delay": {
+    "0.05": {
+     "0.96 or less": {
+      "answer": "Cannot be checked",
+      "0": 0.0,
+      "50": 0.0,
+      "100": 0.0,
+      "250": 0.0,
+      "500": 0.0,
+      "1000": 0.0
+     },
+     "something left after the fee": {
+      "answer": "Cannot be checked",
+      "0": -56.15,
+      "50": -57.79,
+      "100": -58.25,
+      "250": -57.64,
+      "500": -59.75,
+      "1000": -51.45
+     }
+    },
+    "0.07": {
+     "0.96 or less": {
+      "answer": "Cannot be checked",
+      "0": -309.41,
+      "50": -319.74,
+      "100": -329.33,
+      "250": -58.06,
+      "500": -67.88,
+      "1000": -165.0
+     },
+     "something left after the fee": {
+      "answer": "Cannot be checked",
+      "0": -309.41,
+      "50": -319.74,
+      "100": -329.33,
+      "250": -58.06,
+      "500": -67.88,
+      "1000": -165.0
+     }
+    }
+   },
+   "delays_that_decide_ms": [
+    50
+   ],
+   "public_history": null,
+   "assumed": [
+    "The markets are of Bitcoin of five minutes. The post is about fifteen, and there is no detailed data of those.",
+    "Rate: 0.05 to 0.07. The log does not say its day. 0.05 since 2026-11-20, and 0.07 before"
+   ],
+   "left_out_by_the_post": [
+    "Dates. Its log has the time, 01:01:50, and not the day or the time zone. The rate depends on the day",
+    "Fill rate",
+    "Capital. This trade alone needs 3,292.80 USD",
+    "Rebates"
+   ],
+   "not_checked": [
+    "How much each pair that failed lost.",
+    "The day of the trade. If it is from before the change of fee, 18.54 are left."
+   ],
+   "traps_in_short": "Falls in: fixed-fee. Could not be checked: always-filled, best-period, many-versions, rare-loss, lucky-few.",
+   "traps": [
+    {
+     "name": "fixed-fee",
+     "title": "a fixed fee, and not the one of the market",
+     "state": "checked",
+     "falls": true,
+     "note": "It says 2.60 of fee, and it is 84.76. 52.44 dollars are left, and not 134.60. docs/case-134-net.md"
+    },
+    {
+     "name": "always-maker",
+     "title": "a limit order that is always taken as one that waits",
+     "state": "does not apply",
+     "falls": null,
+     "note": "Its orders take, and it says so"
+    },
+    {
+     "name": "clocks",
+     "title": "clocks that do not agree",
+     "state": "does not apply",
+     "falls": null,
+     "note": "It uses one source, the book of the market"
+    },
+    {
+     "name": "always-filled",
+     "title": "orders that always fill",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "Only 4 orders were filled with each rate in 1,863 markets. It says that 11 of 66 pairs failed, and not how much they lost. docs/phase-3.md"
+    },
+    {
+     "name": "best-period",
+     "title": "only the best period",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "Its log has no day, and only one trade is shown"
+    },
+    {
+     "name": "many-versions",
+     "title": "many versions, and only the winner is shown",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "The post does not say how many versions were tried"
+    },
+    {
+     "name": "dead-wallets",
+     "title": "wallets that are already gone",
+     "state": "does not apply",
+     "falls": null,
+     "note": "The answer comes from the arithmetic of the trade, and not from the account"
+    },
+    {
+     "name": "rare-loss",
+     "title": "a loss that has not come yet",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "It says that 11 of 66 pairs failed, and not how much they lost"
+    },
+    {
+     "name": "lucky-few",
+     "title": "a few lucky purchases make all the profit",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "Only one trade is shown"
+    }
+   ]
+  },
+  {
+   "id": "bot-810-a-day",
+   "page": "bot-810-a-day.html",
+   "title": "The bot that earns 810 dollars a day",
+   "claim": "810 dollars a day",
+   "answer": "Does not survive",
+   "first_line": "With the real book it loses 6 to 11% of what it buys, with every delay that was tried.",
+   "method": "Leaves orders at every cent, on both sides, from the start of each market, and waits for somebody to sell.",
+   "answer_of_the_arithmetic": "Cannot be checked yet",
+   "answer_of_the_real_book": {
+    "0.05": "Does not survive",
+    "0.07": "Does not survive"
+   },
+   "why": [
+    "**Whoever sells to it knows more.** One second after a purchase, the price is already 1.1 to 1.4 cents lower, and it does not come back.",
+    "**The fee and the delay are not the reason.** It loses before them.",
+    "**It does not agree with the public account,** which earned 892 dollars a day until the post, and 185 after it. So the account did something that the post does not tell, or that changed."
+   ],
+   "staircase": {
+    "title": "Profit of each day in the simulation, in dollars",
+    "note": "**The chart does not begin at the 810 of the post.** That is of three coins, and it does not say how much it has waiting. Subtracting from it would be inventing a number.",
+    "claim_line": null,
+    "by_rate": {
+     "0.05": [
+      {
+       "name": "In the best place, with no fee and no extra delay",
+       "value": -15787.315507500001,
+       "kind": "total",
+       "from": 0.0,
+       "to": -15787.315507500001
+      },
+      {
+       "name": "The fee",
+       "value": -202.6735125,
+       "kind": "change",
+       "from": -15787.315507500001,
+       "to": -15989.98902
+      },
+      {
+       "name": "500 ms of delay",
+       "value": -736.6092299999982,
+       "kind": "change",
+       "from": -15989.98902,
+       "to": -16726.59825
+      },
+      {
+       "name": "Being the last of the queue, with fewer orders filled",
+       "value": -3275.0240200000007,
+       "kind": "change",
+       "from": -16726.59825,
+       "to": -20001.62227
+      },
+      {
+       "name": "What is left",
+       "value": -20001.62227,
+       "kind": "total",
+       "from": 0.0,
+       "to": -20001.62227
+      }
+     ],
+     "0.07": [
+      {
+       "name": "In the best place, with no fee and no extra delay",
+       "value": -13757.38783004516,
+       "kind": "total",
+       "from": 0.0,
+       "to": -13757.38783004516
+      },
+      {
+       "name": "The fee",
+       "value": -188.94778995483935,
+       "kind": "change",
+       "from": -13757.38783004516,
+       "to": -13946.33562
+      },
+      {
+       "name": "500 ms of delay",
+       "value": -558.3442831998836,
+       "kind": "change",
+       "from": -13946.33562,
+       "to": -14504.679903199883
+      },
+      {
+       "name": "Being the last of the queue, with fewer orders filled",
+       "value": -3306.352902543078,
+       "kind": "change",
+       "from": -14504.679903199883,
+       "to": -17811.03280574296
+      },
+      {
+       "name": "What is left",
+       "value": -17811.03280574296,
+       "kind": "total",
+       "from": 0.0,
+       "to": -17811.03280574296
+      }
+     ]
+    }
+   },
+   "profit_a_day_by_delay": {
+    "0.05": {
+     "best queue": {
+      "answer": "Does not survive",
+      "0": -15989.99,
+      "50": -16125.98,
+      "100": -16175.59,
+      "250": -16358.75,
+      "500": -16726.6,
+      "1000": -17023.74
+     },
+     "worst queue": {
+      "answer": "Does not survive",
+      "0": -19707.75,
+      "50": -19768.44,
+      "100": -19842.04,
+      "250": -19914.15,
+      "500": -20001.62,
+      "1000": -19960.24
+     }
+    },
+    "0.07": {
+     "best queue": {
+      "answer": "Does not survive",
+      "0": -13946.34,
+      "50": -13988.32,
+      "100": -14051.52,
+      "250": -14238.27,
+      "500": -14504.68,
+      "1000": -14536.19
+     },
+     "worst queue": {
+      "answer": "Does not survive",
+      "0": -17654.42,
+      "50": -17666.24,
+      "100": -17708.69,
+      "250": -17770.92,
+      "500": -17811.03,
+      "1000": -17637.77
+     }
+    }
+   },
+   "delays_that_decide_ms": [
+    100,
+    500
+   ],
+   "public_history": {
+    "claimed_a_day": 810.0,
+    "days_until_the_post": 342,
+    "a_day_until_the_post": 892.09,
+    "answer": "The history backs the claim",
+    "days_after_the_post": 48,
+    "profit_after_the_post": 8893.21
+   },
+   "assumed": [
+    "Orders of 3 dollars at each cent, again every five seconds, until the last minute.",
+    "It is tried being the first of the queue and the last.",
+    "No rebate is counted."
+   ],
+   "left_out_by_the_post": [
+    "Dates. It does not say which days the 810 comes from. The post is older than the change of fees of 2026-11-20",
+    "Trades",
+    "Win rate",
+    "Delay",
+    "Fill rate",
+    "Capital. With orders at 99 prices and on two sides, it is not small",
+    "Claimed after fees",
+    "Rebates"
+   ],
+   "not_checked": [
+    "Its real place in the queue.",
+    "Ethereum and Solana."
+   ],
+   "traps_in_short": "Falls in: best-period. Could not be checked: many-versions, dead-wallets.",
+   "traps": [
+    {
+     "name": "fixed-fee",
+     "title": "a fixed fee, and not the one of the market",
+     "state": "checked",
+     "falls": false,
+     "note": "The history of the account is after fees, and it got back all that it paid. docs/phase-1.5.md"
+    },
+    {
+     "name": "always-maker",
+     "title": "a limit order that is always taken as one that waits",
+     "state": "checked",
+     "falls": false,
+     "note": "Its orders were looked at when they arrive. The ones that cross pay, and it is about 0.1% of what it buys. docs/phase-3.md"
+    },
+    {
+     "name": "clocks",
+     "title": "clocks that do not agree",
+     "state": "does not apply",
+     "falls": null,
+     "note": "It uses one source, the book of the market"
+    },
+    {
+     "name": "always-filled",
+     "title": "orders that always fill",
+     "state": "checked",
+     "falls": false,
+     "note": "Its orders are only filled by real trades, being first and last in the queue. It loses with both. docs/phase-3.md"
+    },
+    {
+     "name": "best-period",
+     "title": "only the best period",
+     "state": "checked",
+     "falls": true,
+     "note": "892 a day in 342 days is true, and 185 a day in the 48 days after the post. docs/phase-1.5.md"
+    },
+    {
+     "name": "many-versions",
+     "title": "many versions, and only the winner is shown",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "The post does not say how many versions were tried"
+    },
+    {
+     "name": "dead-wallets",
+     "title": "wallets that are already gone",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "Only the account of the post was looked at, and not the ones that did the same and are gone"
+    },
+    {
+     "name": "rare-loss",
+     "title": "a loss that has not come yet",
+     "state": "checked",
+     "falls": false,
+     "note": "Its account has losing days, and they are inside its average. The simulation loses every day. docs/phase-1.5.md"
+    },
+    {
+     "name": "lucky-few",
+     "title": "a few lucky purchases make all the profit",
+     "state": "checked",
+     "falls": false,
+     "note": "Without its best month, 782 of 892 a day are left. Single trades were not looked at. docs/phase-1.5.md"
+    }
+   ]
+  },
+  {
+   "id": "541-a-day-small-trades",
+   "page": "541-a-day-small-trades.html",
+   "title": "541 dollars a day with trades of 2.80",
+   "claim": "541 dollars a day",
+   "answer": "Does not survive",
+   "first_line": "With the real book it loses 4 to 12% of what it buys, in the 6 ways that were tried.",
+   "method": "Waits on both sides with small orders near the best price, and buys again when one is filled.",
+   "answer_of_the_arithmetic": "Passes the arithmetic",
+   "answer_of_the_real_book": {
+    "0.05": "Does not survive",
+    "0.07": "Does not survive"
+   },
+   "why": [
+    "**Whoever sells to it knows more.** One second after a purchase, the price is already 0.5 to 2.5 cents lower.",
+    "**The fee and the delay are not the reason.** It loses before them.",
+    "**The public account earned 522 dollars a day until the post,** and lost 35,402 in the 3 days after it, with other trades: bigger, and that take. So that loss does not test the method."
+   ],
+   "staircase": {
+    "title": "Profit of each day in the simulation, in dollars. The way that loses least: 2 cents under the best price",
+    "note": "**The chart does not begin at the 541 of the post.** That also has markets of fifteen minutes, and the post does not say how much it has waiting. Subtracting from it would be inventing a number. The last of the queue loses less only because it buys less.",
+    "claim_line": null,
+    "by_rate": {
+     "0.05": [
+      {
+       "name": "In the best place, with no fee and no extra delay",
+       "value": -3477.5455150405014,
+       "kind": "total",
+       "from": 0.0,
+       "to": -3477.5455150405014
+      },
+      {
+       "name": "The fee",
+       "value": -57.26518495949912,
+       "kind": "change",
+       "from": -3477.5455150405014,
+       "to": -3534.8107000000005
+      },
+      {
+       "name": "500 ms of delay",
+       "value": -1483.6816464506642,
+       "kind": "change",
+       "from": -3534.8107000000005,
+       "to": -5018.492346450665
+      },
+      {
+       "name": "Being the last of the queue, with fewer orders filled",
+       "value": 1002.8132017907592,
+       "kind": "change",
+       "from": -5018.492346450665,
+       "to": -4015.6791446599054
+      },
+      {
+       "name": "What is left",
+       "value": -4015.6791446599054,
+       "kind": "total",
+       "from": 0.0,
+       "to": -4015.6791446599054
+      }
+     ],
+     "0.07": [
+      {
+       "name": "In the best place, with no fee and no extra delay",
+       "value": -3147.590646666667,
+       "kind": "total",
+       "from": 0.0,
+       "to": -3147.590646666667
+      },
+      {
+       "name": "The fee",
+       "value": -39.66305333333334,
+       "kind": "change",
+       "from": -3147.590646666667,
+       "to": -3187.2537
+      },
+      {
+       "name": "500 ms of delay",
+       "value": -1027.7601900000009,
+       "kind": "change",
+       "from": -3187.2537,
+       "to": -4215.013890000001
+      },
+      {
+       "name": "Being the last of the queue, with fewer orders filled",
+       "value": 311.52600000000075,
+       "kind": "change",
+       "from": -4215.013890000001,
+       "to": -3903.4878900000003
+      },
+      {
+       "name": "What is left",
+       "value": -3903.4878900000003,
+       "kind": "total",
+       "from": 0.0,
+       "to": -3903.4878900000003
+      }
+     ]
+    }
+   },
+   "profit_a_day_by_delay": {
+    "0.05": {
+     "0 cents under, best queue": {
+      "answer": "Does not survive",
+      "0": -21310.11,
+      "50": -16734.96,
+      "100": -15882.02,
+      "250": -15561.72,
+      "500": -15693.53,
+      "1000": -15544.62
+     },
+     "1 cents under, best queue": {
+      "answer": "Does not survive",
+      "0": -8194.85,
+      "50": -6680.83,
+      "100": -6713.91,
+      "250": -7527.34,
+      "500": -8116.13,
+      "1000": -9244.05
+     },
+     "2 cents under, best queue": {
+      "answer": "Does not survive",
+      "0": -3534.81,
+      "50": -3032.58,
+      "100": -3505.75,
+      "250": -4196.89,
+      "500": -5018.49,
+      "1000": -6095.57
+     },
+     "0 cents under, worst queue": {
+      "answer": "Does not survive",
+      "0": -11505.16,
+      "50": -10208.17,
+      "100": -10376.65,
+      "250": -11782.77,
+      "500": -12932.77,
+      "1000": -14106.14
+     },
+     "1 cents under, worst queue": {
+      "answer": "Does not survive",
+      "0": -4877.36,
+      "50": -4373.18,
+      "100": -4992.69,
+      "250": -5892.22,
+      "500": -6943.48,
+      "1000": -8571.51
+     },
+     "2 cents under, worst queue": {
+      "answer": "Does not survive",
+      "0": -2629.98,
+      "50": -2254.64,
+      "100": -2573.75,
+      "250": -3051.43,
+      "500": -4015.68,
+      "1000": -5507.45
+     }
+    },
+    "0.07": {
+     "0 cents under, best queue": {
+      "answer": "Does not survive",
+      "0": -18420.83,
+      "50": -13928.07,
+      "100": -12814.68,
+      "250": -12985.74,
+      "500": -13011.25,
+      "1000": -13530.11
+     },
+     "1 cents under, best queue": {
+      "answer": "Does not survive",
+      "0": -6554.58,
+      "50": -5803.92,
+      "100": -5755.59,
+      "250": -6366.23,
+      "500": -7369.65,
+      "1000": -8459.98
+     },
+     "2 cents under, best queue": {
+      "answer": "Does not survive",
+      "0": -3187.25,
+      "50": -2932.58,
+      "100": -3185.11,
+      "250": -3534.07,
+      "500": -4215.01,
+      "1000": -5515.68
+     },
+     "0 cents under, worst queue": {
+      "answer": "Does not survive",
+      "0": -7701.12,
+      "50": -7655.85,
+      "100": -8015.06,
+      "250": -9714.38,
+      "500": -11462.39,
+      "1000": -12431.25
+     },
+     "1 cents under, worst queue": {
+      "answer": "Does not survive",
+      "0": -3819.6,
+      "50": -3710.82,
+      "100": -3900.87,
+      "250": -4734.4,
+      "500": -5798.08,
+      "1000": -7530.11
+     },
+     "2 cents under, worst queue": {
+      "answer": "Does not survive",
+      "0": -2502.44,
+      "50": -2312.55,
+      "100": -2344.28,
+      "250": -2906.57,
+      "500": -3903.49,
+      "1000": -4952.86
+     }
+    }
+   },
+   "delays_that_decide_ms": [
+    100,
+    500
+   ],
+   "public_history": {
+    "claimed_a_day": 540.98,
+    "days_until_the_post": 71,
+    "a_day_until_the_post": 521.89,
+    "answer": "The history backs the claim",
+    "days_after_the_post": 3,
+    "profit_after_the_post": -35402.2
+   },
+   "assumed": [
+    "One order of 2.80 dollars on each side, that follows the best price.",
+    "It is tried being the first of the queue and the last.",
+    "No rebate is counted.",
+    "Average price: 0.4 to 0.6. It buys both sides, and the two add up to about 1. The post does not give it"
+   ],
+   "left_out_by_the_post": [
+    "Exit. It has a few open positions, but it does not say if it ever sells",
+    "Price. It only says that the shares under 0.40 lost 391,000 and the rest won 417,000",
+    "Delay",
+    "Fill rate",
+    "Capital"
+   ],
+   "not_checked": [
+    "Its real place in the queue.",
+    "Markets of fifteen minutes."
+   ],
+   "traps_in_short": "Falls in: best-period. Could not be checked: many-versions, dead-wallets.",
+   "traps": [
+    {
+     "name": "fixed-fee",
+     "title": "a fixed fee, and not the one of the market",
+     "state": "checked",
+     "falls": false,
+     "note": "The history of the account is after fees: 54 dollars until the post. docs/phase-1.5.md"
+    },
+    {
+     "name": "always-maker",
+     "title": "a limit order that is always taken as one that waits",
+     "state": "checked",
+     "falls": false,
+     "note": "54 dollars of fees in 61 days, so almost all its orders waited"
+    },
+    {
+     "name": "clocks",
+     "title": "clocks that do not agree",
+     "state": "does not apply",
+     "falls": null,
+     "note": "It uses one source, the book of the market"
+    },
+    {
+     "name": "always-filled",
+     "title": "orders that always fill",
+     "state": "checked",
+     "falls": false,
+     "note": "Its orders are only filled by real trades, being first and last in the queue. It loses with both. docs/phase-3.md"
+    },
+    {
+     "name": "best-period",
+     "title": "only the best period",
+     "state": "checked",
+     "falls": true,
+     "note": "It counts 61 days with trades of 71, and it lost 35,402 in the 3 days after the post. docs/phase-1.5.md"
+    },
+    {
+     "name": "many-versions",
+     "title": "many versions, and only the winner is shown",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "The post does not say how many versions were tried"
+    },
+    {
+     "name": "dead-wallets",
+     "title": "wallets that are already gone",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "Only the account of the post was looked at, and not the ones that did the same and are gone"
+    },
+    {
+     "name": "rare-loss",
+     "title": "a loss that has not come yet",
+     "state": "checked",
+     "falls": false,
+     "note": "19 of its 61 days with trades did not win, and they are inside its average. The big loss after the post came with other trades, bigger and that take. docs/phase-1.5.md"
+    },
+    {
+     "name": "lucky-few",
+     "title": "a few lucky purchases make all the profit",
+     "state": "checked",
+     "falls": false,
+     "note": "Without its best month, 371 of 467 a day are left. Single trades were not looked at. docs/phase-1.5.md"
+    }
+   ]
+  },
+  {
+   "id": "paper-10k-to-50k",
+   "page": "paper-10k-to-50k.html",
+   "title": "10,000 became 50,016 on paper, and then it used real money",
+   "claim": "10,000 dollars become 50,016 on paper",
+   "answer": "Cannot be checked",
+   "first_line": "It earns in the simulation, but nobody knows when each price of Bitcoin arrived, and without that it proves nothing.",
+   "method": "Looks at Bitcoin on another exchange, and buys in the market before it reacts.",
+   "answer_of_the_arithmetic": "Cannot be checked yet",
+   "answer_of_the_real_book": {
+    "0.05": "Cannot be checked",
+    "0.07": "Cannot be checked"
+   },
+   "why": [
+    "**The two groups of days do not look alike.** With 500 ms of delay it earns 92.2% of each bet with the new fee, and 8.9% with the old one. We do not know why, and it is too much to be believed.",
+    "**With the old fee it is a few lucky purchases.** It earns 1,378 dollars, and loses 2,439 without the five best of 198.",
+    "**The simulator fills more than reality:** 70% with 250 ms and 58% with 500. With real money the post says 54%.",
+    "**The ones that were missed won more:** 51% of them, and 45% of the ones that were filled."
+   ],
+   "staircase": {
+    "title": "Profit of each bet, in % of the bet",
+    "note": "The post needs 9.9% in each bet to go from 10,000 to 50,016 dollars. It is the line of the chart.",
+    "claim_line": 9.9,
+    "by_rate": {
+     "0.05": [
+      {
+       "name": "With no fee and no extra delay",
+       "value": 102.3483233926094,
+       "kind": "total",
+       "from": 0.0,
+       "to": 102.3483233926094
+      },
+      {
+       "name": "The fee",
+       "value": -3.562781609032258,
+       "kind": "change",
+       "from": 102.3483233926094,
+       "to": 98.78554178357714
+      },
+      {
+       "name": "500 ms of delay, and the offers that are gone by then",
+       "value": -6.632718165067928,
+       "kind": "change",
+       "from": 98.78554178357714,
+       "to": 92.15282361850922
+      },
+      {
+       "name": "What is left",
+       "value": 92.15282361850922,
+       "kind": "total",
+       "from": 0.0,
+       "to": 92.15282361850922
+      }
+     ],
+     "0.07": [
+      {
+       "name": "With no fee and no extra delay",
+       "value": 33.178613086651936,
+       "kind": "total",
+       "from": 0.0,
+       "to": 33.178613086651936
+      },
+      {
+       "name": "The fee",
+       "value": -4.4345152968865165,
+       "kind": "change",
+       "from": 33.178613086651936,
+       "to": 28.74409778976542
+      },
+      {
+       "name": "500 ms of delay, and the offers that are gone by then",
+       "value": -19.869268763094205,
+       "kind": "change",
+       "from": 28.74409778976542,
+       "to": 8.874829026671215
+      },
+      {
+       "name": "What is left",
+       "value": 8.874829026671211,
+       "kind": "total",
+       "from": 0.0,
+       "to": 8.874829026671211
+      }
+     ]
+    }
+   },
+   "profit_a_day_by_delay": {
+    "0.05": {
+     "the values of its code": {
+      "answer": "Cannot be checked",
+      "0": 6859.0,
+      "50": 6280.48,
+      "100": 5854.34,
+      "250": 5200.77,
+      "500": 3920.74,
+      "1000": 2154.33
+     }
+    },
+    "0.07": {
+     "the values of its code": {
+      "answer": "Cannot be checked",
+      "0": 1926.76,
+      "50": 1805.17,
+      "100": 1532.96,
+      "250": 1347.75,
+      "500": 459.42,
+      "1000": -89.0
+     }
+    }
+   },
+   "delays_that_decide_ms": [
+    500
+   ],
+   "public_history": null,
+   "assumed": [
+    "Each price of Bitcoin arrives 100 ms after its time. The public files do not say it.",
+    "The values that its code brings. The code was read, and never run.",
+    "Price: 0.3 to 0.7. It buys when the market has not made up its mind. The code has no limit of price",
+    "Rate: 0.05 to 0.07. 0.07 in October, when it was on paper, and 0.05 since 2026-11-20"
+   ],
+   "left_out_by_the_post": [
+    "Price. Depends on the moment. The code pays up to 0.02 more than the price that it saw",
+    "Trades",
+    "Win rate"
+   ],
+   "not_checked": [
+    "The clocks. Without them the answer cannot be better than this one.",
+    "How many versions were tried before this one."
+   ],
+   "traps_in_short": "Falls in: lucky-few. Could not be checked: clocks, best-period, many-versions.",
+   "traps": [
+    {
+     "name": "fixed-fee",
+     "title": "a fixed fee, and not the one of the market",
+     "state": "checked",
+     "falls": false,
+     "note": "Its code takes out the fee with 0.07, the rate of October"
+    },
+    {
+     "name": "always-maker",
+     "title": "a limit order that is always taken as one that waits",
+     "state": "checked",
+     "falls": false,
+     "note": "Its limit orders take, and its code charges them"
+    },
+    {
+     "name": "clocks",
+     "title": "clocks that do not agree",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "The public files of Binance do not say when anybody received them. docs/phase-3-rule.md"
+    },
+    {
+     "name": "always-filled",
+     "title": "orders that always fill",
+     "state": "checked",
+     "falls": false,
+     "note": "The post itself says that 54% was filled with real money. The simulator fills 70% with 250 ms and 58% with 500, and the missed ones win more, 51% against 45%. docs/phase-3.md"
+    },
+    {
+     "name": "best-period",
+     "title": "only the best period",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "It shows less than two weeks, without the exact days"
+    },
+    {
+     "name": "many-versions",
+     "title": "many versions, and only the winner is shown",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "Its code can run several versions at once, and the post does not say if it did"
+    },
+    {
+     "name": "dead-wallets",
+     "title": "wallets that are already gone",
+     "state": "does not apply",
+     "falls": null,
+     "note": "It shows no public account"
+    },
+    {
+     "name": "rare-loss",
+     "title": "a loss that has not come yet",
+     "state": "checked",
+     "falls": false,
+     "note": "It loses more than half of its purchases, so its losses are in the data. docs/phase-3.md"
+    },
+    {
+     "name": "lucky-few",
+     "title": "a few lucky purchases make all the profit",
+     "state": "checked",
+     "falls": true,
+     "note": "With 0.07 it earns 1,378 dollars, and loses 2,439 without its 5 best purchases of 198. With 0.05 it still earns without them. docs/phase-3.md"
+    }
+   ]
+  },
+  {
+   "id": "2500-a-day-at-99-cents",
+   "page": "2500-a-day-at-99-cents.html",
+   "title": "2,500 dollars a day buying at 99 cents",
+   "claim": "2,500 dollars a day",
+   "answer": "Cannot be checked",
+   "first_line": "Being the first of the queue it earns, being the last almost nothing is left, and nobody can see its place.",
+   "method": "Buys at ninety-nine cents or more what is almost certain, near the end, and waits.",
+   "answer_of_the_arithmetic": "Cannot be checked yet",
+   "answer_of_the_real_book": {
+    "0.05": "Cannot be checked",
+    "0.07": "Cannot be checked"
+   },
+   "why": [
+    "**The place in the queue decides everything.** First, it earns 57 to 1,273 dollars a day. Last, -152 to 82.",
+    "**Its losses are few and big.** In the last sixty seconds, being first, 3 of 1,856 purchases lost.",
+    "**Taking, without waiting, is not known either.** In the last thirty seconds, 0 of 265 purchases lost, and that still allows 1.12% of losses in the long run. It stops earning at 1.07%.",
+    "**The public account earned 2,352 dollars a day until the post.**"
+   ],
+   "staircase": {
+    "title": "Profit of each day in the simulation, in dollars. The way that earns most: last 60 seconds, 1000 dollars",
+    "note": "**The chart does not begin at the 2,500 of the post.** That includes other coins. No way of the simulation gets to it: the most is 1,273 a day.",
+    "claim_line": null,
+    "by_rate": {
+     "0.05": [
+      {
+       "name": "In the best place, with no fee and no extra delay",
+       "value": 1233.77470999954,
+       "kind": "total",
+       "from": 0.0,
+       "to": 1233.77470999954
+      },
+      {
+       "name": "The fee",
+       "value": -0.11352999953986558,
+       "kind": "change",
+       "from": 1233.77470999954,
+       "to": 1233.66118
+      },
+      {
+       "name": "500 ms of delay",
+       "value": -6.58119247332661,
+       "kind": "change",
+       "from": 1233.66118,
+       "to": 1227.0799875266734
+      },
+      {
+       "name": "Being the last of the queue, with fewer orders filled",
+       "value": -1338.021782077029,
+       "kind": "change",
+       "from": 1227.0799875266734,
+       "to": -110.94179455035555
+      },
+      {
+       "name": "What is left",
+       "value": -110.9417945503555,
+       "kind": "total",
+       "from": 0.0,
+       "to": -110.9417945503555
+      }
+     ],
+     "0.07": [
+      {
+       "name": "In the best place, with no fee and no extra delay",
+       "value": 1272.88043,
+       "kind": "total",
+       "from": 0.0,
+       "to": 1272.88043
+      },
+      {
+       "name": "The fee",
+       "value": -0.0,
+       "kind": "change",
+       "from": 1272.88043,
+       "to": 1272.88043
+      },
+      {
+       "name": "500 ms of delay",
+       "value": -7.114493333333257,
+       "kind": "change",
+       "from": 1272.88043,
+       "to": 1265.7659366666667
+      },
+      {
+       "name": "Being the last of the queue, with fewer orders filled",
+       "value": -1381.381,
+       "kind": "change",
+       "from": 1265.7659366666667,
+       "to": -115.61506333333341
+      },
+      {
+       "name": "What is left",
+       "value": -115.61506333333334,
+       "kind": "total",
+       "from": 0.0,
+       "to": -115.61506333333334
+      }
+     ]
+    }
+   },
+   "profit_a_day_by_delay": {
+    "0.05": {
+     "60 s, 100 dollars, taking": {
+      "answer": "Cannot be checked",
+      "0": 37.95,
+      "50": 38.4,
+      "100": 34.72,
+      "250": 33.64,
+      "500": 47.42,
+      "1000": 51.97
+     },
+     "60 s, 100 dollars, best queue": {
+      "answer": "Survives in the simulation",
+      "0": 171.97,
+      "50": 172.87,
+      "100": 172.63,
+      "250": 173.2,
+      "500": 174.76,
+      "1000": 180.24
+     },
+     "60 s, 100 dollars, worst queue": {
+      "answer": "Does not survive",
+      "0": -16.51,
+      "50": -14.71,
+      "100": -12.29,
+      "250": -11.13,
+      "500": -8.38,
+      "1000": -2.03
+     },
+     "60 s, 1000 dollars, taking": {
+      "answer": "Cannot be checked",
+      "0": 243.47,
+      "50": 242.4,
+      "100": 215.91,
+      "250": 187.77,
+      "500": 221.48,
+      "1000": 249.1
+     },
+     "60 s, 1000 dollars, best queue": {
+      "answer": "Survives in the simulation",
+      "0": 1233.66,
+      "50": 1232.61,
+      "100": 1237.67,
+      "250": 1230.25,
+      "500": 1227.08,
+      "1000": 1244.21
+     },
+     "60 s, 1000 dollars, worst queue": {
+      "answer": "Only works if you are faster than 250 ms",
+      "0": 62.73,
+      "50": 79.3,
+      "100": 82.22,
+      "250": -7.84,
+      "500": -110.94,
+      "1000": -85.48
+     },
+     "30 s, 100 dollars, taking": {
+      "answer": "Survives in the simulation",
+      "0": 42.51,
+      "50": 43.12,
+      "100": 41.77,
+      "250": 40.91,
+      "500": 44.36,
+      "1000": 40.33
+     },
+     "30 s, 100 dollars, best queue": {
+      "answer": "Survives in the simulation",
+      "0": 145.99,
+      "50": 145.82,
+      "100": 146.01,
+      "250": 145.01,
+      "500": 144.8,
+      "1000": 145.04
+     },
+     "30 s, 100 dollars, worst queue": {
+      "answer": "Cannot be checked",
+      "0": 8.4,
+      "50": 8.62,
+      "100": 9.35,
+      "250": 9.51,
+      "500": 9.61,
+      "1000": 10.95
+     },
+     "30 s, 1000 dollars, taking": {
+      "answer": "Survives in the simulation",
+      "0": 360.9,
+      "50": 360.08,
+      "100": 352.2,
+      "250": 346.99,
+      "500": 355.79,
+      "1000": 319.49
+     },
+     "30 s, 1000 dollars, best queue": {
+      "answer": "Survives in the simulation",
+      "0": 883.48,
+      "50": 881.34,
+      "100": 878.7,
+      "250": 867.25,
+      "500": 855.63,
+      "1000": 842.35
+     },
+     "30 s, 1000 dollars, worst queue": {
+      "answer": "Cannot be checked",
+      "0": 51.77,
+      "50": 55.34,
+      "100": 56.73,
+      "250": 60.11,
+      "500": 65.98,
+      "1000": 72.74
+     },
+     "10 s, 100 dollars, taking": {
+      "answer": "Cannot be checked",
+      "0": 7.87,
+      "50": 7.9,
+      "100": 7.8,
+      "250": 7.87,
+      "500": 7.73,
+      "1000": 4.36
+     },
+     "10 s, 100 dollars, best queue": {
+      "answer": "Survives in the simulation",
+      "0": 62.79,
+      "50": 62.75,
+      "100": 62.7,
+      "250": 62.29,
+      "500": 60.63,
+      "1000": 57.0
+     },
+     "10 s, 100 dollars, worst queue": {
+      "answer": "Cannot be checked",
+      "0": 0.91,
+      "50": 1.03,
+      "100": 1.03,
+      "250": 0.8,
+      "500": 0.68,
+      "1000": 0.71
+     },
+     "10 s, 1000 dollars, taking": {
+      "answer": "Cannot be checked",
+      "0": 67.95,
+      "50": 67.78,
+      "100": 67.25,
+      "250": 60.26,
+      "500": 53.99,
+      "1000": 32.95
+     },
+     "10 s, 1000 dollars, best queue": {
+      "answer": "Survives in the simulation",
+      "0": 267.08,
+      "50": 265.64,
+      "100": 263.18,
+      "250": 258.59,
+      "500": 251.21,
+      "1000": 235.01
+     },
+     "10 s, 1000 dollars, worst queue": {
+      "answer": "Cannot be checked",
+      "0": 5.56,
+      "50": 6.01,
+      "100": 6.14,
+      "250": 5.45,
+      "500": 6.03,
+      "1000": 6.28
+     }
+    },
+    "0.07": {
+     "60 s, 100 dollars, taking": {
+      "answer": "Cannot be checked",
+      "0": 53.14,
+      "50": 57.62,
+      "100": 57.36,
+      "250": 52.19,
+      "500": 54.63,
+      "1000": 51.24
+     },
+     "60 s, 100 dollars, best queue": {
+      "answer": "Survives in the simulation",
+      "0": 169.98,
+      "50": 170.19,
+      "100": 169.97,
+      "250": 170.57,
+      "500": 174.22,
+      "1000": 176.16
+     },
+     "60 s, 100 dollars, worst queue": {
+      "answer": "Cannot be checked",
+      "0": -12.36,
+      "50": -10.75,
+      "100": -10.65,
+      "250": -8.11,
+      "500": -2.97,
+      "1000": 3.18
+     },
+     "60 s, 1000 dollars, taking": {
+      "answer": "Cannot be checked",
+      "0": 694.6,
+      "50": 730.71,
+      "100": 729.3,
+      "250": 694.82,
+      "500": 662.9,
+      "1000": 634.19
+     },
+     "60 s, 1000 dollars, best queue": {
+      "answer": "Survives in the simulation",
+      "0": 1272.88,
+      "50": 1270.87,
+      "100": 1265.75,
+      "250": 1257.38,
+      "500": 1265.77,
+      "1000": 1261.41
+     },
+     "60 s, 1000 dollars, worst queue": {
+      "answer": "Does not survive",
+      "0": -144.33,
+      "50": -135.41,
+      "100": -141.97,
+      "250": -152.2,
+      "500": -115.62,
+      "1000": -79.87
+     },
+     "30 s, 100 dollars, taking": {
+      "answer": "Survives in the simulation",
+      "0": 40.09,
+      "50": 43.47,
+      "100": 43.94,
+      "250": 41.04,
+      "500": 41.54,
+      "1000": 39.83
+     },
+     "30 s, 100 dollars, best queue": {
+      "answer": "Survives in the simulation",
+      "0": 144.5,
+      "50": 145.05,
+      "100": 144.5,
+      "250": 146.05,
+      "500": 146.56,
+      "1000": 143.95
+     },
+     "30 s, 100 dollars, worst queue": {
+      "answer": "Cannot be checked",
+      "0": 9.66,
+      "50": 9.63,
+      "100": 9.58,
+      "250": 11.17,
+      "500": 12.3,
+      "1000": 12.63
+     },
+     "30 s, 1000 dollars, taking": {
+      "answer": "Survives in the simulation",
+      "0": 324.54,
+      "50": 354.84,
+      "100": 366.78,
+      "250": 331.4,
+      "500": 311.46,
+      "1000": 304.81
+     },
+     "30 s, 1000 dollars, best queue": {
+      "answer": "Survives in the simulation",
+      "0": 832.58,
+      "50": 831.81,
+      "100": 826.79,
+      "250": 823.41,
+      "500": 817.27,
+      "1000": 791.29
+     },
+     "30 s, 1000 dollars, worst queue": {
+      "answer": "Cannot be checked",
+      "0": 66.87,
+      "50": 70.75,
+      "100": 67.69,
+      "250": 78.19,
+      "500": 78.2,
+      "1000": 77.2
+     },
+     "10 s, 100 dollars, taking": {
+      "answer": "Cannot be checked",
+      "0": 4.34,
+      "50": 8.12,
+      "100": 9.88,
+      "250": 5.48,
+      "500": 2.36,
+      "1000": 1.6
+     },
+     "10 s, 100 dollars, best queue": {
+      "answer": "Survives in the simulation",
+      "0": 67.5,
+      "50": 67.72,
+      "100": 67.55,
+      "250": 67.31,
+      "500": 65.13,
+      "1000": 62.08
+     },
+     "10 s, 100 dollars, worst queue": {
+      "answer": "Cannot be checked",
+      "0": 0.88,
+      "50": 0.95,
+      "100": 0.71,
+      "250": 0.71,
+      "500": 0.37,
+      "1000": 0.6
+     },
+     "10 s, 1000 dollars, taking": {
+      "answer": "Cannot be checked",
+      "0": 34.29,
+      "50": 73.11,
+      "100": 88.89,
+      "250": 32.48,
+      "500": 19.65,
+      "1000": 12.6
+     },
+     "10 s, 1000 dollars, best queue": {
+      "answer": "Survives in the simulation",
+      "0": 275.59,
+      "50": 274.74,
+      "100": 269.1,
+      "250": 258.95,
+      "500": 244.54,
+      "1000": 216.66
+     },
+     "10 s, 1000 dollars, worst queue": {
+      "answer": "Cannot be checked",
+      "0": 4.13,
+      "50": 4.79,
+      "100": 4.89,
+      "250": 4.25,
+      "500": 3.7,
+      "1000": 1.15
+     }
+    }
+   },
+   "delays_that_decide_ms": [
+    100,
+    500
+   ],
+   "public_history": {
+    "claimed_a_day": 2500.0,
+    "days_until_the_post": 266,
+    "a_day_until_the_post": 2352.01,
+    "answer": "The history does not back it",
+    "days_after_the_post": 1,
+    "profit_after_the_post": 1788.74
+   },
+   "assumed": [
+    "It buys in the last sixty, thirty or ten seconds, with one hundred or one thousand dollars.",
+    "The tiny bets under ten cents are left out, because the post does not say how it chooses them.",
+    "Rate: 0.0 to 0.05. The post does not say if it waits, which is free, or takes, which pays 0.05 in Bitcoin and 0.01 in the rest"
+   ],
+   "left_out_by_the_post": [
+    "Dates",
+    "Order type",
+    "Execution. It does not say. This decides the case: at 0.99, the fee of Bitcoin takes about 5% of what a good trade earns",
+    "Size. One example of 28,946 USD that earned 292. The usual size is missing",
+    "Trades",
+    "Win rate. At 0.99, one loss takes what 99 good trades earn",
+    "Delay",
+    "Fill rate",
+    "Capital",
+    "Claimed after fees",
+    "Rebates"
+   ],
+   "not_checked": [
+    "Its real place in the queue.",
+    "Other coins, and markets of fifteen minutes."
+   ],
+   "traps_in_short": "Falls in: best-period, rare-loss. Could not be checked: always-filled, many-versions, dead-wallets.",
+   "traps": [
+    {
+     "name": "fixed-fee",
+     "title": "a fixed fee, and not the one of the market",
+     "state": "checked",
+     "falls": false,
+     "note": "The history of the account is after 66,360 dollars of fees. docs/phase-1.5.md"
+    },
+    {
+     "name": "always-maker",
+     "title": "a limit order that is always taken as one that waits",
+     "state": "checked",
+     "falls": false,
+     "note": "The history of the account pays its fees. It is tried taking, with the fee, and waiting. docs/phase-3.md"
+    },
+    {
+     "name": "clocks",
+     "title": "clocks that do not agree",
+     "state": "does not apply",
+     "falls": null,
+     "note": "It uses one source, the book of the market"
+    },
+    {
+     "name": "always-filled",
+     "title": "orders that always fill",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "First in the queue it earns, and last almost nothing is left. Its place in the queue is not public. docs/phase-3.md"
+    },
+    {
+     "name": "best-period",
+     "title": "only the best period",
+     "state": "checked",
+     "falls": true,
+     "note": "The average of its whole life is 2,352 a day, and 1,154 since August. docs/phase-1.5.md"
+    },
+    {
+     "name": "many-versions",
+     "title": "many versions, and only the winner is shown",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "The post does not say how many versions were tried"
+    },
+    {
+     "name": "dead-wallets",
+     "title": "wallets that are already gone",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "Only the account of the post was looked at, and not the ones that did the same and are gone"
+    },
+    {
+     "name": "rare-loss",
+     "title": "a loss that has not come yet",
+     "state": "checked",
+     "falls": true,
+     "note": "Its account does have losing days. But taking in the last 30 seconds, none of 265 simulated purchases of 1,000 dollars lost, and that still allows more losses than it can pay. docs/phase-3.md"
+    },
+    {
+     "name": "lucky-few",
+     "title": "a few lucky purchases make all the profit",
+     "state": "checked",
+     "falls": false,
+     "note": "Without its best month, 1,871 of 2,352 a day are left. In the simulation no purchase earns much. docs/phase-1.5.md"
+    }
+   ]
+  },
+  {
+   "id": "68-to-5249-in-11-trades",
+   "page": "68-to-5249-in-11-trades.html",
+   "title": "From 68 to 5,249 dollars in 45 hours, with 11 trades",
+   "claim": "68.30 dollars become 5,249.71",
+   "answer": "Cannot be checked",
+   "first_line": "Its numbers agree with each other, but it ends right before a loss, and it was not tested with real prices.",
+   "method": "Follows a signal in the futures of three coins, with the whole balance in every trade.",
+   "answer_of_the_arithmetic": "Passes the arithmetic",
+   "answer_of_the_real_book": null,
+   "why": [
+    "**It ends right before the loss.** The next signal takes 31 to 34% of the balance.",
+    "**With one loss among the 11, 1,984 are left.** With four, 183.",
+    "**The streak can be luck.** Being right half of the times, 11 in a row come out once in 2,048 tries."
+   ],
+   "staircase": {
+    "title": "The balance, in dollars, with the most expensive costs that are possible",
+    "note": "The post does not name its exchange, so its costs are a range. This is the high end. With the low one, 5,570 dollars are left before the loss.",
+    "claim_line": null,
+    "by_rate": {
+     "": [
+      {
+       "name": "The post says",
+       "value": 5249.71,
+       "kind": "total",
+       "from": 0.0,
+       "to": 5249.71
+      },
+      {
+       "name": "Its fees and the slippage that it leaves out",
+       "value": -861.3513000000003,
+       "kind": "change",
+       "from": 5249.71,
+       "to": 4388.3587
+      },
+      {
+       "name": "The next signal, which lost",
+       "value": -1492.042,
+       "kind": "change",
+       "from": 4388.3587,
+       "to": 2896.3167
+      },
+      {
+       "name": "What is left",
+       "value": 2896.3167,
+       "kind": "total",
+       "from": 0.0,
+       "to": 2896.3167
+      }
+     ]
+    }
+   },
+   "profit_a_day_by_delay": null,
+   "delays_that_decide_ms": null,
+   "public_history": null,
+   "assumed": [
+    "The fees of a regular account in the biggest exchange, because the post does not name its own.",
+    "Fee: 0.02 to 0.05. The exchange is missing. These are the maker and taker fees, in % of each side, of a regular account in the biggest one",
+    "Slippage: 0.0 to 0.05. The post says that it is not counted. In % of the price, in each side. The high end is as much as the taker fee"
+   ],
+   "left_out_by_the_post": [
+    "Order type",
+    "Execution. Entering when a candle closes looks like taking an order, but it does not say so",
+    "Delay",
+    "Fill rate",
+    "Evidence. It does not say if the 68 dollars were real. Its repository only makes simulated trades, starts with 10,000, allows 10x at most and does not have these rules, so the 11 trades did not come from it as it is"
+   ],
+   "not_checked": [
+    "The exchange.",
+    "The prices of each trade in a real book. It is not Polymarket, so the simulator does not cover it."
+   ],
+   "traps_in_short": "Falls in: rare-loss. Could not be checked: fixed-fee, always-maker, clocks, always-filled, best-period, many-versions, dead-wallets, lucky-few.",
+   "traps": [
+    {
+     "name": "fixed-fee",
+     "title": "a fixed fee, and not the one of the market",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "The post does not name its exchange, so the fee is only a range. docs/phase-1.md"
+    },
+    {
+     "name": "always-maker",
+     "title": "a limit order that is always taken as one that waits",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "The post does not say if it takes or waits"
+    },
+    {
+     "name": "clocks",
+     "title": "clocks that do not agree",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "The post does not say which prices it used"
+    },
+    {
+     "name": "always-filled",
+     "title": "orders that always fill",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "The post only shows trades that were filled"
+    },
+    {
+     "name": "best-period",
+     "title": "only the best period",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "It shows 45 hours, and nothing of before or after"
+    },
+    {
+     "name": "many-versions",
+     "title": "many versions, and only the winner is shown",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "The post does not say how many versions were tried"
+    },
+    {
+     "name": "dead-wallets",
+     "title": "wallets that are already gone",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "Only the account of the post was looked at, and not the ones that did the same and are gone"
+    },
+    {
+     "name": "rare-loss",
+     "title": "a loss that has not come yet",
+     "state": "checked",
+     "falls": true,
+     "note": "It shows 11 wins and no loss, and the next signal takes 31 to 34% of the balance. docs/phase-1.md"
+    },
+    {
+     "name": "lucky-few",
+     "title": "a few lucky purchases make all the profit",
+     "state": "could not be checked",
+     "falls": null,
+     "note": "It has only 11 trades, and all of them won"
+    }
+   ]
+  }
+ ]
+}

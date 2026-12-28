@@ -96,24 +96,12 @@ The plan had eight days. The owner chose to go on with seven, before opening any
 
 ## How to repeat it
 
-The files of each day are downloaded by hand, because the dataset asks for an account.
+The files of each day are downloaded by hand, because the dataset asks for an account. Each one goes in `data/books/<day>/BTC_clob.jsonl.gz`. Then, one command does everything again, compares it with what is saved, and fails if anything is different:
 
 ```bash
-python3 scripts/cases.py run data/books/2026-12-11 0.05
+python3 scripts/repeat.py
 ```
 
-```bash
-python3 scripts/bets.py run data/books/2026-12-11 0.05
-```
+Repeated so far: December 11, with the same result byte by byte.
 
-With all the days done:
-
-```bash
-python3 scripts/cases.py answers --save
-```
-
-```bash
-python3 scripts/bets.py answers --save
-```
-
-Each day takes about 10 minutes, with the computer busy.
+`cases.py answers --save` and `bets.py answers --save` write the results again, and `report.py` the report.

@@ -122,3 +122,15 @@ After seeing the results, each purchase of two cases was listed. It showed that 
 ## 29. A number that measures the wrong ones is not shown
 
 The movement of the price after a purchase at 99 cents only exists when the purchase starts to lose. So it said that the price fell 57 cents. It is left out of the document for that case, and the reason is given.
+
+## 30. How the arithmetic and the book make one answer
+
+The arithmetic can say no alone, and never yes. If it does not say no, the answer is the one of the real book, and it has to be the same with both rates. Without a book, it cannot be checked. That is why 134.60 "does not survive", and 68 to 5,249 "cannot be checked", although its numbers agree.
+
+## 31. The staircase does not always begin at the claim
+
+The owner asked for the claim, minus the fee, the delay and the orders that are not filled. That is only possible for 134.60 and for 68 to 5,249. The rule already said that 810, 541 and 2,500 a day cannot be compared, because they have other coins or other sizes. So theirs begin at the best place of the simulation, and each page says why. For the one on paper, the claim is a line. The way that is drawn is the one that earns most, in favour of the post. What was not measured says "not measured".
+
+## 32. The report has no scripts
+
+It opens without a connection, in any browser, and the same results always give the same files. A test compares them.

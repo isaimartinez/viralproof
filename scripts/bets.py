@@ -23,6 +23,7 @@ SAVED = ROOT / "results" / "phase-3-bets.json"
 ALMOST, PAPER = "2,500 at 99 cents", "10,000 on paper"
 QUEUES = {("810 a day", "best queue"), ("541 a day", "1 cents under, best queue")}
 BEST = 5
+LEFT_OUT = ["2026-09-15", "2026-09-16"]  # days that are not enough
 
 
 def wanted(case: str, way: str) -> tuple[int, ...]:
@@ -114,6 +115,13 @@ def answers(lines: list[list], late: list[float]) -> dict:
     return found
 
 
+def quality(day: str) -> dict:
+    """How good the recording of a day is, and how often Up plus Down cost less than 1. From day.json, that rebuild.py writes."""
+    x = json.loads((ROOT / "data" / "books" / day / "day.json").read_text(encoding="utf-8"))
+    before, after = x["cheap_pairs_before_fee"], x["cheap_pairs_after_fee"]
+    return {"good": x["good_from_whole"], "markets": x["markets"], "cheap_before_fee": before["times"], "cheap_after_fee": after["times"], "cheap_seconds": before["seconds"]}
+
+
 def main(arguments: list[str]) -> int:
     names = [a for a in arguments if not a.startswith("--")]
     options = dict(a[2:].split("=") for a in arguments if "=" in a)
@@ -129,6 +137,7 @@ def main(arguments: list[str]) -> int:
         for key, days in {**{str(rate): days for rate, days in DAYS.items()}, "all": sum(DAYS.values(), [])}.items():
             late = [x["whole_after_ms"] / 1000 for d in days for x in read(d, "each.json") if not x["fails_from_whole"]]
             found[key] = answers([x for d in days for x in read(d, "bets.json")], late)
+        found["days"] = {day: quality(day) for day in sorted(LEFT_OUT + sum(DAYS.values(), []))}
         text = json.dumps(rounded(found), indent=1)
         print(text if "--save" not in arguments else f"saved in {SAVED.relative_to(ROOT)}")
         if "--save" in arguments:

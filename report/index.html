@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>viralproof: does it hold up?</title>
+<style>
+:root{color-scheme:light;--page:#fff;--soft:#f5f5f4;--line:#dcdcda;--ink:#191919;--ink2:#5e5e5e;--total:#7a7a78;--down:#dc3c3d;--up:#257de0;--link:#1b64be}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#191919;--soft:#232322;--line:#3a3a39;--ink:#efefef;--ink2:#a8a8a6;--total:#8f8f8c;--down:#eb6263;--up:#338ced;--link:#84b9f3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 20px 72px}
+h1{font-size:clamp(24px,4.2vw,34px);line-height:1.22;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
+h1 .mark{color:var(--down)}h1.unknown .mark{color:var(--ink2)}
+h2{font-size:19px;margin:44px 0 10px}h3{font-size:15px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}ul{margin:0;padding-left:20px;max-width:72ch}li{margin:0 0 8px}
+a{color:var(--link)}.small{color:var(--ink2);font-size:14px}
+.said{font-size:17px}.said b{font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{color:var(--ink2);font-weight:500}tbody th{font-weight:500}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+.group th{padding-top:20px;color:var(--ink2)}
+.charts{display:grid;gap:28px;margin:16px 0 14px}
+.stairs{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7em;gap:14px;align-items:center;font-size:14px}
+.step.total{font-weight:600}
+.track{position:relative;align-self:stretch;min-height:22px}
+.track i{position:absolute;top:calc(50% - 9px);height:18px;min-width:2px;border-radius:3px;background:var(--total)}
+.down .track i{background:var(--down)}.up .track i{background:var(--up)}
+.track u,.track s{position:absolute;top:-6px;bottom:-6px;width:0;border-left:1px solid var(--line)}
+.track s{border-left:1.5px dashed var(--ink2)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink2)}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--total)}
+.key .down::before{background:var(--down)}.key .up::before{background:var(--up)}
+.key .claim::before{width:0;height:12px;border-radius:0;background:none;border-left:1.5px dashed var(--ink2);vertical-align:-2px}
+.cards{width:100%}.cards td,.cards th{padding:14px 14px 14px 0}
+.state{white-space:nowrap}.falls{font-weight:600}
+nav{margin:0 0 26px;font-size:14px}
+code{background:var(--soft);padding:2px 6px;border-radius:4px;font-size:13px}
+pre{background:var(--soft);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0 0 10px}pre code{padding:0;background:none}
+@media (max-width:620px){.step{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.step .track{grid-column:1/-1;grid-row:2}
+.cards thead{display:none}.cards tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.cards td,.cards th{display:block;border:0;padding:2px 0}
+.traps thead{display:none}.traps tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.traps td,.traps th{display:block;border:0;padding:2px 0}}
+@media print{main{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<h1>None of the six strategies survives. Three do not, and three cannot be checked.</h1>
+<p>Posts on X that promise money, tested with numbers: what is left after the fee, the delay and the orders that are not filled? Five of them ran against 1,863 real markets of Bitcoin.</p>
+<p class="small">This is not investment advice. It judges the method that a post tells, and not who wrote it.</p>
+<h2>The cases</h2>
+<table class="cards"><thead><tr><th>The post says</th><th>Answer</th><th>In one line</th></tr></thead><tbody><tr><th><a href="134-net-in-one-trade.html">134.60 dollars net in one trade</a></th><td class="state">✕ Does not survive</td><td>Of the 134.60 dollars, 52.44 are left after the real fee.</td></tr><tr><th><a href="bot-810-a-day.html">810 dollars a day</a></th><td class="state">✕ Does not survive</td><td>With the real book it loses 6 to 11% of what it buys, with every delay that was tried.</td></tr><tr><th><a href="541-a-day-small-trades.html">541 dollars a day</a></th><td class="state">✕ Does not survive</td><td>With the real book it loses 4 to 12% of what it buys, in the 6 ways that were tried.</td></tr><tr><th><a href="paper-10k-to-50k.html">10,000 dollars become 50,016 on paper</a></th><td class="state">? Cannot be checked</td><td>It earns in the simulation, but nobody knows when each price of Bitcoin arrived, and without that it proves nothing.</td></tr><tr><th><a href="2500-a-day-at-99-cents.html">2,500 dollars a day</a></th><td class="state">? Cannot be checked</td><td>Being the first of the queue it earns, being the last almost nothing is left, and nobody can see its place.</td></tr><tr><th><a href="68-to-5249-in-11-trades.html">68.30 dollars become 5,249.71</a></th><td class="state">? Cannot be checked</td><td>Its numbers agree with each other, but it ends right before a loss, and it was not tested with real prices.</td></tr></tbody></table>
+<h2>How to read it</h2>
+<ul><li><strong>Does not survive:</strong> it loses, or keeps less than half of what the post says.</li>
+<li><strong>Survives in the simulation:</strong> with this data, these days and this size. It would not be a promise.</li>
+<li><strong>Cannot be checked:</strong> something necessary is missing. The page says what.</li></ul>
+<h2>The days</h2>
+<div class="scroll"><table><thead><tr><th>Day</th><th class="num">Fee rate</th><th class="num">Good markets</th><th></th></tr></thead><tbody><tr><th>2026-09-15</th><td class="num">-</td><td class="num">0 of 288</td><td>Left out: the recording lost changes</td></tr><tr><th>2026-09-16</th><td class="num">-</td><td class="num">0 of 288</td><td>Left out: the recording lost changes</td></tr><tr><th>2026-10-05</th><td class="num">0.07</td><td class="num">214 of 288</td><td>Used</td></tr><tr><th>2026-10-25</th><td class="num">0.07</td><td class="num">268 of 288</td><td>Used</td></tr><tr><th>2026-11-14</th><td class="num">0.07</td><td class="num">257 of 288</td><td>Used</td></tr><tr><th>2026-11-26</th><td class="num">0.05</td><td class="num">285 of 288</td><td>Used</td></tr><tr><th>2026-12-01</th><td class="num">0.05</td><td class="num">284 of 288</td><td>Used</td></tr><tr><th>2026-12-06</th><td class="num">0.05</td><td class="num">280 of 288</td><td>Used</td></tr><tr><th>2026-12-11</th><td class="num">0.05</td><td class="num">275 of 288</td><td>Used</td></tr></tbody></table></div>
+<h2>How it was tested</h2>
+<p>The rule was written before having the days, and did not change after seeing the results. The simulator passes <a href="../docs/phase-3-controls.md">its controls</a>, and each one was seen failing with something broken on purpose. It never trades: it only reads public data.</p>
+<pre><code>python3 scripts/repeat.py</code></pre>
+<p class="small">Repeats the five cases from the files of the days, and fails if anything is different. The same numbers are in <a href="summary.json">summary.json</a>.</p>
+</main>
+</body>
+</html>

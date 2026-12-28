@@ -562,5 +562,70 @@
     "missed_that_won": 100
    }
   }
+ },
+ "days": {
+  "2026-09-15": {
+   "good": 0,
+   "markets": 288,
+   "cheap_before_fee": 7,
+   "cheap_after_fee": 7,
+   "cheap_seconds": 0.003
+  },
+  "2026-09-16": {
+   "good": 0,
+   "markets": 288,
+   "cheap_before_fee": 10,
+   "cheap_after_fee": 9,
+   "cheap_seconds": 0.023
+  },
+  "2026-10-05": {
+   "good": 214,
+   "markets": 288,
+   "cheap_before_fee": 37,
+   "cheap_after_fee": 33,
+   "cheap_seconds": 0.013
+  },
+  "2026-10-25": {
+   "good": 268,
+   "markets": 288,
+   "cheap_before_fee": 6,
+   "cheap_after_fee": 4,
+   "cheap_seconds": 0.0
+  },
+  "2026-11-14": {
+   "good": 257,
+   "markets": 288,
+   "cheap_before_fee": 8,
+   "cheap_after_fee": 6,
+   "cheap_seconds": 0.001
+  },
+  "2026-11-26": {
+   "good": 285,
+   "markets": 288,
+   "cheap_before_fee": 0,
+   "cheap_after_fee": 0,
+   "cheap_seconds": 0.0
+  },
+  "2026-12-01": {
+   "good": 284,
+   "markets": 288,
+   "cheap_before_fee": 1,
+   "cheap_after_fee": 1,
+   "cheap_seconds": 0.0
+  },
+  "2026-12-06": {
+   "good": 280,
+   "markets": 288,
+   "cheap_before_fee": 1,
+   "cheap_after_fee": 0,
+   "cheap_seconds": 0.0
+  },
+  "2026-12-11": {
+   "good": 275,
+   "markets": 288,
+   "cheap_before_fee": 5,
+   "cheap_after_fee": 2,
+   "cheap_seconds": 0.002
+  }
  }
 }

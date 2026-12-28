@@ -1,0 +1,82 @@
+# The words of the report. No number is typed here: each one is a {name} that
+# scripts/report.py fills from results/, reference/ or the card. A test fails if there is a digit.
+
+[134-net-in-one-trade]
+line = "Of the {claim} dollars, {left} are left after the real fee."
+method = "Buys Up and Down at the same time, when the two cost less than one dollar together, and gets one dollar back."
+chart = "One trade of {shares} shares of each side, in dollars"
+compare = "The size is the same as in the post, so the claim can be compared."
+why = [
+    "**The fee is {fee} dollars, and not the {said_fee} of the post.** It is shares x rate x price x (one minus price), for each side.",
+    "**The chance almost never appears.** In {days} days, Up plus Down cost less than one dollar {cheap} times, and all together they lasted {cheap_s} seconds.",
+    "**In the real book it sent {orders} orders with this rate, and {filled} were filled.** It lost {lost} dollars. That is too little to answer, so the delay and the orders that fail are not measured.",
+]
+assumed = ["The markets are of Bitcoin of five minutes. The post is about fifteen, and there is no detailed data of those."]
+unknown = ["How much each pair that failed lost.", "The day of the trade. If it is from before the change of fee, {left_old} are left."]
+
+[bot-810-a-day]
+line = "With the real book it loses {pct_best} to {pct_worst}% of what it buys, with every delay that was tried."
+method = "Leaves orders at every cent, on both sides, from the start of each market, and waits for somebody to sell."
+chart = "Profit of each day in the simulation, in dollars"
+compare = "**The chart does not begin at the {claim} of the post.** That is of three coins, and it does not say how much it has waiting. Subtracting from it would be inventing a number."
+why = [
+    "**Whoever sells to it knows more.** One second after a purchase, the price is already {move_low} to {move_high} cents lower, and it does not come back.",
+    "**The fee and the delay are not the reason.** It loses before them.",
+    "**It does not agree with the public account,** which earned {until} dollars a day until the post, and {after} after it. So the account did something that the post does not tell, or that changed.",
+]
+assumed = ["Orders of {size} dollars at each cent, again every five seconds, until the last minute.", "It is tried being the first of the queue and the last.", "No rebate is counted."]
+unknown = ["Its real place in the queue.", "Ethereum and Solana."]
+
+[541-a-day-small-trades]
+line = "With the real book it loses {pct_best} to {pct_worst}% of what it buys, in the {ways} ways that were tried."
+method = "Waits on both sides with small orders near the best price, and buys again when one is filled."
+chart = "Profit of each day in the simulation, in dollars. The way that loses least: {way}"
+compare = "**The chart does not begin at the {claim} of the post.** That also has markets of fifteen minutes, and the post does not say how much it has waiting. Subtracting from it would be inventing a number. The last of the queue loses less only because it buys less."
+why = [
+    "**Whoever sells to it knows more.** One second after a purchase, the price is already {move_low} to {move_high} cents lower.",
+    "**The fee and the delay are not the reason.** It loses before them.",
+    "**The public account earned {until} dollars a day until the post,** and lost {after_total} in the {after_days} days after it, with other trades: bigger, and that take. So that loss does not test the method.",
+]
+assumed = ["One order of {size} dollars on each side, that follows the best price.", "It is tried being the first of the queue and the last.", "No rebate is counted."]
+unknown = ["Its real place in the queue.", "Markets of fifteen minutes."]
+
+[paper-10k-to-50k]
+line = "It earns in the simulation, but nobody knows when each price of Bitcoin arrived, and without that it proves nothing."
+method = "Looks at Bitcoin on another exchange, and buys in the market before it reacts."
+chart = "Profit of each bet, in % of the bet"
+compare = "The post needs {claim_pct}% in each bet to go from {start} to {end} dollars. It is the line of the chart."
+why = [
+    "**The two groups of days do not look alike.** With {decides} ms of delay it earns {pct_new}% of each bet with the new fee, and {pct_old}% with the old one. We do not know why, and it is too much to be believed.",
+    "**With the old fee it is a few lucky purchases.** It earns {lucky_all} dollars, and loses {lucky_less} without the five best of {lucky_n}.",
+    "**The simulator fills more than reality:** {fill_fast}% with {fast} ms and {fill_slow}% with {decides}. With real money the post says {fill_said}%.",
+    "**The ones that were missed won more:** {missed_won}% of them, and {filled_won}% of the ones that were filled.",
+]
+assumed = ["Each price of Bitcoin arrives {late} ms after its time. The public files do not say it.", "The values that its code brings. The code was read, and never run."]
+unknown = ["The clocks. Without them the answer cannot be better than this one.", "How many versions were tried before this one."]
+
+[2500-a-day-at-99-cents]
+line = "Being the first of the queue it earns, being the last almost nothing is left, and nobody can see its place."
+method = "Buys at ninety-nine cents or more what is almost certain, near the end, and waits."
+chart = "Profit of each day in the simulation, in dollars. The way that earns most: {way}"
+compare = "**The chart does not begin at the {claim} of the post.** That includes other coins. No way of the simulation gets to it: the most is {most} a day."
+why = [
+    "**The place in the queue decides everything.** First, it earns {first_low} to {first_high} dollars a day. Last, {last_low} to {last_high}.",
+    "**Its losses are few and big.** In the last sixty seconds, being first, {lost_first} of {bets_first} purchases lost.",
+    "**Taking, without waiting, is not known either.** In the last thirty seconds, {lost_take} of {bets_take} purchases lost, and that still allows {could}% of losses in the long run. It stops earning at {can}%.",
+    "**The public account earned {until} dollars a day until the post.**",
+]
+assumed = ["It buys in the last sixty, thirty or ten seconds, with one hundred or one thousand dollars.", "The tiny bets under ten cents are left out, because the post does not say how it chooses them."]
+unknown = ["Its real place in the queue.", "Other coins, and markets of fifteen minutes."]
+
+[68-to-5249-in-11-trades]
+line = "Its numbers agree with each other, but it ends right before a loss, and it was not tested with real prices."
+method = "Follows a signal in the futures of three coins, with the whole balance in every trade."
+chart = "The balance, in dollars, with the most expensive costs that are possible"
+compare = "The post does not name its exchange, so its costs are a range. This is the high end. With the low one, {cheapest} dollars are left before the loss."
+why = [
+    "**It ends right before the loss.** The next signal takes {loss_low} to {loss_high}% of the balance.",
+    "**With one loss among the {trades}, {one_loss} are left.** With four, {four_losses}.",
+    "**The streak can be luck.** Being right half of the times, {trades} in a row come out once in {streak} tries.",
+]
+assumed = ["The fees of a regular account in the biggest exchange, because the post does not name its own."]
+unknown = ["The exchange.", "The prices of each trade in a real book. It is not Polymarket, so the simulator does not cover it."]
