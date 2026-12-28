@@ -104,3 +104,9 @@ With two hours, the random purchases passed the control, and they also passed wi
 Ten minutes of September 16 gave 254 equal pictures of 254. The whole day gave 96.7%, and no good market.
 
 **Rule:** a sample can say that something is wrong. To say that it is right, all of it has to be looked at.
+
+### An average of the ones that could be measured
+
+For the 2,500, the price seemed to fall 57 cents after each purchase, and the case still earned. Only 22 of 930 orders had that number: the ones that won have no price of sale any more.
+
+**Rule:** next to each average goes how many it comes from. If it is a few of many, find out why the others are missing.

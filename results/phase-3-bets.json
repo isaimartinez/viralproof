@@ -1,0 +1,566 @@
+{
+ "0.07": {
+  "begins_late_s": {
+   "median": 6.425,
+   "worst": 13.937
+  },
+  "moves_measured": {
+   "541 a day": 0.84964,
+   "810 a day": 0.88951
+  },
+  "2,500 at 99 cents": {
+   "60 s, 100 dollars, best queue": {
+    "bets": 734,
+    "lost": 1,
+    "profit": 509.9111,
+    "can_lose": 0.0086,
+    "could_be_losing": 0.00645,
+    "known_to_earn": true
+   },
+   "60 s, 100 dollars, worst queue": {
+    "bets": 97,
+    "lost": 1,
+    "profit": -31.9497,
+    "can_lose": 0.00714,
+    "could_be_losing": 0.04797,
+    "known_to_earn": false
+   },
+   "60 s, 1000 dollars, best queue": {
+    "bets": 734,
+    "lost": 1,
+    "profit": 3797.254,
+    "can_lose": 0.00823,
+    "could_be_losing": 0.00645,
+    "known_to_earn": true
+   },
+   "60 s, 1000 dollars, worst queue": {
+    "bets": 97,
+    "lost": 1,
+    "profit": -425.9051,
+    "can_lose": 0.00698,
+    "could_be_losing": 0.04797,
+    "known_to_earn": false
+   },
+   "30 s, 100 dollars, best queue": {
+    "bets": 705,
+    "lost": 0,
+    "profit": 433.5109,
+    "can_lose": 0.0077,
+    "could_be_losing": 0.00424,
+    "known_to_earn": true
+   },
+   "30 s, 1000 dollars, best queue": {
+    "bets": 705,
+    "lost": 0,
+    "profit": 2480.3598,
+    "can_lose": 0.00715,
+    "could_be_losing": 0.00424,
+    "known_to_earn": true
+   },
+   "10 s, 100 dollars, best queue": {
+    "bets": 489,
+    "lost": 0,
+    "profit": 202.6422,
+    "can_lose": 0.00753,
+    "could_be_losing": 0.00611,
+    "known_to_earn": true
+   },
+   "10 s, 1000 dollars, best queue": {
+    "bets": 489,
+    "lost": 0,
+    "profit": 807.3119,
+    "can_lose": 0.00669,
+    "could_be_losing": 0.00611,
+    "known_to_earn": true
+   },
+   "60 s, 100 dollars, taking": {
+    "bets": 365,
+    "lost": 2,
+    "profit": 172.0813,
+    "can_lose": 0.01021,
+    "could_be_losing": 0.01715,
+    "known_to_earn": false
+   },
+   "60 s, 1000 dollars, taking": {
+    "bets": 365,
+    "lost": 2,
+    "profit": 2187.8907,
+    "can_lose": 0.00994,
+    "could_be_losing": 0.01715,
+    "known_to_earn": false
+   },
+   "30 s, 100 dollars, taking": {
+    "bets": 111,
+    "lost": 0,
+    "profit": 131.8138,
+    "can_lose": 0.01194,
+    "could_be_losing": 0.02663,
+    "known_to_earn": false
+   },
+   "30 s, 1000 dollars, taking": {
+    "bets": 111,
+    "lost": 0,
+    "profit": 1100.352,
+    "can_lose": 0.01136,
+    "could_be_losing": 0.02663,
+    "known_to_earn": false
+   },
+   "10 s, 100 dollars, taking": {
+    "bets": 12,
+    "lost": 0,
+    "profit": 29.633,
+    "can_lose": 0.02406,
+    "could_be_losing": 0.22092,
+    "known_to_earn": false
+   },
+   "10 s, 1000 dollars, taking": {
+    "bets": 12,
+    "lost": 0,
+    "profit": 266.6714,
+    "can_lose": 0.02362,
+    "could_be_losing": 0.22092,
+    "known_to_earn": false
+   },
+   "30 s, 100 dollars, worst queue": {
+    "bets": 39,
+    "lost": 0,
+    "profit": 28.725,
+    "can_lose": 0.00718,
+    "could_be_losing": 0.07394,
+    "known_to_earn": false
+   },
+   "30 s, 1000 dollars, worst queue": {
+    "bets": 39,
+    "lost": 0,
+    "profit": 203.0613,
+    "can_lose": 0.00679,
+    "could_be_losing": 0.07394,
+    "known_to_earn": false
+   },
+   "10 s, 100 dollars, worst queue": {
+    "bets": 3,
+    "lost": 0,
+    "profit": 2.1203,
+    "can_lose": 0.00702,
+    "could_be_losing": 0.6316,
+    "known_to_earn": false
+   },
+   "10 s, 1000 dollars, worst queue": {
+    "bets": 3,
+    "lost": 0,
+    "profit": 14.6551,
+    "can_lose": 0.00619,
+    "could_be_losing": 0.6316,
+    "known_to_earn": false
+   }
+  },
+  "10,000 on paper": {
+   "0": {
+    "sent": 323,
+    "filled": 260,
+    "won": 117,
+    "profit": 5780.2818,
+    "without_best_5": 1221.195,
+    "mean_price": 0.26587,
+    "missed": 0,
+    "missed_that_won": 0
+   },
+   "250": {
+    "sent": 323,
+    "filled": 220,
+    "won": 100,
+    "profit": 4043.2346,
+    "without_best_5": -120.0332,
+    "mean_price": 0.26761,
+    "missed": 43,
+    "missed_that_won": 20
+   },
+   "500": {
+    "sent": 323,
+    "filled": 198,
+    "won": 85,
+    "profit": 1378.2454,
+    "without_best_5": -2439.3583,
+    "mean_price": 0.26318,
+    "missed": 65,
+    "missed_that_won": 34
+   }
+  }
+ },
+ "0.05": {
+  "begins_late_s": {
+   "median": 7.486,
+   "worst": 11.371
+  },
+  "moves_measured": {
+   "541 a day": 0.84603,
+   "810 a day": 0.88304
+  },
+  "2,500 at 99 cents": {
+   "60 s, 100 dollars, best queue": {
+    "bets": 1122,
+    "lost": 2,
+    "profit": 690.5158,
+    "can_lose": 0.00827,
+    "could_be_losing": 0.0056,
+    "known_to_earn": true
+   },
+   "60 s, 1000 dollars, best queue": {
+    "bets": 1122,
+    "lost": 2,
+    "profit": 4950.6821,
+    "can_lose": 0.00792,
+    "could_be_losing": 0.0056,
+    "known_to_earn": true
+   },
+   "30 s, 100 dollars, best queue": {
+    "bets": 1066,
+    "lost": 0,
+    "profit": 584.0438,
+    "can_lose": 0.00733,
+    "could_be_losing": 0.00281,
+    "known_to_earn": true
+   },
+   "30 s, 1000 dollars, best queue": {
+    "bets": 1066,
+    "lost": 0,
+    "profit": 3514.7912,
+    "can_lose": 0.007,
+    "could_be_losing": 0.00281,
+    "known_to_earn": true
+   },
+   "60 s, 100 dollars, taking": {
+    "bets": 541,
+    "lost": 4,
+    "profit": 138.8942,
+    "can_lose": 0.01001,
+    "could_be_losing": 0.01684,
+    "known_to_earn": false
+   },
+   "60 s, 100 dollars, worst queue": {
+    "bets": 205,
+    "lost": 2,
+    "profit": -49.1722,
+    "can_lose": 0.00755,
+    "could_be_losing": 0.03039,
+    "known_to_earn": false
+   },
+   "60 s, 1000 dollars, taking": {
+    "bets": 541,
+    "lost": 4,
+    "profit": 863.6321,
+    "can_lose": 0.00974,
+    "could_be_losing": 0.01684,
+    "known_to_earn": false
+   },
+   "60 s, 1000 dollars, worst queue": {
+    "bets": 205,
+    "lost": 2,
+    "profit": 328.8956,
+    "can_lose": 0.00727,
+    "could_be_losing": 0.03039,
+    "known_to_earn": false
+   },
+   "10 s, 100 dollars, best queue": {
+    "bets": 710,
+    "lost": 0,
+    "profit": 250.7983,
+    "can_lose": 0.00725,
+    "could_be_losing": 0.00421,
+    "known_to_earn": true
+   },
+   "10 s, 1000 dollars, best queue": {
+    "bets": 710,
+    "lost": 0,
+    "profit": 1052.7283,
+    "can_lose": 0.00616,
+    "could_be_losing": 0.00421,
+    "known_to_earn": true
+   },
+   "30 s, 100 dollars, taking": {
+    "bets": 154,
+    "lost": 0,
+    "profit": 167.0732,
+    "can_lose": 0.01099,
+    "could_be_losing": 0.01926,
+    "known_to_earn": false
+   },
+   "30 s, 1000 dollars, taking": {
+    "bets": 154,
+    "lost": 0,
+    "profit": 1408.8074,
+    "can_lose": 0.01024,
+    "could_be_losing": 0.01926,
+    "known_to_earn": false
+   },
+   "30 s, 100 dollars, worst queue": {
+    "bets": 57,
+    "lost": 0,
+    "profit": 37.4016,
+    "can_lose": 0.00686,
+    "could_be_losing": 0.0512,
+    "known_to_earn": false
+   },
+   "30 s, 1000 dollars, worst queue": {
+    "bets": 57,
+    "lost": 0,
+    "profit": 226.9087,
+    "can_lose": 0.00618,
+    "could_be_losing": 0.0512,
+    "known_to_earn": false
+   },
+   "10 s, 100 dollars, taking": {
+    "bets": 23,
+    "lost": 0,
+    "profit": 31.2025,
+    "can_lose": 0.01338,
+    "could_be_losing": 0.12212,
+    "known_to_earn": false
+   },
+   "10 s, 1000 dollars, taking": {
+    "bets": 23,
+    "lost": 0,
+    "profit": 268.9989,
+    "can_lose": 0.01266,
+    "could_be_losing": 0.12212,
+    "known_to_earn": false
+   },
+   "10 s, 100 dollars, worst queue": {
+    "bets": 6,
+    "lost": 0,
+    "profit": 4.111,
+    "can_lose": 0.00605,
+    "could_be_losing": 0.39304,
+    "known_to_earn": false
+   },
+   "10 s, 1000 dollars, worst queue": {
+    "bets": 6,
+    "lost": 0,
+    "profit": 24.5774,
+    "can_lose": 0.00528,
+    "could_be_losing": 0.39304,
+    "known_to_earn": false
+   }
+  },
+  "10,000 on paper": {
+   "0": {
+    "sent": 469,
+    "filled": 392,
+    "won": 189,
+    "profit": 27435.9841,
+    "without_best_5": 18577.3324,
+    "mean_price": 0.14983,
+    "missed": 0,
+    "missed_that_won": 0
+   },
+   "250": {
+    "sent": 469,
+    "filled": 334,
+    "won": 154,
+    "profit": 20803.0716,
+    "without_best_5": 13588.9111,
+    "mean_price": 0.15997,
+    "missed": 58,
+    "missed_that_won": 35
+   },
+   "500": {
+    "sent": 469,
+    "filled": 264,
+    "won": 125,
+    "profit": 15682.9404,
+    "without_best_5": 9263.4527,
+    "mean_price": 0.15997,
+    "missed": 130,
+    "missed_that_won": 66
+   }
+  }
+ },
+ "all": {
+  "begins_late_s": {
+   "median": 7.18,
+   "worst": 13.937
+  },
+  "moves_measured": {
+   "541 a day": 0.84728,
+   "810 a day": 0.88558
+  },
+  "2,500 at 99 cents": {
+   "60 s, 100 dollars, best queue": {
+    "bets": 1856,
+    "lost": 3,
+    "profit": 1200.4269,
+    "can_lose": 0.0084,
+    "could_be_losing": 0.00417,
+    "known_to_earn": true
+   },
+   "60 s, 100 dollars, worst queue": {
+    "bets": 302,
+    "lost": 3,
+    "profit": -81.1219,
+    "can_lose": 0.00742,
+    "could_be_losing": 0.02547,
+    "known_to_earn": false
+   },
+   "60 s, 1000 dollars, best queue": {
+    "bets": 1856,
+    "lost": 3,
+    "profit": 8747.9361,
+    "can_lose": 0.00804,
+    "could_be_losing": 0.00417,
+    "known_to_earn": true
+   },
+   "60 s, 1000 dollars, worst queue": {
+    "bets": 302,
+    "lost": 3,
+    "profit": -97.0095,
+    "can_lose": 0.00717,
+    "could_be_losing": 0.02547,
+    "known_to_earn": false
+   },
+   "30 s, 100 dollars, best queue": {
+    "bets": 1771,
+    "lost": 0,
+    "profit": 1017.5547,
+    "can_lose": 0.00749,
+    "could_be_losing": 0.00169,
+    "known_to_earn": true
+   },
+   "30 s, 1000 dollars, best queue": {
+    "bets": 1771,
+    "lost": 0,
+    "profit": 5995.151,
+    "can_lose": 0.00706,
+    "could_be_losing": 0.00169,
+    "known_to_earn": true
+   },
+   "10 s, 100 dollars, best queue": {
+    "bets": 1199,
+    "lost": 0,
+    "profit": 453.4405,
+    "can_lose": 0.00737,
+    "could_be_losing": 0.0025,
+    "known_to_earn": true
+   },
+   "10 s, 1000 dollars, best queue": {
+    "bets": 1199,
+    "lost": 0,
+    "profit": 1860.0402,
+    "can_lose": 0.00638,
+    "could_be_losing": 0.0025,
+    "known_to_earn": true
+   },
+   "60 s, 100 dollars, taking": {
+    "bets": 906,
+    "lost": 6,
+    "profit": 310.9755,
+    "can_lose": 0.01009,
+    "could_be_losing": 0.01303,
+    "known_to_earn": false
+   },
+   "60 s, 1000 dollars, taking": {
+    "bets": 906,
+    "lost": 6,
+    "profit": 3051.5228,
+    "can_lose": 0.00982,
+    "could_be_losing": 0.01303,
+    "known_to_earn": false
+   },
+   "30 s, 100 dollars, taking": {
+    "bets": 265,
+    "lost": 0,
+    "profit": 298.887,
+    "can_lose": 0.01139,
+    "could_be_losing": 0.01124,
+    "known_to_earn": true
+   },
+   "30 s, 1000 dollars, taking": {
+    "bets": 265,
+    "lost": 0,
+    "profit": 2509.1594,
+    "can_lose": 0.0107,
+    "could_be_losing": 0.01124,
+    "known_to_earn": false
+   },
+   "10 s, 100 dollars, taking": {
+    "bets": 35,
+    "lost": 0,
+    "profit": 60.8355,
+    "can_lose": 0.01707,
+    "could_be_losing": 0.08203,
+    "known_to_earn": false
+   },
+   "10 s, 1000 dollars, taking": {
+    "bets": 35,
+    "lost": 0,
+    "profit": 535.6703,
+    "can_lose": 0.01647,
+    "could_be_losing": 0.08203,
+    "known_to_earn": false
+   },
+   "30 s, 100 dollars, worst queue": {
+    "bets": 96,
+    "lost": 0,
+    "profit": 66.1266,
+    "can_lose": 0.00699,
+    "could_be_losing": 0.03072,
+    "known_to_earn": false
+   },
+   "30 s, 1000 dollars, worst queue": {
+    "bets": 96,
+    "lost": 0,
+    "profit": 429.97,
+    "can_lose": 0.00645,
+    "could_be_losing": 0.03072,
+    "known_to_earn": false
+   },
+   "10 s, 100 dollars, worst queue": {
+    "bets": 9,
+    "lost": 0,
+    "profit": 6.2313,
+    "can_lose": 0.00635,
+    "could_be_losing": 0.28313,
+    "known_to_earn": false
+   },
+   "10 s, 1000 dollars, worst queue": {
+    "bets": 9,
+    "lost": 0,
+    "profit": 39.2325,
+    "can_lose": 0.00559,
+    "could_be_losing": 0.28313,
+    "known_to_earn": false
+   }
+  },
+  "10,000 on paper": {
+   "0": {
+    "sent": 792,
+    "filled": 652,
+    "won": 306,
+    "profit": 33216.2659,
+    "without_best_5": 24357.6142,
+    "mean_price": 0.18345,
+    "missed": 0,
+    "missed_that_won": 0
+   },
+   "250": {
+    "sent": 792,
+    "filled": 554,
+    "won": 254,
+    "profit": 24846.3062,
+    "without_best_5": 17632.1457,
+    "mean_price": 0.19433,
+    "missed": 101,
+    "missed_that_won": 55
+   },
+   "500": {
+    "sent": 792,
+    "filled": 462,
+    "won": 210,
+    "profit": 17061.1858,
+    "without_best_5": 10502.0461,
+    "mean_price": 0.19679,
+    "missed": 195,
+    "missed_that_won": 100
+   }
+  }
+ }
+}

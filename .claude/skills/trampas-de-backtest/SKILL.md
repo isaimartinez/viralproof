@@ -94,3 +94,23 @@ Added on 2026-12-27.
 - **How it is detected:** it needs a list of accounts made in the past, with all of them followed until the end. **No code of ours can see an account that is not there, so it has no test.**
 - **How it is fixed:** start from everybody who traded on an old day, and not from the ones of a post. Without that, say that it could not be checked.
 - **Our case:** No case yet.
+
+### rare-loss: a loss that has not come yet
+
+Added on 2026-12-27.
+
+- **The error:** taking many small profits without a loss as a proof, when one loss takes back a hundred of them.
+- **Why it fools:** the days look steady, and the interval is narrow. Shuffling the hours cannot show a loss that is not in the data.
+- **How it is detected:** count the losses, and compare the most that could be hidden, with 95%, with what the price allows. `scripts/bets.py` does it. Test: `RareLoss`.
+- **How it is fixed:** enough purchases to exclude it. At 0.99 without a loss, about 300. At 0.995, about 600.
+- **Our case:** 2,500 a day at 99 cents. Taking in the last 30 seconds, 265 purchases of 1,000 dollars and none lost. That still allows 1.12% of losses, and it stops earning at 1.07%.
+
+### lucky-few: a few lucky purchases make all the profit
+
+Added on 2026-12-27.
+
+- **The error:** looking only at the total, when a few cheap purchases that won are more than all of it.
+- **Why it fools:** the total is over zero, and buying at 0.10 gives ten times the money when it wins.
+- **How it is detected:** the interval of the days, and the profit without the 5 best purchases. `scripts/bets.py` does it. Test: `LuckyFew`.
+- **How it is fixed:** the low end of the interval has to be over zero, and the report shows what is left without the best ones.
+- **Our case:** 10,000 on paper. In three days with 0.07 it earns 1,378 dollars, and loses 2,439 without its 5 best purchases of 198.

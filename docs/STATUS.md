@@ -1,6 +1,6 @@
 # Status
 
-**Now:** phases 1 and 1.5 are finished, on 2026-12-27. The owner approved the six cards. The one of 134.60 has [a first look](case-134-net.md). [The arithmetic](phase-1.md) gives one that does not survive, two that pass and three that cannot be checked yet. [The public history](phase-1.5.md) backs two of the three claims, and one of those accounts lost everything three days after its post. [Phase 2](phase-2.md) says that the data is **not enough by its rule,** and that 95% of the markets are good without their first seconds. The owner accepted to use them like that. **The simulator of phase 3 is ready, and [its controls pass](phase-3-controls.md).** No case has run: it waits for the eight days.
+**Now:** phases 0 to 3 are finished, on 2026-12-27. [The five cases ran with the real book](phase-3.md) of seven days: **two do not survive, 810 and 541 dollars a day, and three cannot be checked.** None survives. [The arithmetic](phase-1.md) already said that 134.60 net does not. [The public history](phase-1.5.md) backs two of the three claims, and one of those accounts lost everything three days after its post. Next is the report, when the owner says so.
 
 **The question:** does what a viral post claims hold up? The first cases are about trading, so there it means: does the strategy still earn after fees, delays and orders that only fill in part?
 
@@ -12,7 +12,7 @@
 | **1. The arithmetic** | `check`: profit after fees, break-even, trades that the claim needs, what a bad trade costs, and numbers that contradict each other. No past data. **Stop** | Done. [One does not survive, two pass and three lack facts](phase-1.md) |
 | **1.5. The public history** | For the posts that link an account: profit by month, worst streak, and if the average comes from one good month. Only added results, and nothing about who is behind | Done. [Two backed, one not by one point, and the three earn much less now](phase-1.5.md) |
 | **2. Is the data enough?** | One day of Bitcoin, the book rebuilt and compared with the full pictures, and the rule of phase 3 in writing. **Stop** | Done. [Not enough by the rule, and a proposal](phase-2.md) |
-| **3. The real book** | A small simulator with fees, delays and partial fills, after four controls pass. For each order that waited, how much the price moved 1, 5 and 30 seconds after it was filled. How often and for how long Up plus Down cost less than 1. **Stop** | In progress. [The controls pass](phase-3-controls.md), and the eight days are missing |
+| **3. The real book** | A small simulator with fees, delays and partial fills, after four controls pass. For each order that waited, how much the price moved 1, 5 and 30 seconds after it was filled. How often and for how long Up plus Down cost less than 1. **Stop** | Done, with seven days. [Two do not survive and three cannot be checked](phase-3.md) |
 | **4. The report** | `report/index.html`, with one page for each case, and `summary.json`. Each page lists all [the traps](../.claude/skills/trampas-de-backtest/SKILL.md), also the ones that could not be checked | |
 
 ## The six cases, in order
@@ -54,7 +54,7 @@ The details and links are in [`sources.md`](sources.md).
 
 ## What the owner must decide
 
-1. Download the eight days of phase 3, 29.4 GB.
+1. If phase 4, the report, begins.
 2. If "half of the claim" is a good limit for "does not survive". It was fixed before the results, and it is a choice.
 3. If the card of 541 takes its real days, October 15 to December 24. It has October 24 as an assumption, and the approved cards were not touched.
 4. Later, with the first case that needs it: if the code of a post can run in an isolated place. Today it cannot.

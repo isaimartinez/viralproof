@@ -1,5 +1,6 @@
 """The five cases, in small markets whose answer is made by hand."""
 
+import json
 import math
 import sys
 import tempfile
@@ -10,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import cases  # noqa: E402
 from cases import DECIDES, DELAYS, NAMES, Almost, Bitcoin, Follow, Ladder, Pair, Paper, answers, chance, claim, interval, judge, numbers, ways, whole  # noqa: E402
 from simulator import Engine, Player  # noqa: E402
 from tape import ASK, BID  # noqa: E402
@@ -281,6 +283,38 @@ class Answers(unittest.TestCase):
         found = ways(Bitcoin([1.0], [1.0]), START)
         self.assertEqual({c: sum(k[0] == c for k in found) for c in DECIDES}, {"134.60 net": 2, "810 a day": 2, "541 a day": 6, "10,000 on paper": 1, "2,500 at 99 cents": 18})
         self.assertTrue(all(first == ("worst" not in way) for (_, way), (_, first) in found.items()))
+
+
+
+class Saved(unittest.TestCase):
+    """The numbers of the report come from results/phase-3.json, and it has to agree with the rule."""
+
+    def setUp(self):
+        self.saved = json.loads(cases.SAVED.read_text(encoding="utf-8"))
+
+    def test_each_answer_is_the_one_of_the_rule(self):
+        for rate, found in self.saved.items():
+            self.assertEqual(found["days"], cases.DAYS[float(rate)])
+            for case in cases.DECIDES:
+                ways = found["cases"][case]
+                for way, x in ways.items():
+                    delays = {int(d): v for d, v in x["delays"].items()}
+                    self.assertEqual(set(delays), set(cases.DELAYS), way)
+                    self.assertEqual(x["answer"], cases.judge(case, delays), way)
+                self.assertEqual(found["answers"][case], cases.whole([x["answer"] for x in ways.values()]))
+
+    def test_the_days_add_up(self):
+        for found in self.saved.values():
+            for ways in found["cases"].values():
+                for x in ways.values():
+                    for v in x["delays"].values():
+                        self.assertAlmostEqual(sum(v["by_day"]), v["profit"], delta=0.001)
+                        self.assertAlmostEqual(v["profit"] / len(found["days"]), v["profit_a_day"], delta=0.001)
+
+    def test_the_cheater_earns_more_than_any_case(self):
+        for found in self.saved.values():
+            best = max(v["profit"] for case in cases.DECIDES for x in found["cases"][case].values() for v in x["delays"].values())
+            self.assertGreater(found["cases"]["a cheater"]["knows the result"]["delays"]["0"]["profit"], best)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Phase 3: the simulator and its controls
 
-**The four controls pass, and each one was seen failing** with something broken on purpose. No case has run yet: that needs [the eight days](phase-3-rule.md#the-days).
+**The four controls pass, and each one was seen failing** with something broken on purpose. [The five cases](phase-3.md) ran after it.
 
 This says that the simulator counts well. It says nothing about any strategy.
 
@@ -16,7 +16,7 @@ Measured with 275 good markets of 2026-11-24, the day for building, and the rate
 
 - **What each random purchase should cost** is worked out apart, with another reading of the book. Purchases without a middle price are left out: the market is decided, and nobody sells one side or buys the other.
 - **The fifth check** was added because the other four cannot see a result that is upside down.
-- **Half of the fourth control is left.** The cheater has to earn more than any case, and there are no cases yet. It is compared again when they run.
+- **The other half of the fourth control came with the cases.** In the seven days, the cheater earns 22 and 62 million, and the best case 5,780 and 27,436. A test compares them.
 - **Buying all that is for sale,** the cheater earns 13 million in a day. It is a ceiling, not something that anybody could do.
 
 ## How it works

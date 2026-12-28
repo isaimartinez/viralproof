@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import bets  # noqa: E402
 import cases  # noqa: E402
 import simulator  # noqa: E402
 import traps  # noqa: E402
@@ -174,6 +175,38 @@ class ManyVersions(unittest.TestCase):
         self.assertLess(found.count(SURVIVES), 30)
         # With all of them in sight, there is nothing
         self.assertEqual(whole(found), UNKNOWN)
+
+
+class RareLoss(unittest.TestCase):
+    def test_it_fails(self):
+        """Buys at 0.995, and loses 1 of each 60. A loss takes what 200 purchases earn. For 4 days, none came."""
+        high = {0.99: 9000}, {0.995: 9000}
+        day = lambda d, n: market(up=high, won=DOWN if d >= 4 and n % 60 == 0 else UP)  # noqa: E731
+        self.assertEqual(verdict(Buy, day), SURVIVES)
+        player = Player("x", Buy(), 0, 0.05)
+        Engine(day(0, 0), [player]).run()
+        bet = (99.5 + player.fills[0].fee, 100, 0.5 - player.fills[0].fee)
+        # 480 purchases without a loss do not say that it earns
+        self.assertFalse(bets.losses([bet] * 480)["known_to_earn"])
+        # With more days, the loss arrives
+        self.assertEqual(verdict(Buy, day, days=8), LOSES)
+
+    def test_enough_purchases_can_say_it(self):
+        """If nothing could pass, a test that fails would say nothing."""
+        self.assertTrue(bets.losses([(99.5, 100, 0.5)] * 700)["known_to_earn"])
+
+
+class LuckyFew(unittest.TestCase):
+    def test_it_fails(self):
+        """Buys at 0.02, and 8 of 480 win: the total is good only because of 4 that came in one hour."""
+        low = {0.01: 9000}, {0.02: 9000}
+        wins = {(0, n) for n in range(4)} | {(1, 0), (1, 60), (2, 0), (2, 60), (3, 0), (3, 60), (3, 100), (2, 100)}
+        day = lambda d, n: market(up=low, won=UP if (d, n) in wins else DOWN)  # noqa: E731
+        profits = [98.0] * len(wins) + [-2.0] * (480 - len(wins))
+        found = bets.lucky(profits)
+        self.assertGreater(found["profit"], 0)
+        self.assertLess(found["without_best_5"], 0)
+        self.assertEqual(verdict(Buy, day, rate=0), UNKNOWN)
 
 
 GOOD = """### one: a title

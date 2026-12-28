@@ -114,3 +114,11 @@ Asked for by the owner. The skill `trampas-de-backtest` is read before any verdi
 ## 27. Seven days, and not eight
 
 September 15 and 16 lost changes of the book, and no market of them is good. The owner preferred to go on with three days for the rate of 0.07 instead of choosing another one by hand. It was decided with two days already calculated and none of them opened.
+
+## 28. The answers do not change after looking inside
+
+After seeing the results, each purchase of two cases was listed. It showed that some ways of the 2,500 "survive" with no loss to look at, and that the case on paper needs a few lucky purchases. The rule did not change, and neither did any answer. They are two new traps, for the cases that come.
+
+## 29. A number that measures the wrong ones is not shown
+
+The movement of the price after a purchase at 99 cents only exists when the purchase starts to lose. So it said that the price fell 57 cents. It is left out of the document for that case, and the reason is given.

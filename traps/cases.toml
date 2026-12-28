@@ -5,19 +5,23 @@
 fixed-fee = { state = "checked", falls = true, note = "It says 2.60 of fee, and it is 84.76. 52.44 dollars are left, and not 134.60. docs/case-134-net.md" }
 always-maker = { state = "does not apply", note = "Its orders take, and it says so" }
 clocks = { state = "does not apply", note = "It uses one source, the book of the market" }
-always-filled = { state = "could not be checked", note = "Phase 3 has not run with its eight days yet. It says that 11 of 66 pairs failed, and not how much they lost" }
+always-filled = { state = "could not be checked", note = "Only 4 orders were filled with each rate in 1,863 markets. It says that 11 of 66 pairs failed, and not how much they lost. docs/phase-3.md" }
 best-period = { state = "could not be checked", note = "Its log has no day, and only one trade is shown" }
 many-versions = { state = "could not be checked", note = "The post does not say how many versions were tried" }
 dead-wallets = { state = "does not apply", note = "The answer comes from the arithmetic of the trade, and not from the account" }
+rare-loss = { state = "could not be checked", note = "It says that 11 of 66 pairs failed, and not how much they lost" }
+lucky-few = { state = "could not be checked", note = "Only one trade is shown" }
 
 [bot-810-a-day]
 fixed-fee = { state = "checked", falls = false, note = "The history of the account is after fees, and it got back all that it paid. docs/phase-1.5.md" }
-always-maker = { state = "could not be checked", note = "Phase 3 has not run with its eight days yet" }
+always-maker = { state = "checked", falls = false, note = "Its orders were looked at when they arrive. The ones that cross pay, and it is about 0.1% of what it buys. docs/phase-3.md" }
 clocks = { state = "does not apply", note = "It uses one source, the book of the market" }
-always-filled = { state = "could not be checked", note = "Phase 3 has not run with its eight days yet" }
+always-filled = { state = "checked", falls = false, note = "Its orders are only filled by real trades, being first and last in the queue. It loses with both. docs/phase-3.md" }
 best-period = { state = "checked", falls = true, note = "892 a day in 342 days is true, and 185 a day in the 48 days after the post. docs/phase-1.5.md" }
 many-versions = { state = "could not be checked", note = "The post does not say how many versions were tried" }
 dead-wallets = { state = "could not be checked", note = "Only the account of the post was looked at, and not the ones that did the same and are gone" }
+rare-loss = { state = "checked", falls = false, note = "Its account has losing days, and they are inside its average. The simulation loses every day. docs/phase-1.5.md" }
+lucky-few = { state = "checked", falls = false, note = "Without its best month, 782 of 892 a day are left. Single trades were not looked at. docs/phase-1.5.md" }
 
 [68-to-5249-in-11-trades]
 fixed-fee = { state = "could not be checked", note = "The post does not name its exchange, so the fee is only a range. docs/phase-1.md" }
@@ -27,30 +31,38 @@ always-filled = { state = "could not be checked", note = "The post only shows tr
 best-period = { state = "could not be checked", note = "It shows 45 hours, and nothing of before or after" }
 many-versions = { state = "could not be checked", note = "The post does not say how many versions were tried" }
 dead-wallets = { state = "could not be checked", note = "Only the account of the post was looked at, and not the ones that did the same and are gone" }
+rare-loss = { state = "checked", falls = true, note = "It shows 11 wins and no loss, and the next signal takes 31 to 34% of the balance. docs/phase-1.md" }
+lucky-few = { state = "could not be checked", note = "It has only 11 trades, and all of them won" }
 
 [paper-10k-to-50k]
 fixed-fee = { state = "checked", falls = false, note = "Its code takes out the fee with 0.07, the rate of October" }
 always-maker = { state = "checked", falls = false, note = "Its limit orders take, and its code charges them" }
 clocks = { state = "could not be checked", note = "The public files of Binance do not say when anybody received them. docs/phase-3-rule.md" }
-always-filled = { state = "could not be checked", note = "Phase 3 has not run with its eight days yet. It says that 54% was filled with real money" }
+always-filled = { state = "checked", falls = false, note = "The post itself says that 54% was filled with real money. The simulator fills 70% with 250 ms and 58% with 500, and the missed ones win more, 51% against 45%. docs/phase-3.md" }
 best-period = { state = "could not be checked", note = "It shows less than two weeks, without the exact days" }
 many-versions = { state = "could not be checked", note = "Its code can run several versions at once, and the post does not say if it did" }
 dead-wallets = { state = "does not apply", note = "It shows no public account" }
+rare-loss = { state = "checked", falls = false, note = "It loses more than half of its purchases, so its losses are in the data. docs/phase-3.md" }
+lucky-few = { state = "checked", falls = true, note = "With 0.07 it earns 1,378 dollars, and loses 2,439 without its 5 best purchases of 198. With 0.05 it still earns without them. docs/phase-3.md" }
 
 [541-a-day-small-trades]
 fixed-fee = { state = "checked", falls = false, note = "The history of the account is after fees: 54 dollars until the post. docs/phase-1.5.md" }
 always-maker = { state = "checked", falls = false, note = "54 dollars of fees in 61 days, so almost all its orders waited" }
 clocks = { state = "does not apply", note = "It uses one source, the book of the market" }
-always-filled = { state = "could not be checked", note = "Phase 3 has not run with its eight days yet" }
+always-filled = { state = "checked", falls = false, note = "Its orders are only filled by real trades, being first and last in the queue. It loses with both. docs/phase-3.md" }
 best-period = { state = "checked", falls = true, note = "It counts 61 days with trades of 71, and it lost 35,402 in the 3 days after the post. docs/phase-1.5.md" }
 many-versions = { state = "could not be checked", note = "The post does not say how many versions were tried" }
 dead-wallets = { state = "could not be checked", note = "Only the account of the post was looked at, and not the ones that did the same and are gone" }
+rare-loss = { state = "checked", falls = false, note = "19 of its 61 days with trades did not win, and they are inside its average. The big loss after the post came with other trades, bigger and that take. docs/phase-1.5.md" }
+lucky-few = { state = "checked", falls = false, note = "Without its best month, 371 of 467 a day are left. Single trades were not looked at. docs/phase-1.5.md" }
 
 [2500-a-day-at-99-cents]
 fixed-fee = { state = "checked", falls = false, note = "The history of the account is after 66,360 dollars of fees. docs/phase-1.5.md" }
-always-maker = { state = "checked", falls = false, note = "It pays fees, so it takes at least in part. It is tried both ways" }
+always-maker = { state = "checked", falls = false, note = "The history of the account pays its fees. It is tried taking, with the fee, and waiting. docs/phase-3.md" }
 clocks = { state = "does not apply", note = "It uses one source, the book of the market" }
-always-filled = { state = "could not be checked", note = "Phase 3 has not run with its eight days yet" }
+always-filled = { state = "could not be checked", note = "First in the queue it earns, and last almost nothing is left. Its place in the queue is not public. docs/phase-3.md" }
 best-period = { state = "checked", falls = true, note = "The average of its whole life is 2,352 a day, and 1,154 since August. docs/phase-1.5.md" }
 many-versions = { state = "could not be checked", note = "The post does not say how many versions were tried" }
 dead-wallets = { state = "could not be checked", note = "Only the account of the post was looked at, and not the ones that did the same and are gone" }
+rare-loss = { state = "checked", falls = true, note = "Its account does have losing days. But taking in the last 30 seconds, none of 265 simulated purchases of 1,000 dollars lost, and that still allows more losses than it can pay. docs/phase-3.md" }
+lucky-few = { state = "checked", falls = false, note = "Without its best month, 1,871 of 2,352 a day are left. In the simulation no purchase earns much. docs/phase-1.5.md" }
