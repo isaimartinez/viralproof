@@ -4,7 +4,7 @@
     python3 scripts/cases.py answers [--save]
 
 What each one does is in docs/phase-3-rule.md, written before. `run` leaves
-`cases.json` next to the day, by hour. `answers` joins the eight days.
+`cases.json` next to the day, by hour. `answers` joins the seven days.
 """
 
 import csv
@@ -27,7 +27,7 @@ from tape import Tape, hours, tapes
 
 ROOT = Path(__file__).resolve().parent.parent
 SAVED = ROOT / "results" / "phase-3.json"
-DAYS = {0.07: ["2026-09-15", "2026-10-05", "2026-10-25", "2026-11-14"], 0.05: ["2026-11-26", "2026-12-01", "2026-12-06", "2026-12-11"]}
+DAYS = {0.07: ["2026-10-05", "2026-10-25", "2026-11-14"], 0.05: ["2026-11-26", "2026-12-01", "2026-12-06", "2026-12-11"]}
 DELAYS = (0, 50, 100, 250, 500, 1000)
 CENT = ONE // 100
 SHUFFLES, SEED, FEW = 10_000, 20261227, 100

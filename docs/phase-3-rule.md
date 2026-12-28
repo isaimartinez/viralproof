@@ -39,6 +39,8 @@ A day is enough with the same limits as before: 90% of its 288 markets, or 50% f
 
 ## The days
 
+**Changed on 2026-12-27,** decided by the owner before opening any result: **seven days, and not eight.** September 15 is not enough, and neither is September 16, the one that takes its place. In both, 0 of 288 markets are good: the recording lost changes of the book, and only about 96.5% of the pictures are equal. Asking for one day after another would be guessing. So the rate of 0.07 has three days, October 5 and 25 and November 14, and its intervals are wider.
+
 Eight, only Bitcoin of 5 minutes, chosen here by date and evenly apart:
 
 | Rate | Days |

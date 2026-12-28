@@ -110,3 +110,7 @@ The rule asks for 2,000 or more. A missing fee is less than 1 cent in each purch
 ## 26. The traps are a list that cannot be left half done
 
 Asked for by the owner. The skill `trampas-de-backtest` is read before any verdict. Its name is in Spanish because the owner chose it, and the text is in English like the rest. Six of the seven traps have a false strategy that earns with the trap and fails without it, in the same simulator and judge as the cases. The seventh, the wallets that are gone, cannot be seen by any code of ours. `traps.py` fails if a case leaves a trap without a state.
+
+## 27. Seven days, and not eight
+
+September 15 and 16 lost changes of the book, and no market of them is good. The owner preferred to go on with three days for the rate of 0.07 instead of choosing another one by hand. It was decided with two days already calculated and none of them opened.

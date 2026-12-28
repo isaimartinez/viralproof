@@ -98,3 +98,9 @@ The check of the last price said that 0 of 24 results were right. At the end nob
 With two hours, the random purchases passed the control, and they also passed without paying any fee. A control that cannot fail says nothing.
 
 **Rule:** a control needs enough data to notice the smallest error that matters, and it is seen with the broken version.
+
+### A sample that was too small to say yes
+
+Ten minutes of September 16 gave 254 equal pictures of 254. The whole day gave 96.7%, and no good market.
+
+**Rule:** a sample can say that something is wrong. To say that it is right, all of it has to be looked at.
